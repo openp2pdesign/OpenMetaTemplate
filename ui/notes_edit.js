@@ -1,7 +1,6 @@
 import { Template } from 'meteor/templating';
 import { ReactiveVar } from 'meteor/reactive-var';
-import { i18n } from 'meteor/universe:i18n';
-import { Projects, Modal } from '/imports/platform/api.js';
+import { Projects, Modal, i18n } from '/imports/platform/api.js';
 
 Template.TplNotesEdit.onCreated(function() {
     this.error = new ReactiveVar('');

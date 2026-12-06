@@ -7,5 +7,6 @@
   "tpl_notes_save": "Save",
   "tpl_notes_cancel": "Cancel",
   "tpl_notes_saved": "Notes saved.",
-  "tpl_notes_error": "The notes could not be saved"
+  "tpl_notes_error": "The notes could not be saved",
+  "tpl_settings_notes_hint": "Notes hint (shown above every project's notes):"
 }

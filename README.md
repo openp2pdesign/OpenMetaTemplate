@@ -2,7 +2,8 @@
 
 A minimal product for OpenMetaPlatform (the platform behind OpenMetaDesign):
 projects with one extra field, `notes`, shown in a Notes tab and edited in a
-modal. Start a new product from here.
+modal, and one setting, a hint shown above the notes, that admins set on the
+Admin page. Start a new product from here.
 
 ## Use
 
@@ -12,21 +13,39 @@ From the platform's repo (OpenMetaDesign for now):
     cd app && meteor run
 
 `bin/use-product` puts the product in `app/imports/product/`, the platform's
-product slot. The contract it follows is in the platform's
-`docs/platform/PRODUCT-CONTRACT.md`.
+product slot, and copies its `public/` folder to `app/public/product/`. The
+contract it follows is in the platform's `docs/platform/PRODUCT-CONTRACT.md`.
 
 ## Files
 
-- `product.json`: name, title, version, and the platform API version it is
+- `product.json`: name, title, version, the platform API version it is
   written for (`platform`, major.minor: the platform refuses to start with
-  another one).
-- `both.js`: client and server: the project's `notes` field
-  (`ProjectSchema.extend`), the brand, the texts.
-- `server.js`: the method `tplEditNotes` (editors only, one version per edit).
-- `client.js`: the templates, and `projectPage` (the Notes tab).
-- `brand.js`: title, description, logos and favicon (inline SVG).
+  another one), the prefix of its template names (`prefix`) and its licence
+  (`license`).
+- `both.js`, `server.js`, `client.js`: each ends with
+  `export default defineProduct({ ... })`, the product's declaration, checked
+  by the platform at startup.
+  - `both.js`: client and server: the brand, the project's `notes` field
+    (`projectFields`), the setting `tplNotesHint` (`settingsFields`), the texts.
+  - `server.js`: the method `tplEditNotes` (`editProject`: editors only, one
+    version per edit).
+  - `client.js`: the templates, and `projectPage` (the Notes tab; its title is
+    an i18n key).
+- `brand.js`: title, description, logos and favicon.
+- `public/`: files served at `/product/...` (the logos).
 - `i18n/`: the product's texts (keys start with `tpl_`).
 - `ui/`: the templates (names start with `Tpl`, CSS classes with `tpl-`).
 
 Not a Meteor package: a package can't import the app's code. Its npm
 dependencies go in the platform's `app/package.json` (this product has none).
+
+## Licence
+
+The Product Template is MIT-licensed (see `LICENSE`): copy it, change it and
+license your product as you like.
+
+A product running on OpenMetaPlatform is served together with the platform,
+which is licensed under the AGPL-3.0. Each product keeps its own licence, as
+long as that licence is compatible with the AGPL-3.0 (MIT is). Say which one
+it is in `product.json` (`"license"`): `bin/use-product` reports it, and warns
+when it is missing.
