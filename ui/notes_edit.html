@@ -1,0 +1,20 @@
+<template name="TplNotesEdit">
+    <div class="modal fade tpl-notes-edit-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">{{_ "tpl_notes_edit"}}</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <textarea class="form-control tpl-notes-input" rows="12">{{notes}}</textarea>
+                    <p class="text-danger tpl-notes-error">{{error}}</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{_ "tpl_notes_cancel"}}</button>
+                    <button type="button" class="btn btn-primary tpl-notes-save">{{_ "tpl_notes_save"}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

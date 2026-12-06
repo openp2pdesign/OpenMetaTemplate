@@ -1,0 +1,11 @@
+{
+  "_locale": "en",
+  "tpl_notes": "Notes",
+  "tpl_notes_tab_title": "The notes of this project",
+  "tpl_notes_empty": "No notes yet.",
+  "tpl_notes_edit": "Edit the notes",
+  "tpl_notes_save": "Save",
+  "tpl_notes_cancel": "Cancel",
+  "tpl_notes_saved": "Notes saved.",
+  "tpl_notes_error": "The notes could not be saved"
+}
