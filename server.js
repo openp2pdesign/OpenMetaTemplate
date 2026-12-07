@@ -1,4 +1,4 @@
-// Product Template, server: the method that edits a project's notes.
+// OpenMetaTemplate, server: the method that edits a project's notes.
 // Imported by the platform's server/product.js. The template uses none of the
 // optional hooks (initialProject, editableProjectFields, removeProjectData,
 // discussionTarget, discussionAdded): see PRODUCT-CONTRACT.md. A new project

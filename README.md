@@ -1,9 +1,24 @@
-# Product Template
+# OpenMetaTemplate
 
 A minimal product for OpenMetaPlatform (the platform behind OpenMetaDesign):
 projects with one extra field, `notes`, shown in a Notes tab and edited in a
 modal, and one setting, a hint shown above the notes, that admins set on the
 Admin page. Start a new product from here.
+
+## Make it yours
+
+OpenMetaTemplate is a starting point: a product made from it gets its own
+name, title and prefix.
+
+- `product.json`: change `name` (lowercase, no spaces, e.g. `mytool`),
+  `title` (shown to people, e.g. `My Tool`), `description` and `version`.
+- `brand.js`: the same name, title and description, and your own logos in
+  `public/`.
+- The prefix: `Tpl` is this template's own prefix. Choose yours (e.g. `Myt`),
+  set it as `prefix` in `product.json`, and replace `Tpl` / `tpl` everywhere:
+  template names (`Tpl...`), CSS classes (`tpl-`), i18n keys (`tpl_`), the
+  method (`tplEditNotes`) and the setting (`tplNotesHint`). `bin/use-product`
+  refuses a product whose templates don't start with its prefix.
 
 ## Use
 
@@ -41,7 +56,7 @@ dependencies go in the platform's `app/package.json` (this product has none).
 
 ## Licence
 
-The Product Template is MIT-licensed (see `LICENSE`): copy it, change it and
+OpenMetaTemplate is MIT-licensed (see `LICENSE`): copy it, change it and
 license your product as you like.
 
 A product running on OpenMetaPlatform is served together with the platform,

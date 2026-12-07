@@ -1,4 +1,4 @@
-// Product Template, client: the Notes tab and its editor. Imported by the
+// OpenMetaTemplate, client: the Notes tab and its editor. Imported by the
 // platform's client/product.js.
 import { defineProduct } from '/imports/platform/api.js';
 import './both.js';

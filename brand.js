@@ -1,8 +1,8 @@
 // The template product's brand. The logos are in public/, served under
 // /product/ (bin/use-product copies public/ to the platform's app/public/product/).
 export const brand = {
-    name: 'Product Template',
-    title: 'Product Template',
+    name: 'OpenMetaTemplate',
+    title: 'OpenMetaTemplate',
     description: 'A minimal product for OpenMetaPlatform: projects with notes.',
     logo: {
         small: '/product/logo-small.svg',

@@ -1,4 +1,4 @@
-// Product Template, client and server: the project's notes field, a setting,
+// OpenMetaTemplate, client and server: the project's notes field, a setting,
 // the brand and the texts. Imported by the platform's lib/product.js.
 import { defineProduct } from '/imports/platform/api.js';
 import { projectFields } from './schemas.js';
