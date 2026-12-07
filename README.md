@@ -51,8 +51,14 @@ contract it follows is in the platform's `docs/platform/PRODUCT-CONTRACT.md`.
 - `i18n/`: the product's texts (keys start with `tpl_`).
 - `ui/`: the templates (names start with `Tpl`, CSS classes with `tpl-`).
 
-Not a Meteor package: a package can't import the app's code. Its npm
-dependencies go in the platform's `app/package.json` (this product has none).
+Not a Meteor package: a package can't import the app's code. A product with
+npm dependencies of its own has its own `package.json` and
+`package-lock.json`, installed in the platform's slot; this one has none.
+
+It has no `tokens.json` either, so it looks like plain Bootstrap (the
+platform's defaults). A product's colours and fonts go in `tokens.json`
+(W3C Design Tokens format), see the platform's
+`docs/platform/PRODUCT-CONTRACT.md`, section 5.
 
 ## Licence
 
