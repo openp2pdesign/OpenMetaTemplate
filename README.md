@@ -13,7 +13,9 @@ name, title and prefix.
 - `product.json`: change `name` (lowercase, no spaces, e.g. `mytool`),
   `title` (shown to people, e.g. `My Tool`), `description` and `version`.
 - `brand.js`: the same name, title and description, and your own logos in
-  `public/`.
+  `public/`. Its `mark` (`◆ `) is only an example: replace it with your
+  product's own mark (a few characters shown before the name, in the page
+  title and the navbar) or delete it.
 - The prefix: `Tpl` is this template's own prefix. Choose yours (e.g. `Myt`),
   set it as `prefix` in `product.json`, and replace `Tpl` / `tpl` everywhere:
   template names (`Tpl...`), CSS classes (`tpl-`), i18n keys (`tpl_`), the
@@ -46,7 +48,7 @@ contract it follows is in the platform's `docs/platform/PRODUCT-CONTRACT.md`.
     version per edit).
   - `client.js`: the templates, and `projectPage` (the Notes tab; its title is
     an i18n key).
-- `brand.js`: title, description, logos and favicon.
+- `brand.js`: title, description, example mark, logos and favicon.
 - `public/`: files served at `/product/...` (the logos).
 - `i18n/`: the product's texts (keys start with `tpl_`).
 - `ui/`: the templates (names start with `Tpl`, CSS classes with `tpl-`).
