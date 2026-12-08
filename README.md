@@ -5,6 +5,12 @@ projects with one extra field, `notes`, shown in a Notes tab and edited in a
 modal, and one setting, a hint shown above the notes, that admins set on the
 Admin page. Start a new product from here.
 
+Doctoral students: the platform's [student docs](https://github.com/openp2pdesign/OpenMetaPlatform/tree/master/docs/students)
+take you from zero to your own product on your own server (quickstart,
+protocol, porting guide, checklist). Fill in `BRIEF-TEMPLATE.md` (as
+`BRIEF.md`) before you write code, and go through `CHECKLIST.md` before a
+release.
+
 ## Make it yours
 
 OpenMetaTemplate is a starting point: a product made from it gets its own
@@ -24,10 +30,11 @@ name, title and prefix.
 
 ## Use
 
-From the platform's repo (OpenMetaDesign for now):
+From the platform's repo, [OpenMetaPlatform](https://github.com/openp2pdesign/OpenMetaPlatform):
 
     bin/use-product <path or git URL of this repo>
-    cd app && meteor run
+    cd app && meteor npm install && meteor run
+    bin/check-product        # from the platform's root: the contract checks
 
 `bin/use-product` puts the product in `app/imports/product/`, the platform's
 product slot, and copies its `public/` folder to `app/public/product/`. The
@@ -52,6 +59,9 @@ contract it follows is in the platform's `docs/platform/PRODUCT-CONTRACT.md`.
 - `public/`: files served at `/product/...` (the logos).
 - `i18n/`: the product's texts (keys start with `tpl_`).
 - `ui/`: the templates (names start with `Tpl`, CSS classes with `tpl-`).
+- `BRIEF-TEMPLATE.md`, `CHECKLIST.md`, `.github/pull_request_template.md`:
+  for the product you make from this one; `CLAUDE.md`: the rules, for AI
+  assistants (and for you).
 
 Not a Meteor package: a package can't import the app's code. A product with
 npm dependencies of its own has its own `package.json` and
