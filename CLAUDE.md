@@ -19,4 +19,4 @@ Read first: the platform's student docs, <https://github.com/openp2pdesign/OpenM
 
 ## Checking
 
-From the platform repo, with this product in the slot: `bin/check-product` (no app needed; runs this product's `tests/**/*.test.js` too), then `meteor run` in `app/` and try the change in the browser. Before a release: `CHECKLIST.md`.
+From the platform repo, with this product in the slot: `bin/check-product` (no app needed; runs this product's `tests/**/*.test.js` too), then `meteor run` in `app/` and try the change in the browser; with the app running, the platform's `tests/run notes.js` or `tests/checkpoint.sh <label>` (this product's scripts are in `tests/app/`, listed in `tests/app/suite.json`: see its `README.md`). Before a release: `CHECKLIST.md`.

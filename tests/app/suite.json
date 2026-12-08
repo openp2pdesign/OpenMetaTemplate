@@ -1,0 +1,9 @@
+{
+  "settings": {
+    "public": { "tplNotesHint": "textarea" },
+    "secret": {}
+  },
+  "scripts": [
+    { "run": "notes.js", "timeout": 300 }
+  ]
+}
