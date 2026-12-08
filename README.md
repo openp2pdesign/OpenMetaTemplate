@@ -19,7 +19,7 @@ name, title and prefix.
 - `product.json`: change `name` (lowercase, no spaces, e.g. `mytool`),
   `title` (shown to people, e.g. `My Tool`), `description` and `version`.
 - `brand.js`: the same name, title and description, and your own logos in
-  `public/`. Its `mark` (`◆ `) is only an example: replace it with your
+  `public/`. Its `mark` (`□ `) is only an example: replace it with your
   product's own mark (a few characters shown before the name, in the page
   title and the navbar) or delete it.
 - The prefix: `Tpl` is this template's own prefix. Choose yours (e.g. `Myt`),
