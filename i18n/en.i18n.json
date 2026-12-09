@@ -8,5 +8,12 @@
   "tpl_notes_cancel": "Cancel",
   "tpl_notes_saved": "Notes saved.",
   "tpl_notes_error": "The notes could not be saved",
+  "tpl_notes_conflict": "saved other notes while you were editing. Nothing of yours was saved yet.",
+  "tpl_notes_someone": "Someone",
+  "tpl_notes_theirs": "Their notes, now saved:",
+  "tpl_notes_yours_below": "Your text is still in the box below.",
+  "tpl_notes_use_mine": "Save mine instead",
+  "tpl_notes_use_theirs": "Take theirs into the box",
+  "tpl_notes_gone": "This project no longer exists: the notes could not be saved.",
   "tpl_settings_notes_hint": "Notes hint (shown above every project's notes):"
 }

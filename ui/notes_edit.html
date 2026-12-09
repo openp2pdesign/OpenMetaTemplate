@@ -7,6 +7,16 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    {{#if conflict}}
+                    <div class="alert alert-warning tpl-notes-conflict" role="alert">
+                        <p class="mb-2"><strong>{{conflictBy}}</strong> {{_ "tpl_notes_conflict"}}</p>
+                        <p class="mb-1 small text-body-secondary">{{_ "tpl_notes_theirs"}}</p>
+                        <pre class="border rounded bg-body p-2 mb-2 tpl-notes-theirs" style="white-space: pre-wrap;">{{conflict.theirs}}</pre>
+                        <p class="mb-2 small text-body-secondary">{{_ "tpl_notes_yours_below"}}</p>
+                        <button type="button" class="btn btn-sm btn-primary tpl-notes-use-mine">{{_ "tpl_notes_use_mine"}}</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary tpl-notes-use-theirs">{{_ "tpl_notes_use_theirs"}}</button>
+                    </div>
+                    {{/if}}
                     <textarea class="form-control tpl-notes-input" rows="12">{{notes}}</textarea>
                     <p class="text-danger tpl-notes-error">{{error}}</p>
                 </div>

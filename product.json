@@ -3,7 +3,7 @@
   "title": "OpenMetaTemplate",
   "description": "A minimal product for OpenMetaPlatform: projects with notes.",
   "version": "0.2.0",
-  "platform": "0.3",
+  "platform": "0.4",
   "prefix": "Tpl",
   "license": "MIT"
 }
