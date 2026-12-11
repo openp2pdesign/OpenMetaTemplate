@@ -7,7 +7,7 @@ export const brand = {
     // attached to the name with no space, like OpenMetaDesign's "÷÷÷": here
     // "□□□" (U+25A1 three times), so the page title reads "□□□OpenMetaTemplate".
     // It is shown exactly as written. Plain text, at most 8 characters.
-    mark: '□□□',
+    mark: '---',
     title: 'OpenMetaTemplate',
     description: 'A minimal product for OpenMetaPlatform: projects with notes.',
     logo: {
