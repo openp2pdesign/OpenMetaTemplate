@@ -52,8 +52,10 @@ contract it follows is in the platform's `docs/platform/PRODUCT-CONTRACT.md`.
   by the platform at startup.
   - `both.js`: client and server: the brand, the project's `notes` field
     (`projectFields`), the setting `tplNotesHint` (`settingsFields`), the texts.
-  - `server.js`: the method `tplEditNotes` (`editProject`: editors only, one
-    version per edit).
+  - `server.js`: the method `tplEditNotes(projectId, { from, to })`
+    (`updateProjectFields`, platform 0.4: editors only; saved only if the
+    notes are still `from`, else a conflict; one version per edit, quick
+    saves merged).
   - `client.js`: the templates, and `projectPage` (the Notes tab; its title is
     an i18n key).
 - `brand.js`: title, description, example mark, logos and favicon.

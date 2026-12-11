@@ -28,6 +28,8 @@ const verdict = r => r.error === 'not-authorized' ? 'DENIED' : r.error !== undef
   const b = await chromium.launch({ channel: 'chrome' });
   const db = (await MongoClient.connect(mongoUrl)).db();
   const project = id => db.collection('projects').findOne({ _id: id });
+  // Platform 0.4: the versions are in their own collection
+  const versions = id => db.collection('projectVersions').find({ projectId: id }).sort({ number: 1 }).toArray();
   const t = Date.now().toString(36), nameO = 'notesown' + t, nameI = 'notesinv' + t, nameS = 'notesstr' + t;
   const O = await register(b, nameO), I = await register(b, nameI), S = await register(b, nameS);
   const admin = await login(b, adminUser);
@@ -44,11 +46,14 @@ const verdict = r => r.error === 'not-authorized' ? 'DENIED' : r.error !== undef
   for (const [label, p, want] of [['owner', O, 'ALLOWED'], ['invited', I, 'ALLOWED'], ['admin', admin, 'ALLOWED'], ['stranger', S, 'DENIED'], ['anonymous', anon, 'DENIED']]) {
     const before = await project(pid);
     const text = 'notes by ' + label;
-    check('tplEditNotes as ' + label, verdict(await callIn(p, 'tplEditNotes', pid, text)), want);
+    const vBefore = await versions(pid);
+    check('tplEditNotes as ' + label, verdict(await callIn(p, 'tplEditNotes', pid, { from: before.notes || null, to: text })), want);
     const after = await project(pid);
+    const vAfter = await versions(pid);
     if (want === 'ALLOWED') {
       check(label + ': notes stored', after.notes, text);
-      check(label + ': one version more, numbered', [after.versions.length - before.versions.length, after.versions[after.versions.length - 1].number, after.versionsCount], [1, after.versions.length, after.versions.length]);
+      check(label + ': one version more, numbered', [vAfter.length - vBefore.length, vAfter[vAfter.length - 1].number, after.versionsCount], [1, vAfter.length, vAfter.length]);
+      check(label + ': the version is the change', vAfter[vAfter.length - 1].fields, { notes: { from: before.notes || null, to: text } });
       const me = await p.evaluate(() => Meteor.userId());
       check(label + ': in the project users', after.users.some(u => u.userId === me || u.id === me || u === me), true);
     } else {
@@ -57,8 +62,14 @@ const verdict = r => r.error === 'not-authorized' ? 'DENIED' : r.error !== undef
   }
   // Bad arguments; notes through the platform's generic field editor
   check('tplEditNotes with an object', verdict(await callIn(O, 'tplEditNotes', pid, { $set: { title: 'x' } })), 'ERROR 400');
-  check('tplEditNotes too long (schema max)', verdict(await callIn(O, 'tplEditNotes', pid, 'x'.repeat(10001))), 'ERROR 400');
-  check('tplEditNotes unknown project (owner)', verdict(await callIn(O, 'tplEditNotes', 'noSuchProject' + t, 'x')), 'DENIED');
+  check('tplEditNotes with a plain string (before 0.4)', verdict(await callIn(O, 'tplEditNotes', pid, 'x')), 'ERROR 400');
+  check('tplEditNotes too long (schema max)', verdict(await callIn(O, 'tplEditNotes', pid, { from: 'notes by admin', to: 'x'.repeat(10001) })), 'ERROR invalid');
+  check('tplEditNotes unknown project (owner)', verdict(await callIn(O, 'tplEditNotes', 'noSuchProject' + t, { from: null, to: 'x' })), 'DENIED');
+  // The per-field check: notes saved from a stale copy are a conflict, nothing is saved
+  {
+    const r = (await callIn(I, 'tplEditNotes', pid, { from: 'stale notes', to: 'from a stale copy' })).result;
+    check('tplEditNotes from a stale copy: conflict with the current notes and who saved them', [r.status, r.conflicts.notes.current, r.conflicts.notes.by, (await project(pid)).notes], ['conflict', 'notes by admin', adminUser, 'notes by admin']);
+  }
   check('editProjectField notes', verdict(await callIn(O, 'editProjectField', pid, 'notes', 'x')), 'ERROR invalid-field');
 
   // The UI: the Notes tab, its editor modal, for the invited user and the stranger
@@ -84,6 +95,30 @@ const verdict = r => r.error === 'not-authorized' ? 'DENIED' : r.error !== undef
   check('UI stranger: the project is not on the client', await S.evaluate(id => !!require('/lib/collections/projects.js').Projects.findOne(id), pid), false);
   check('UI stranger: notes unchanged', (await project(pid)).notes, 'line 1\nline 2 by invited');
   check('UI page errors', ri.errors, []);
+  // Two editors open at once (owner and invited): the invited user saves; the owner, still typing, keeps their text
+  // (the editor is a copy), then saves: a conflict showing both texts; "Save mine instead" stores the owner's
+  {
+    const open = async p => {
+      await p.goto(base + '/projects/' + pid); await p.waitForSelector('a[href="#view-notes"]', { timeout: 20000 }); await p.waitForTimeout(1500);
+      await p.click('a[href="#view-notes"]'); await p.waitForSelector('#view-notes .tpl-notes-edit', { state: 'visible' });
+      await p.click('#view-notes .tpl-notes-edit'); await p.waitForSelector('.tpl-notes-edit-modal.show .tpl-notes-input');
+    };
+    await open(O); await open(I);
+    await O.fill('.tpl-notes-input', 'owner is typing');
+    await I.fill('.tpl-notes-input', 'invited saved first'); await I.click('.tpl-notes-save'); await I.waitForTimeout(1500);
+    check('UI two editors: the owner\'s typing is not replaced by the other save', await O.inputValue('.tpl-notes-input'), 'owner is typing');
+    await O.click('.tpl-notes-save'); await O.waitForSelector('.tpl-notes-conflict', { timeout: 5000 }).catch(() => {});
+    const shown = await O.evaluate(() => ({
+      alert: !!document.querySelector('.tpl-notes-conflict'), theirs: (document.querySelector('.tpl-notes-theirs') || {}).innerText,
+      by: ((document.querySelector('.tpl-notes-conflict strong') || {}).innerText || '').trim(), mine: document.querySelector('.tpl-notes-input').value,
+      open: !!document.querySelector('.tpl-notes-edit-modal.show') }));
+    check('UI conflict: shown, with their text, who, and mine still in the box', shown, { alert: true, theirs: 'invited saved first', by: nameI, mine: 'owner is typing', open: true });
+    check('UI conflict: nothing of the owner saved', (await project(pid)).notes, 'invited saved first');
+    await O.screenshot({ path: screenshotsDir + '/notes-conflict.png' });
+    await O.click('.tpl-notes-use-mine'); await O.waitForTimeout(1500);
+    check('UI conflict: "Save mine instead" stores the owner\'s text and closes', [(await project(pid)).notes, !!(await O.$('.tpl-notes-edit-modal.show'))], ['owner is typing', false]);
+    check('UI two editors: page errors', O.errors.concat(I.errors), []);
+  }
   await S.screenshot({ path: screenshotsDir + '/notes-stranger.png' });
   // The brand: title, logo, theme colour; the product's texts
   // The page title is the brand's mark (if any) followed by its title (brand-mark): read both from the product's brand.js
@@ -110,13 +145,17 @@ const verdict = r => r.error === 'not-authorized' ? 'DENIED' : r.error !== undef
 
   // Clearing the notes: the field is removed, the edit is a version
   {
-    const before = (await project(pid)).versions.length;
-    check('tplEditNotes empty', verdict(await callIn(O, 'tplEditNotes', pid, '  ')), 'ALLOWED');
+    const before = (await versions(pid)).length;
+    check('tplEditNotes empty', verdict(await callIn(O, 'tplEditNotes', pid, { from: (await project(pid)).notes, to: '  ' })), 'ALLOWED');
     const after = await project(pid);
-    check('empty: notes removed, one version more', ['notes' in after, after.versions.length - before], [false, 1]);
+    // The owner saved the notes a few seconds ago ("Save mine instead"), and that is still the last version: within
+    // 60 s the same user's edits of the same field merge into one version (platform 0.4), which now ends empty
+    const vs = await versions(pid), last = vs[vs.length - 1];
+    check('empty: notes removed, merged into the owner\'s last version', ['notes' in after, vs.length - before, last.updatedAtBy, last.fields.notes], [false, 0, nameO, { from: 'invited saved first', to: null }]);
   }
   check('deleteProject by the owner', verdict(await callIn(O, 'deleteProject', pid)), 'ALLOWED');
   check('project gone', await project(pid), null);
+  check('its versions gone', (await versions(pid)).length, 0);
   console.log(failures ? failures + ' FAILURES' : 'ALL PASS');
   if (out) fs.writeFileSync(out, JSON.stringify(report, null, 1));
   await b.close(); process.exit(0);
