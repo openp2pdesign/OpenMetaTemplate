@@ -103,4 +103,4 @@ ${lines.join('\n')}
 }
 `;
 fs.writeFileSync(output, css);
-console.log(`tokens-to-daisyui: ${Object.keys(theme).length} theme variables -> ${path.relative(process.cwd(), output)}`);
+console.log(`tokens-to-daisyui: ${lines.length} theme variables -> ${path.relative(process.cwd(), output)}`);
