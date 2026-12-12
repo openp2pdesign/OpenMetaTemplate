@@ -1,0 +1,11 @@
+<!-- UI SPIKE ONLY (branch ui-spike-daisyui), step 3: the platform's Login template rebuilt with daisyUI + Tailwind,
+     no Bootstrap (copied over app/client/templates/login/login.html in the throwaway clone). The heading gets its size
+     from classes: without Bootstrap's reboot (and with Tailwind's preflight) h1 has no size of its own. The form is
+     useraccounts:bootstrap's (its markup can't be changed here): its Bootstrap 3 class names are mapped to daisyUI in
+     ../platform-ui.input.css. -->
+<template name="Login">
+  <div class="login omp-login">
+    <h1 class="text-4xl font-bold leading-tight mb-6 mt-2">{{_ "sign_in"}}</h1>
+    {{> atForm}}
+  </div>
+</template>

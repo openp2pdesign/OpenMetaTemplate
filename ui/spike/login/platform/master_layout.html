@@ -1,0 +1,87 @@
+<!-- UI SPIKE ONLY (branch ui-spike-daisyui), step 3: the platform's MasterLayout rebuilt with daisyUI + Tailwind,
+     no Bootstrap. Copied over app/client/templates/layouts/master_layout/master_layout.html in the throwaway platform
+     clone. What Bootstrap gave and what replaces it:
+     - navbar navbar-expand-md fixed-top        -> daisyUI navbar + Tailwind fixed/inset/z (plain CSS in main.css stays)
+     - collapse + data-bs-toggle (Bootstrap JS)  -> daisyUI dropdown opened by focus (CSS only, no JS), md:hidden
+     - navbar-nav / nav-item / nav-link          -> daisyUI menu menu-horizontal (desktop) and menu (mobile)
+     - container                                 -> .omp-container (plain CSS: Bootstrap's max-widths and gutters)
+     - d-lg-none / d-none d-lg-inline / img-fluid -> lg:hidden / hidden lg:inline / max-w-full h-auto
+     - visually-hidden, rounded-circle, ms-auto   -> sr-only, rounded-full, (flex-1 on the brand)
+     The items are written once (MasterLayoutNavItems) and shown in both menus; sign out is a class, not an id. -->
+<template name="MasterLayout">
+    <nav class="navbar omp-navbar fixed top-0 inset-x-0 z-30 bg-base-100 p-0" role="navigation">
+        <div class="omp-container flex w-full items-center">
+            <div class="flex-1">
+                {{#linkTo route="home" class="navbar-brand inline-flex items-center"}}
+                    {{#if brand.logo}}
+                    <img class="max-w-full h-auto lg:hidden" src="{{brand.logo.small}}" alt="{{brand.displayName}}">
+                    <img class="max-w-full h-auto hidden lg:inline" src="{{brand.logo.large}}" alt="{{brand.displayName}}">
+                    {{else}}
+                    {{> BrandName}}
+                    {{/if}}
+                {{/linkTo}}
+            </div>
+            <ul class="menu menu-horizontal hidden md:flex items-center gap-1 p-0">
+                {{> MasterLayoutNavItems}}
+            </ul>
+            <div class="dropdown dropdown-end md:hidden">
+                <div tabindex="0" role="button" class="btn btn-ghost btn-square border border-base-content/40" data-omp-nav-toggle aria-label="{{_ "toggle_navigation"}}">
+                    <i class="fa fa-bars text-lg" aria-hidden="true"></i>
+                    <span class="sr-only">{{_ "toggle_navigation"}}</span>
+                </div>
+                <ul tabindex="-1" class="menu dropdown-content bg-base-100 rounded-box z-40 mt-3 w-60 p-2 shadow">
+                    {{> MasterLayoutNavItems}}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="main omp-container">
+        {{> yield}}
+    </div>
+    {{> ChatDock host="page"}}
+</template>
+
+<template name="MasterLayoutNavItems">
+    {{#if currentUser}}
+        <li>
+            {{#linkTo route="Login" class="omp-nav-link"}}
+                {{#with currentUserData}}
+                    <img src={{profile.avatar}} class="rounded-full size-6" alt="" /> {{_ "me"}}
+                {{/with}}
+            {{/linkTo}}
+        </li>
+        <li>
+            {{#linkTo route="projectsList" class="omp-nav-link"}}
+                <i class="fa fa-cubes"></i>
+                {{_ "my_projects"}}
+            {{/linkTo}}
+        </li>
+        {{#if isInRole 'admin'}}
+            <li>
+                {{#linkTo route="admin" class="omp-nav-link"}}
+                    <i class="fa fa-cogs"></i>
+                    {{_ "admin"}}
+                {{/linkTo}}
+            </li>
+        {{/if}}
+        <li>
+            {{#linkTo route="AppHelp" class="omp-nav-link"}}
+                <i class="fa fa-question-circle"></i>
+                {{_ "help"}}
+            {{/linkTo}}
+        </li>
+        <li>
+            <a class="omp-nav-link omp-signout" href="#">
+                <i class="fa fa-sign-out"></i>
+                {{_ "sign_out"}}
+            </a>
+        </li>
+    {{else}}
+        <li>
+            {{#linkTo route="Login" class="omp-nav-link"}}
+                <i class="fa fa-sign-in"></i>
+                {{_ "sign_in"}}
+            {{/linkTo}}
+        </li>
+    {{/if}}
+</template>

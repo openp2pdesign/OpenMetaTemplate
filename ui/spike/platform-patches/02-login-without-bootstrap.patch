@@ -1,0 +1,220 @@
+diff --git a/app/client/lib/bootstrap.js b/app/client/lib/bootstrap.js
+index 10152c7..3c79c62 100644
+--- a/app/client/lib/bootstrap.js
++++ b/app/client/lib/bootstrap.js
+@@ -8,4 +8,5 @@
+ // node_modules CSS would be injected after it and override it). The copy is
+ // made by scripts/copy-vendor-css.js on every `meteor npm install` (or with
+ // `meteor npm run copy-css`) and is not committed.
+-import 'bootstrap/dist/js/bootstrap.js';
++// SPIKE (ui-spike-daisyui) step 3: no Bootstrap JS
++// import 'bootstrap/dist/js/bootstrap.js';
+diff --git a/app/client/templates/layouts/master_layout/master_layout.html b/app/client/templates/layouts/master_layout/master_layout.html
+index 5df3d0b..65997bb 100644
+--- a/app/client/templates/layouts/master_layout/master_layout.html
++++ b/app/client/templates/layouts/master_layout/master_layout.html
+@@ -1,83 +1,87 @@
++<!-- UI SPIKE ONLY (branch ui-spike-daisyui), step 3: the platform's MasterLayout rebuilt with daisyUI + Tailwind,
++     no Bootstrap. Copied over app/client/templates/layouts/master_layout/master_layout.html in the throwaway platform
++     clone. What Bootstrap gave and what replaces it:
++     - navbar navbar-expand-md fixed-top        -> daisyUI navbar + Tailwind fixed/inset/z (plain CSS in main.css stays)
++     - collapse + data-bs-toggle (Bootstrap JS)  -> daisyUI dropdown opened by focus (CSS only, no JS), md:hidden
++     - navbar-nav / nav-item / nav-link          -> daisyUI menu menu-horizontal (desktop) and menu (mobile)
++     - container                                 -> .omp-container (plain CSS: Bootstrap's max-widths and gutters)
++     - d-lg-none / d-none d-lg-inline / img-fluid -> lg:hidden / hidden lg:inline / max-w-full h-auto
++     - visually-hidden, rounded-circle, ms-auto   -> sr-only, rounded-full, (flex-1 on the brand)
++     The items are written once (MasterLayoutNavItems) and shown in both menus; sign out is a class, not an id. -->
+ <template name="MasterLayout">
+-    <nav class="navbar navbar-expand-md fixed-top" role="navigation">
+-        <div class="container">
+-            {{#linkTo route="home" class="navbar-brand"}}
+-                {{#if brand.logo}}
+-                <img class="img-fluid d-lg-none" src="{{brand.logo.small}}" alt="{{brand.displayName}}">
+-                <img class="img-fluid d-none d-lg-inline" src="{{brand.logo.large}}" alt="{{brand.displayName}}">
+-                {{else}}
+-                {{> BrandName}}
+-                {{/if}}
+-            {{/linkTo}}
+-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navigationbar" aria-controls="navigationbar" aria-expanded="false">
+-                <span class="visually-hidden">{{_ "toggle_navigation"}}</span>
+-                <span class="navbar-toggler-icon"></span>
+-            </button>
+-            <div class="collapse navbar-collapse" id="navigationbar">
+-                <ul class="navbar-nav ms-auto">
+-                    {{#if currentUser}}
+-                        <li class="nav-item">
+-                            {{#linkTo route="Login" class="nav-link"}}
+-                                {{#with currentUserData}}
+-                                    <img src={{profile.avatar}} class="rounded-circle" /> {{_ "me"}}
+-                                {{/with}}
+-                            {{/linkTo}}
+-                        </li>
+-                        <li class="nav-item">
+-                            {{#linkTo route="projectsList" class="nav-link"}}
+-                                <i class="fa fa-cubes"></i>
+-                                {{_ "my_projects"}}
+-                            {{/linkTo}}
+-                        </li>
+-                        <!--
+-                        <li class="nav-item create-project">
+-                            {{#linkTo route="projectsViz" class="nav-link"}}
+-                                <i class="fa fa-plus"></i>
+-                                <i class="fa fa-cube"></i>
+-                                {{_ "new_project"}}
+-                            {{/linkTo}}
+-                        </li>
+-                        -->
+-                        {{#if isInRole 'admin'}}
+-                            <li class="nav-item">
+-                                {{#linkTo route="admin" class="nav-link"}}
+-                                    <i class="fa fa-cogs"></i>
+-                                    {{_ "admin"}}
+-                                {{/linkTo}}
+-                            </li>
+-                        {{/if}}
+-                        <!-- Translation -->
+-                        <!--
+-                        <li class="nav-item">
+-                            {{> I18nDropdown}}
+-                        </li>
+-                        -->
+-                        <li class="nav-item">
+-                            {{#linkTo route="AppHelp" class="nav-link"}}
+-                                <i class="fa fa-question-circle"></i>
+-                                {{_ "help"}}
+-                            {{/linkTo}}
+-                        </li>
+-                        <li class="nav-item" id="signout">
+-                            <a class="nav-link" href="#">
+-                                <i class="fa fa-sign-out"></i>
+-                                {{_ "sign_out"}}
+-                            </a>
+-                        </li>
++    <nav class="navbar omp-navbar fixed top-0 inset-x-0 z-30 bg-base-100 p-0" role="navigation">
++        <div class="omp-container flex w-full items-center">
++            <div class="flex-1">
++                {{#linkTo route="home" class="navbar-brand inline-flex items-center"}}
++                    {{#if brand.logo}}
++                    <img class="max-w-full h-auto lg:hidden" src="{{brand.logo.small}}" alt="{{brand.displayName}}">
++                    <img class="max-w-full h-auto hidden lg:inline" src="{{brand.logo.large}}" alt="{{brand.displayName}}">
+                     {{else}}
+-                        <li class="nav-item">
+-                            {{#linkTo route="Login" class="nav-link"}}
+-                                <i class="fa fa-sign-in"></i>
+-                                {{_ "sign_in"}}
+-                            {{/linkTo}}
+-                        </li>
++                    {{> BrandName}}
+                     {{/if}}
++                {{/linkTo}}
++            </div>
++            <ul class="menu menu-horizontal hidden md:flex items-center gap-1 p-0">
++                {{> MasterLayoutNavItems}}
++            </ul>
++            <div class="dropdown dropdown-end md:hidden">
++                <div tabindex="0" role="button" class="btn btn-ghost btn-square border border-base-content/40" data-omp-nav-toggle aria-label="{{_ "toggle_navigation"}}">
++                    <i class="fa fa-bars text-lg" aria-hidden="true"></i>
++                    <span class="sr-only">{{_ "toggle_navigation"}}</span>
++                </div>
++                <ul tabindex="-1" class="menu dropdown-content bg-base-100 rounded-box z-40 mt-3 w-60 p-2 shadow">
++                    {{> MasterLayoutNavItems}}
+                 </ul>
+             </div>
+         </div>
+     </nav>
+-    <div class="main container">
++    <div class="main omp-container">
+         {{> yield}}
+     </div>
+     {{> ChatDock host="page"}}
+ </template>
++
++<template name="MasterLayoutNavItems">
++    {{#if currentUser}}
++        <li>
++            {{#linkTo route="Login" class="omp-nav-link"}}
++                {{#with currentUserData}}
++                    <img src={{profile.avatar}} class="rounded-full size-6" alt="" /> {{_ "me"}}
++                {{/with}}
++            {{/linkTo}}
++        </li>
++        <li>
++            {{#linkTo route="projectsList" class="omp-nav-link"}}
++                <i class="fa fa-cubes"></i>
++                {{_ "my_projects"}}
++            {{/linkTo}}
++        </li>
++        {{#if isInRole 'admin'}}
++            <li>
++                {{#linkTo route="admin" class="omp-nav-link"}}
++                    <i class="fa fa-cogs"></i>
++                    {{_ "admin"}}
++                {{/linkTo}}
++            </li>
++        {{/if}}
++        <li>
++            {{#linkTo route="AppHelp" class="omp-nav-link"}}
++                <i class="fa fa-question-circle"></i>
++                {{_ "help"}}
++            {{/linkTo}}
++        </li>
++        <li>
++            <a class="omp-nav-link omp-signout" href="#">
++                <i class="fa fa-sign-out"></i>
++                {{_ "sign_out"}}
++            </a>
++        </li>
++    {{else}}
++        <li>
++            {{#linkTo route="Login" class="omp-nav-link"}}
++                <i class="fa fa-sign-in"></i>
++                {{_ "sign_in"}}
++            {{/linkTo}}
++        </li>
++    {{/if}}
++</template>
+diff --git a/app/client/templates/layouts/master_layout/master_layout.js b/app/client/templates/layouts/master_layout/master_layout.js
+index f156d4e..02108c7 100644
+--- a/app/client/templates/layouts/master_layout/master_layout.js
++++ b/app/client/templates/layouts/master_layout/master_layout.js
+@@ -17,7 +17,7 @@ Template.MasterLayout.helpers({
+ });
+ 
+ Template.MasterLayout.events({
+-    'click #signout': function(event) {
++    'click .omp-signout': function(event) {
+         event.preventDefault();
+         Meteor.logout(function() {
+             Router.go('/');
+diff --git a/app/client/templates/login/login.html b/app/client/templates/login/login.html
+index b262a6a..adba14d 100644
+--- a/app/client/templates/login/login.html
++++ b/app/client/templates/login/login.html
+@@ -1,6 +1,11 @@
++<!-- UI SPIKE ONLY (branch ui-spike-daisyui), step 3: the platform's Login template rebuilt with daisyUI + Tailwind,
++     no Bootstrap (copied over app/client/templates/login/login.html in the throwaway clone). The heading gets its size
++     from classes: without Bootstrap's reboot (and with Tailwind's preflight) h1 has no size of its own. The form is
++     useraccounts:bootstrap's (its markup can't be changed here): its Bootstrap 3 class names are mapped to daisyUI in
++     ../platform-ui.input.css. -->
+ <template name="Login">
+-  <div class="login">
+-    <h1>{{_ "sign_in"}}</h1>
++  <div class="login omp-login">
++    <h1 class="text-4xl font-bold leading-tight mb-6 mt-2">{{_ "sign_in"}}</h1>
+     {{> atForm}}
+   </div>
+ </template>
+diff --git a/app/scripts/copy-vendor-css.js b/app/scripts/copy-vendor-css.js
+index 03e8e8a..5e68087 100644
+--- a/app/scripts/copy-vendor-css.js
++++ b/app/scripts/copy-vendor-css.js
+@@ -11,8 +11,7 @@ const appDir = path.join(__dirname, '..');
+ 
+ // [source in node_modules, destination in the app]
+ const files = [
+-    ['bootstrap/dist/css/bootstrap.css',
+-        'client/lib/bootstrap/bootstrap.css'],
++    // SPIKE (ui-spike-daisyui) step 3: no Bootstrap CSS (client/lib/ui/ui.css instead)
+     ['select2/dist/css/select2.css',
+         'client/lib/select2/select2.css'],
+     ['@eonasdan/tempus-dominus/dist/css/tempus-dominus.css',
