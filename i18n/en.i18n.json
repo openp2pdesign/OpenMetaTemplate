@@ -15,5 +15,6 @@
   "tpl_notes_use_mine": "Save mine instead",
   "tpl_notes_use_theirs": "Take theirs into the box",
   "tpl_notes_gone": "This project no longer exists: the notes could not be saved.",
-  "tpl_settings_notes_hint": "Notes hint (shown above every project's notes):"
+  "tpl_settings_notes_hint": "Notes hint (shown above every project's notes):",
+  "tpl_annotate_tab_title": "annotate.js trial (spike)"
 }

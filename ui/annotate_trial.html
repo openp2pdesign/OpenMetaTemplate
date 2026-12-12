@@ -1,0 +1,34 @@
+<template name="TplAnnotateTrial">
+    <div class="tpl-at">
+        <h3>annotate.js trial <small class="text-muted">(spike, branch annotate-trial)</small></h3>
+        <p class="tpl-at-help">Pins, threads and statuses here are annotate.js comments, kept in the
+            <code>tplAnnotations</code> collection through Meteor methods and a publication. The buttons
+            re-render the cards with Blaze or redraw the SVG the way a D3 join does.</p>
+        <div class="tpl-at-controls btn-toolbar mb-3" role="toolbar">
+            <button type="button" class="btn btn-sm btn-outline-secondary me-2 tpl-at-update">Blaze: update text in place</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary me-2 tpl-at-replace">Blaze: replace the card nodes</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary me-2 tpl-at-reorder">Blaze: reverse the cards</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary me-2 tpl-at-redraw">SVG: redraw (remove + append)</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary me-2 tpl-at-move">SVG: move the nodes</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary me-2 tpl-at-shuffle">SVG: redraw in another order</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary me-2 tpl-at-ids">SVG ids: {{#if svgIds}}on{{else}}off{{/if}}</button>
+        </div>
+        <div class="tpl-at-cards">
+            {{#each cards}}
+                <div class="card tpl-at-card" id="tpl-at-card-{{id}}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{title}}</h5>
+                        <p class="card-text">{{body}} <span class="badge text-bg-light">render {{tick}}</span></p>
+                    </div>
+                </div>
+            {{/each}}
+        </div>
+        <div class="tpl-at-canvas">
+            <svg id="tpl-at-svg" class="tpl-at-svg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="A small network, like the project canvas"></svg>
+        </div>
+        <h5 class="mt-3">Bridge log</h5>
+        <ol class="tpl-at-log">
+            {{#each log}}<li>{{this}}</li>{{/each}}
+        </ol>
+    </div>
+</template>

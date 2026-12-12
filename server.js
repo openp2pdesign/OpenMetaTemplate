@@ -7,6 +7,8 @@
 import { check, Match } from 'meteor/check';
 import { defineProduct, updateProjectFields } from '/imports/platform/api.js';
 import './both.js';
+// annotate-trial spike
+import './annotations_server.js';
 
 Meteor.methods({
     // Changes the notes of a project: its editors only (owner, invited,
