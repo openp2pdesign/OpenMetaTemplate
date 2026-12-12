@@ -1,0 +1,18 @@
+{
+  "name": "openmetatemplate",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "description": "UI SPIKE ONLY (branch ui-spike-daisyui): Tailwind 4 + daisyUI 5 build tools, devDependencies only.",
+  "scripts": {
+    "spike:css": "tailwindcss -i ui/spike/tpl_spike.input.css -o ui/spike/tpl_spike.gen.css",
+    "spike:css:min": "tailwindcss -i ui/spike/tpl_spike.input.css -o ui/spike/tpl_spike.gen.css --minify",
+    "spike:css:watch": "tailwindcss -i ui/spike/tpl_spike.input.css -o ui/spike/tpl_spike.gen.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/postcss": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5"
+  }
+}

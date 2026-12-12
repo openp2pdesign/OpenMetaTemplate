@@ -1,0 +1,41 @@
+<!-- UI SPIKE ONLY (branch ui-spike-daisyui): daisyUI 5 components in Blaze. Not linked from any page: the spike's
+     browser script renders it with Blaze.render. Class names are written out in full (Tailwind finds them by
+     scanning this file: a class built from pieces, such as tpl:tab-{{x}}, would not be generated). -->
+<template name="TplSpike">
+  <div class="tpl-ui tpl:font-sans tpl:bg-base-100 tpl:text-base-content tpl:p-4 tpl:rounded-box tpl:border tpl:border-base-300" id="tpl-spike">
+    <div class="tpl:drawer">
+      <input id="tpl-spike-drawer" type="checkbox" class="tpl:drawer-toggle">
+      <div class="tpl:drawer-content tpl:flex tpl:flex-col tpl:gap-4">
+        <div class="tpl:flex tpl:items-center tpl:gap-2">
+          <button type="button" class="tpl:btn tpl:btn-primary" id="tpl-spike-count">Count</button>
+          <span class="tpl:badge tpl:badge-secondary" id="tpl-spike-count-badge">{{count}}</span>
+          <label for="tpl-spike-drawer" class="tpl:btn tpl:btn-outline tpl:drawer-button" id="tpl-spike-open">Open drawer</label>
+          <button type="button" class="tpl:btn tpl:btn-ghost" id="tpl-spike-rerender">Re-render block</button>
+        </div>
+
+        <div role="tablist" class="tpl:tabs tpl:tabs-box" id="tpl-spike-tabs">
+          {{#each tab in tabs}}
+            <a role="tab" class="tpl:tab {{#if isTab tab.id}}tpl:tab-active{{/if}}" data-tab="{{tab.id}}">{{tab.label}}</a>
+          {{/each}}
+        </div>
+        <div class="tpl:p-3 tpl:bg-base-200 tpl:rounded-box" id="tpl-spike-tab-panel">Panel: {{tabLabel}}</div>
+
+        {{#if showBlock}}
+          <div class="tpl:flex tpl:items-center tpl:gap-2" id="tpl-spike-block" data-generation="{{generation}}">
+            <input type="text" class="tpl:input" placeholder="Type here" value="{{text}}" id="tpl-spike-input">
+            <span class="tpl:badge tpl:badge-accent" id="tpl-spike-echo">{{textOrDash}}</span>
+            <code class="tpl:font-mono tpl:text-sm">generation {{generation}}</code>
+          </div>
+        {{/if}}
+      </div>
+      <div class="tpl:drawer-side tpl:z-50">
+        <label for="tpl-spike-drawer" aria-label="close sidebar" class="tpl:drawer-overlay"></label>
+        <ul class="tpl:menu tpl:bg-base-200 tpl:min-h-full tpl:w-64 tpl:p-4" id="tpl-spike-menu">
+          {{#each item in items}}
+            <li><a class="{{#if isTab item.id}}tpl:menu-active{{/if}}" data-tab="{{item.id}}">{{item.label}}</a></li>
+          {{/each}}
+        </ul>
+      </div>
+    </div>
+  </div>
+</template>

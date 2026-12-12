@@ -1,0 +1,34 @@
+/* UI SPIKE ONLY (branch ui-spike-daisyui): Tailwind 4 + daisyUI 5, scoped so that the platform's pages are not
+   restyled. Built to tpl_spike.gen.css by the Tailwind CLI (route b: npm run spike:css) or processed by Meteor's
+   PostCSS (route a).
+   - No global preflight (Tailwind's reset): only the theme variables and the utilities, and the preflight scoped
+     to .tpl-ui (tpl_spike.preflight.css, made by scope-preflight.mjs).
+   - Tailwind's prefix: utilities are tpl:flex, tpl:p-4... and theme variables --tpl-*.
+   - daisyUI has no prefix of its own: Tailwind's prefix covers its components too (tpl:btn, tpl:tabs...).
+     daisyUI's own prefix option is not used: with Tailwind's prefix its classes are never generated, and it
+     rewrites keyframe percentages (89.9999% -> 89.tpl-9999%).
+   - daisyUI's base styles that target :root (page colour, scrollbar, scroll lock) are excluded; its theme is on
+     .tpl-ui (theme root), not :root; the theme-controller selector (:root:has(...)) is excluded.
+   - Only the spike's own template is scanned for class names (source(none) + @source). */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tpl);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./tpl_spike.html";
+
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+  exclude: rootcolor, rootscrollgutter, rootscrolllock, scrollbar, themecontroller;
+}
+@import "./tpl_spike.theme.css";
+@import "./tpl_spike.preflight.css";
+
+/* The island: inside .tpl-ui, Bootstrap's styles are rolled back. Bootstrap is unlayered and Tailwind and daisyUI
+   are in cascade layers, so Bootstrap's reboot (button { border-radius: 0 }, a { color; text-decoration },
+   label { display: inline-block }, code { color }...) wins over them whatever the specificity. This rule is
+   unlayered too: revert-layer rolls every property (custom properties excepted) back to the layered rules, i.e. to
+   Tailwind and daisyUI, or to the browser's defaults. :not(#tpl-x) gives it an id's specificity, so it beats every
+   selector of Bootstrap's reboot. Nothing outside .tpl-ui is affected. */
+:is(.tpl-ui, .tpl-ui *, .tpl-ui ::before, .tpl-ui ::after, .tpl-ui ::placeholder):not(#tpl-x) {
+  all: revert-layer;
+}

@@ -1,0 +1,41 @@
+{
+  "$description": "UI SPIKE ONLY (branch ui-spike-daisyui). NOT passed to defineProduct: the platform never reads this file. The template's effective look made explicit (the platform's defaults, app/client/stylesheets/tokens.css: plain Bootstrap 5 with IBM Plex), in the W3C format of tokens.json. Group 'color' and 'font' use the platform's token names (PRODUCT-CONTRACT.md section 5); 'surface', 'status' and 'radius' are NOT platform tokens (the platform would refuse them at startup): a daisyUI theme needs them, so a real adoption would need the platform's token set extended.",
+  "color": {
+    "$type": "color",
+    "accent": { "$value": "#0d6efd", "$description": "Bootstrap primary (--bs-primary)" },
+    "accent-hover": { "$value": "#0b5ed7" },
+    "on-accent": { "$value": "#ffffff" },
+    "muted": { "$value": "#6c757d", "$description": "Bootstrap secondary text" },
+    "chart-1": { "$value": "#0d6efd" },
+    "chart-2": { "$value": "#198754", "$description": "Bootstrap success" }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "body": { "$value": ["IBM Plex Sans", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"] },
+    "mono": { "$value": ["IBM Plex Mono", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"] }
+  },
+  "surface": {
+    "$type": "color",
+    "$description": "spike only: Bootstrap's body background, light background, border colour and body text",
+    "base-100": { "$value": "#ffffff" },
+    "base-200": { "$value": "#f8f9fa" },
+    "base-300": { "$value": "#dee2e6" },
+    "base-content": { "$value": "#212529" },
+    "neutral": { "$value": "#212529" }
+  },
+  "status": {
+    "$type": "color",
+    "$description": "spike only: Bootstrap's info, success, warning, danger",
+    "info": { "$value": "#0dcaf0" },
+    "success": { "$value": "#198754" },
+    "warning": { "$value": "#ffc107" },
+    "error": { "$value": "#dc3545" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "spike only: Bootstrap's --bs-border-radius-lg, --bs-border-radius, --bs-border-radius-sm",
+    "box": { "$value": { "value": 0.5, "unit": "rem" } },
+    "field": { "$value": { "value": 0.375, "unit": "rem" } },
+    "selector": { "$value": { "value": 0.25, "unit": "rem" } }
+  }
+}
