@@ -1,0 +1,10 @@
+{
+    "name": "openmetatemplate-product",
+    "private": true,
+    "version": "0.2.0",
+    "description": "OpenMetaTemplate's npm dependencies, installed in OpenMetaPlatform's product slot. Branch annotate-trial only: annotate.js for a spike.",
+    "license": "MIT",
+    "dependencies": {
+        "@reviewjs/annotate": "1.6.0"
+    }
+}
