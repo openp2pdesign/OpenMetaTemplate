@@ -855,3 +855,39 @@ editor (`#984c0c` for this user, not `#0F766E`).
 
 Not run this time: the five platform pages with this panel's CSS loaded. Spike 2 measured the layered setup with 0
 differences; this panel adds only `.tpl-dz-panel`-scoped rules and a `[data-theme="tplpanel"]` selector.
+
+---
+
+# Spike 6 (branch `ui-spike-build`): the Tailwind + daisyUI build in the platform. NOT RUN YET: findings from reading, and the plan
+
+Stopped early (usage limit). Nothing was changed in the platform clone or run. This records what was read and the planned design.
+
+**Read (platform clone, d91c368):**
+- Students start the app with plain `meteor run` (`docs/students/README.md`), after `bin/use-product` and `meteor npm install`. There is no other start command; `npm start` is only `meteor run`.
+- `postinstall` runs `copy-vendor-css`, `install-product-deps` (`npm ci --omit=peer --omit=dev` in the slot) and `copy-product-public`. `bin/use-product` runs the last two.
+- The app has no `mainModule`, so `server/*.js` is loaded eagerly: a dev-only hook can live there. `.meteorignore` already ignores `scripts/`.
+- The Dockerfile's build stage runs `meteor npm ci`, which includes devDependencies, then `install-product-deps`, `copy-css`, `copy-product-public` and `meteor build`. The runtime stage copies only the bundle. Docker's CLI is installed here, but its daemon was not running.
+- The root `.gitignore` ignores the slot (`/app/imports/product/*`). Tailwind 4 skips gitignored files in automatic detection, so it must be checked that an explicit `@source` still scans the slot.
+- OMD's `product.json` has prefix `Omd` and platform 0.4, and its repo is clean on `master`.
+
+**Planned design** (to run and measure):
+- **Dependencies:** `tailwindcss` 4.3.5, `@tailwindcss/cli` 4.3.5 and `daisyui` 5.8.3 as the platform's **devDependencies**, so they stay out of the runtime bundle. The product's own Tailwind devDependencies are dropped.
+- **Build script:** `app/scripts/build-ui-css.js` reads the slot's `product.json` prefix, because Tailwind allows one prefix per build. It writes `app/.ui-build/input.css` (a hidden folder, so Meteor ignores it) containing:
+  - the prefix, from `product.json`;
+  - the scoped preflight in `components`, generated from `tailwindcss/preflight.css`;
+  - a default theme on `.<prefix>-ui`;
+  - an `@source` for the slot (html and js, excluding `tests/` and `node_modules`) and one for `client/`;
+  - an optional product entry, `imports/product/ui/tailwind.css`, for extra themes and unlayered rules.
+
+  It writes `app/client/lib/ui/ui.gen.css` (gitignored) and `ui.status.css`: empty normally, a red `body::before` banner when the build fails. `--watch` mode exits when it is orphaned (`process.ppid` changes), so a server restart respawns it cleanly.
+- **Dev hook:** `app/server/ui_css_dev.js` runs only when `Meteor.isDevelopment`. It finds the app folder by walking up to `.meteor/release`, spawns the watcher, and logs clearly if it exits.
+- **Bootstrap layer:** platform patch 01, Bootstrap in `@layer bootstrap`.
+- **Product switch:** `bin/use-product` and `postinstall` run a one-shot `build-ui-css`.
+- **Docker:** `RUN meteor npm run build-ui-css` after `copy-css`. Then check that the bundle has no Tailwind packages.
+- **Check script:** `app/scripts/check-ui-css.js` for CI and local use:
+  - fails if a rebuild differs from the generated file;
+  - fails if a template uses a `<prefix>:` class missing from the CSS;
+  - warns on class names built from pieces;
+  - flags unprefixed Tailwind-only classes, using a no-prefix build compared with Bootstrap's class list.
+
+  Proposed fallback for classes built from pieces: `@source inline(...)` in the product entry.
