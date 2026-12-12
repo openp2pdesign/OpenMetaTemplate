@@ -1,0 +1,160 @@
+<!-- UI SPIKE ONLY (branch ui-spike-alt): Web Awesome 3 in Blaze. Not linked from any page: tests/app/spike_wa.js
+     renders TplWa (the test bench) and TplWaPanel (the right panel of the mockup) with Blaze.render. -->
+
+<!-- The test bench: one of each component of the mockup, and the cases to check in Blaze -->
+<template name="TplWa">
+    <div class="tpl-wa" id="tpl-wa">
+        <h2 class="tpl-wa-title">Web Awesome in Blaze</h2>
+
+        <!-- Attributes from helpers, re-rendered reactively; tooltip and popover; badge -->
+        <section class="tpl-wa-row">
+            <wa-button id="tpl-wa-btn" variant="{{variant}}" size="small" {{disabledAttr}}>Count {{count}}</wa-button>
+            <wa-badge id="tpl-wa-badge" variant="{{variant}}" pill>{{count}}</wa-badge>
+            <wa-tooltip for="tpl-wa-btn" id="tpl-wa-tooltip">Clicked {{count}} times</wa-tooltip>
+            <wa-button id="tpl-wa-pop-btn" size="small" appearance="outlined">Popover</wa-button>
+            <wa-popover for="tpl-wa-pop-btn" id="tpl-wa-popover">Popover: {{count}}</wa-popover>
+            <wa-button id="tpl-wa-drawer-btn" size="small" appearance="outlined">Drawer</wa-button>
+            <wa-button id="tpl-wa-dialog-btn" size="small" appearance="outlined">Dialog</wa-button>
+        </section>
+
+        <!-- Tabs: the active one from a helper -->
+        <wa-tab-group id="tpl-wa-tabs" active="{{activeTab}}">
+            <wa-tab panel="details">Details</wa-tab>
+            <wa-tab panel="chat">Chat</wa-tab>
+            <wa-tab panel="pins">Pins</wa-tab>
+            <wa-tab-panel name="details">Details panel</wa-tab-panel>
+            <wa-tab-panel name="chat">Chat panel</wa-tab-panel>
+            <wa-tab-panel name="pins">Pins panel</wa-tab-panel>
+        </wa-tab-group>
+
+        <!-- A form: form-associated inputs, submit, Enter, required -->
+        <form id="tpl-wa-form" class="tpl-wa-form">
+            <wa-input id="tpl-wa-input" name="title" label="{{inputLabel}}" value="{{inputValue}}" size="small"></wa-input>
+            <wa-select id="tpl-wa-kind" name="kind" label="Kind" value="activity" size="small">
+                <wa-option value="activity">Activity</wa-option>
+                <wa-option value="interaction">Interaction</wa-option>
+            </wa-select>
+            <wa-input id="tpl-wa-required" name="code" label="Code (required)" {{requiredAttr}} size="small"></wa-input>
+            <wa-button type="submit" id="tpl-wa-submit" variant="brand" size="small">Submit</wa-button>
+        </form>
+
+        <!-- A block destroyed and re-created -->
+        {{#if showBlock}}
+        <div id="tpl-wa-block" class="tpl-wa-row">
+            <wa-button id="tpl-wa-block-btn" size="small">In the block</wa-button>
+            <wa-input id="tpl-wa-block-input" size="small" value="{{blockValue}}"></wa-input>
+        </div>
+        {{/if}}
+
+        <!-- What the event maps saw -->
+        <pre id="tpl-wa-log" class="tpl-wa-log">{{#each log}}{{this}}
+{{/each}}</pre>
+
+        <wa-drawer id="tpl-wa-drawer" label="Drawer" {{drawerOpenAttr}}>
+            Drawer content
+        </wa-drawer>
+
+        <!-- A dialog with popups in it: select2 left at its default (the end of body), select2 with dropdownParent
+             inside the dialog, and Web Awesome's own select -->
+        <wa-dialog id="tpl-wa-dialog" label="Dialog" {{dialogOpenAttr}}>
+            <p>Popups over an open dialog</p>
+            <label for="tpl-wa-s2-body">select2, dropdown at the end of body</label>
+            <select id="tpl-wa-s2-body" class="tpl-wa-s2">
+                <option value="a">Alpha</option><option value="b">Beta</option><option value="c">Gamma</option>
+            </select>
+            <label for="tpl-wa-s2-inside">select2, dropdownParent inside the dialog</label>
+            <div id="tpl-wa-s2-parent" class="tpl-wa-s2-parent">
+                <select id="tpl-wa-s2-inside" class="tpl-wa-s2">
+                    <option value="a">Alpha</option><option value="b">Beta</option><option value="c">Gamma</option>
+                </select>
+            </div>
+            <wa-select id="tpl-wa-dialog-select" label="wa-select" value="a" size="small">
+                <wa-option value="a">Alpha</wa-option><wa-option value="b">Beta</wa-option><wa-option value="c">Gamma</wa-option>
+            </wa-select>
+            <wa-button slot="footer" variant="brand" size="small" data-dialog="close">Close</wa-button>
+        </wa-dialog>
+    </div>
+</template>
+
+<!-- The right panel of the mockup: Details | Chat | Pins, a field with the orange edit button, the presence outline.
+     The Notes field is real (the project's notes, saved by tplEditNotes through formSession). -->
+<template name="TplWaPanel">
+    <aside class="tpl-wa-panel wa-theme-default" id="tpl-wa-panel">
+        <header class="tpl-wa-panel-head">
+            <div class="tpl-wa-panel-kicker"><span class="tpl-wa-mono">A1</span> Activity</div>
+            <h3 class="tpl-wa-panel-title">Teaching unit on energy</h3>
+        </header>
+        <wa-tab-group class="tpl-wa-panel-tabs" id="tpl-wa-panel-tabs">
+            <wa-tab panel="details">Details</wa-tab>
+            <wa-tab panel="chat">Chat <wa-badge variant="brand" pill>3</wa-badge></wa-tab>
+            <wa-tab panel="pins">Pins <wa-badge variant="neutral" pill>2</wa-badge></wa-tab>
+
+            <wa-tab-panel name="details">
+                <dl class="tpl-wa-fields">
+                    <div class="tpl-wa-field">
+                        <dt>Subject</dt>
+                        <dd>Year 9 students</dd>
+                    </div>
+                    <div class="tpl-wa-field">
+                        <dt>Object</dt>
+                        <dd>Understanding energy transfer</dd>
+                    </div>
+                    <div class="tpl-wa-field tpl-wa-field-notes">
+                        <dt>
+                            Notes
+                            {{#unless editing}}
+                            <wa-button class="tpl-wa-edit" size="small" id="tpl-wa-panel-edit" title="Edit the notes">
+                                <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </wa-button>
+                            {{/unless}}
+                        </dt>
+                        <dd>
+                            {{#if editing}}
+                                {{> TplWaPanelEditor projectId=projectId done=done}}
+                            {{else}}
+                                <div class="tpl-wa-value" data-field="notes">{{notes}}</div>
+                            {{/if}}
+                        </dd>
+                    </div>
+                    <div class="tpl-wa-field">
+                        <dt>Tags</dt>
+                        <dd class="tpl-wa-tags">
+                            <wa-tag size="small">physics</wa-tag> <wa-tag size="small">lab</wa-tag>
+                        </dd>
+                    </div>
+                </dl>
+                <p class="tpl-wa-meta tpl-wa-mono">updated 12-12-2026 20:21 by tester1</p>
+            </wa-tab-panel>
+
+            <wa-tab-panel name="chat">
+                <ul class="tpl-wa-chat">
+                    <li><strong>tester2</strong> <span class="tpl-wa-mono">20:02</span><br>Is the object the same for all classes?</li>
+                    <li><strong>tester1</strong> <span class="tpl-wa-mono">20:05</span><br>For now yes, we split it later.</li>
+                    <li><strong>tester2</strong> <span class="tpl-wa-mono">20:06</span><br>OK, pinning this.</li>
+                </ul>
+                <div class="tpl-wa-chat-send">
+                    <wa-input size="small" placeholder="Write a message"></wa-input>
+                    <wa-button size="small" variant="brand">Send</wa-button>
+                </div>
+            </wa-tab-panel>
+
+            <wa-tab-panel name="pins">
+                <ul class="tpl-wa-pins">
+                    <li><wa-badge variant="warning">rule</wa-badge> Lab safety comes first</li>
+                    <li><wa-badge variant="success">outcome</wa-badge> A poster per group</li>
+                </ul>
+            </wa-tab-panel>
+        </wa-tab-group>
+    </aside>
+</template>
+
+<!-- The editor of the Notes field: formSession (the platform's form helper) with a widget for the wa-textarea -->
+<template name="TplWaPanelEditor">
+    <form class="tpl-wa-editor">
+        <wa-textarea data-field="notes" size="small" rows="3" id="tpl-wa-panel-notes"></wa-textarea>
+        <div class="tpl-wa-editor-actions">
+            <wa-button size="small" appearance="plain" class="tpl-wa-cancel">Cancel</wa-button>
+            <wa-button size="small" variant="brand" class="tpl-wa-save" data-form-save>Save</wa-button>
+        </div>
+    </form>
+</template>

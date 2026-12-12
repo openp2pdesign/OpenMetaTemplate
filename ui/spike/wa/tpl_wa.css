@@ -1,0 +1,85 @@
+/* UI SPIKE ONLY (branch ui-spike-alt): the Web Awesome test bench and the mockup's right panel. Product classes
+   (tpl-wa-*) only; Web Awesome's components style themselves in their shadow DOM from the --wa-* variables. */
+
+/* ---------------------------------------------------------------- the test bench */
+.tpl-wa {
+    font-family: var(--wa-font-family-body);
+    color: var(--wa-color-text-normal);
+    padding: 1rem;
+    background: var(--wa-color-surface-default);
+    border: 1px solid var(--wa-color-surface-border);
+    border-radius: var(--wa-border-radius-l);
+}
+.tpl-wa-title { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.75rem; }
+.tpl-wa-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; }
+.tpl-wa-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 0.5rem; align-items: end; margin: 0.75rem 0; }
+.tpl-wa-log {
+    font-family: var(--wa-font-family-code);
+    font-size: 0.75rem;
+    max-height: 12rem;
+    overflow: auto;
+    background: var(--wa-color-surface-lowered);
+    padding: 0.5rem;
+    margin: 0;
+}
+.tpl-wa-s2, .tpl-wa-s2-parent { width: 100%; margin-bottom: 0.5rem; }
+.tpl-wa-s2-parent { position: relative; }
+
+/* ---------------------------------------------------------------- the panel (mockup: right column, dense) */
+/* Density: Web Awesome scales its sizes with --wa-*-scale variables. They only take effect where the theme's
+   variables are declared (:root, or an element with the class wa-theme-default, which the panel has): set on any
+   other element they change nothing (measured). */
+.tpl-wa-panel {
+    /* 13px body text, 12px labels, a tighter line: ActivityGraph's side panel is 12px text, 16px lines */
+    --wa-font-size-scale: 0.8125;
+    --wa-space-scale: 0.75;
+    --wa-line-height-normal: 1.45;
+    --wa-form-control-height: 2rem;
+    /* The edit button's orange (no token: Bootstrap's orange) */
+    --tpl-color-edit: #fd7e14;
+    font-family: var(--wa-font-family-body);
+    font-size: var(--wa-font-size-s);
+    line-height: var(--wa-line-height-normal);
+    color: var(--wa-color-text-normal);
+    background: var(--wa-color-surface-default);
+    border-left: 1px solid var(--wa-color-surface-border);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.tpl-wa-panel-head { padding: var(--wa-space-m) var(--wa-space-l) var(--wa-space-s); }
+.tpl-wa-panel-kicker { font-size: var(--wa-font-size-xs); color: var(--wa-color-text-quiet); }
+.tpl-wa-panel-title { font-size: var(--wa-font-size-m); font-weight: 600; margin: 0.125rem 0 0; }
+.tpl-wa-panel-tabs { flex: 1; min-height: 0; }
+.tpl-wa-panel-tabs::part(body) { overflow: auto; }
+.tpl-wa-panel-tabs wa-tab-panel { --padding: var(--wa-space-m) var(--wa-space-l); }
+.tpl-wa-panel-tabs wa-tab::part(base) { padding: var(--wa-space-xs) var(--wa-space-m); }
+.tpl-wa-panel-tabs wa-tab wa-badge { margin-left: 0.3em; }
+.tpl-wa-mono { font-family: var(--wa-font-family-code); font-size: var(--wa-font-size-xs); color: var(--wa-color-text-quiet); }
+.tpl-wa-fields { margin: 0; }
+.tpl-wa-field { padding: var(--wa-space-xs) 0; border-bottom: 1px solid var(--wa-color-surface-border); }
+.tpl-wa-field dt {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: var(--wa-font-size-xs); font-weight: 500; color: var(--wa-color-text-quiet); margin-bottom: 0.125rem;
+}
+.tpl-wa-field dd { margin: 0; }
+.tpl-wa-value { white-space: pre-wrap; min-height: 1.25rem; padding: 0.125rem 0.25rem; margin: 0 -0.25rem; border-radius: var(--wa-border-radius-s); }
+.tpl-wa-edit::part(base) {
+    height: 1.5rem; width: 1.5rem; padding: 0;
+    /* A colour of its own: Web Awesome resolves the brand roles at :root, so a class that changes the brand scale on
+       the button (wa-brand-orange) does not reach its fill */
+    background-color: var(--tpl-color-edit); border-color: var(--tpl-color-edit); color: #fff;
+}
+.tpl-wa-editor wa-textarea { width: 100%; }
+.tpl-wa-editor-actions { display: flex; justify-content: flex-end; gap: var(--wa-space-xs); margin-top: var(--wa-space-xs); }
+.tpl-wa-tags wa-tag { margin-right: 0.25rem; }
+.tpl-wa-meta { margin: var(--wa-space-s) 0 0; }
+.tpl-wa-chat, .tpl-wa-pins { list-style: none; margin: 0; padding: 0; }
+.tpl-wa-chat li, .tpl-wa-pins li { padding: var(--wa-space-xs) 0; border-bottom: 1px solid var(--wa-color-surface-border); }
+.tpl-wa-chat-send { display: flex; gap: var(--wa-space-xs); margin-top: var(--wa-space-s); }
+.tpl-wa-chat-send wa-input { flex: 1; }
+
+/* select2 inside a wa-dialog: its dropdown (dropdownParent inside the dialog) is clipped by the dialog's scrolling
+   body; let the body overflow (the dialog's content is short) */
+#tpl-wa-dialog::part(body) { overflow: visible; }

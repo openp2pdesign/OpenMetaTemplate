@@ -12,6 +12,12 @@ import './ui/notes_edit.js';
 import './ui/spike/tpl_spike.gen.css';
 import './ui/spike/tpl_spike.html';
 import './ui/spike/tpl_spike.js';
+// UI SPIKE ONLY (branch ui-spike-alt): Web Awesome 3 (dependency @awesome.me/webawesome, no build step) and the
+// mockup's right panel with Bootstrap/Tabler classes. Not linked from any page. See ui/spike/README.md.
+import './ui/spike/wa/tpl_wa.html';
+import './ui/spike/wa/tpl_wa.js';
+import './ui/spike/tabler/tpl_tabler_panel.html';
+import './ui/spike/tabler/tpl_tabler_panel.js';
 
 export default defineProduct({
     // What the product draws on the platform's project page. Tab titles are
