@@ -5,6 +5,8 @@
 /* The right panel's theme: the mockup's values, on the panel (ui/spike/daisy/tpl_daisy_panel.html) */
 @plugin "daisyui/theme" {
   name: "tplpanel";
+  /* default: true is what makes daisyUI emit the theme on its root (without it: only [data-theme="tplpanel"]) */
+  default: true;
   root: ".tpl-dz-panel";
   color-scheme: light;
   --color-base-100: #ffffff;
