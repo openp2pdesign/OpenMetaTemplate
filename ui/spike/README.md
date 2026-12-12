@@ -518,3 +518,268 @@ It gives no new components beyond Bootstrap's, and it can't be adopted one page 
 
 **daisyUI** stays viable for a prefixed, gradual path (spike 2). It costs a Tailwind build step and a prefix, and gives
 CSS-only components with no JS weight.
+
+---
+
+# Spike 4: restyled Bootstrap baseline, and the Bootstrap 6 outlook (branch `ui-spike-alt`, steps 7 and 8)
+
+Same branch and throwaway platform clone (master d91c368), Meteor 3.6.2 dev on port 3100, Chrome via playwright-core.
+No dependency added. Bootstrap 6.0.0-alpha.2 (the newest on npm, tag `next`, 23 Nov 2026) was installed only in a
+scratch folder outside every repo, and its source cloned at tag `v6.0.0-alpha.2` (commit 03f96ca) to read the
+migration guide (`site/src/content/docs/guides/migration.mdx`), the browser page and `.browserslistrc`.
+
+## 7. Restyled Bootstrap baseline (run)
+
+`bs-skin/tpl_bs_skin.css`: the mockup's right panel under the platform's **Bootstrap 5.3.9, unchanged**, restyled only
+through our tokens (`--tpl-*`), Bootstrap's `--bs-*` variables and a few rules. **No markup change**: the markup is
+`TplTablerPanel`'s, as it is. Its Tabler-only classes (`datagrid-*`, `btn-orange`, `bg-*-lt`, `badge-outline`,
+`subheader`) do nothing under Bootstrap and are styled by the file. Scope: `.tpl-bs-skin` on the panel's container
+(the test puts it on the host; in a real screen, on the panel's root). `bs-skin/make-global.mjs` writes
+`tpl_bs_skin.global.css`, the same rules on `:root`, used only to measure a global restyle.
+
+Run with `tests/app/spike_wa.js panel` (`SPIKE_PANEL=TplTablerPanel`, `SPIKE_SKIN=1`: host class, 340px, and a
+check of 31 values against the mockup, lines `ref`): **ALL PASS** (two editors, presence, save through
+`formSession`).
+
+**Size of the override**
+
+| | |
+|---|---|
+| Lines (file) | 160; 142 without blank and comment lines; 24 rules |
+| Declarations | 129: 15 tokens, 58 `--bs-*` variables set (52 distinct), 56 plain properties |
+| For Bootstrap itself (global variables, component variables, the rules with no variable) | 77 |
+| For the panel's own pieces (product classes, the markup's Tabler-only classes) | 36 |
+| Type again on the container (only scoped: Bootstrap sets it on `<body>`) | 3 |
+| `!important` | **1**: the card body's top padding against the `pt-2` utility (`0.5rem !important`) |
+
+**How close it gets.** Mockup values matched: **29 of 31** with the override, **4 of 31** with Bootstrap alone
+(same markup). The two misses are the presence colour: the platform gives each editor a colour inline (`#984c0c`
+for this user, not the mockup's `#0F766E`); matching it would take `!important` against an inline style, not done.
+Matched: 340px, white, `#E2E8F0` left border; tabs 13px, active `#1D4ED8` with a 2px `#2563EB` underline, no box;
+body padding 16px; label 12px/600 `#475569`; value 13px/1.45 in a 1px `#E2E8F0` box, radius 6px, padding 8px 10px;
+the edit button 26x26, radius 6px, `#FDBA74` border, `#FFF7ED` fill, `#C2410C` 14px pencil; presence label 11px/600
+white, radius 4px; Save 13px/500, padding 6px 12px, radius 6px; the editor's text box like the value box; IBM Plex
+Sans, IBM Plex Mono 11px.
+
+| Density | Mockup | Bootstrap + override | Bootstrap, no override | Web Awesome (step 5) | Tabler (step 5) |
+|---|---|---|---|---|---|
+| Value text | 13px / 18.85px | 13px / 18.85px | 13px / 18.2px | 12px / 17.4px | 13px / 18.2px |
+| Field label | 12px / 600 | 12px / 600 | 13px / 400 | 11px / 500 | 12px, uppercase |
+| Tab height | | 32.8px | 32.2px | 31.8px | 32.2px |
+| Edit button | 26x26 | 26x26 | 24x24, no fill | 24px | 24px |
+| Save button | 13px / 500 | 13px / 500, 32.8px | 14px / 400, 31px | 12px, 32px | 12px, 32px |
+| 3-row text box | | 74.5px | 73px | 66.8px | 64px |
+
+The Web Awesome and Tabler panels were tuned to ActivityGraph in step 5, not to these values. All three land within
+about 2px of each other. Only the override was written against the mockup, so it matches by construction.
+
+**What resisted** (needed rules, not variables):
+- **Tabs:** Bootstrap's are boxed. The underline needs 3 rules.
+- **Form controls:** font size, padding and the blue focus ring are fixed values in the compiled CSS.
+- **`.btn-primary`:** its colours are literals. They are reached through 9 `--bs-btn-*` variables on the class.
+- **Headings:** `h3` is `calc(1.3rem + .6vw)`, with no variable.
+- **Spacing utilities:** they carry `!important`, hence the one above.
+- **Badges:** white text by default, so the markup's `bg-*-lt` badges were invisible.
+- **The platform's presence label:** a direct `font-weight`, not a variable. Its colour is inline.
+- **Bootstrap reads variables where they are declared:** `.btn`, `.nav` and `.card` declare theirs, so they must be
+  set on the component itself (0,2,0 beats `.btn-sm`'s 0,1,0), not on the container.
+
+**The five pages** (`spike_daisyui.js snapshot` + `spike_compare.js`; baseline S0 without the override, noise run
+S0b: 0 differences, 0 pixels):
+
+| | Computed-style differences | Pixels changed (tolerance 12) |
+|---|---|---|
+| Override scoped to `.tpl-bs-skin`, loaded by the product | **0 on all 5 pages** | 0. The notes modal shows 147,632 pixels off by one level under the backdrop, the same as spike 2. At tolerance 1 that is 14 pixels (0.001%), from the rebuild, not the CSS |
+| The same rules on `:root` (`SPIKE_INJECT=tpl_bs_skin.global.css`) | home 127, login 137, me 1,039, project 3,621, notes modal 3,695 | home 2.6%, login 7.9%, me 13.4%, project 8.4%, notes modal 11.1% |
+
+**Applied to all pages at once, what changes** (`screens/pages-bs-skin-global-*.png`):
+- **Type:** body text goes from 16px to 13px everywhere, and line height from 24px to 18.85px.
+- **Headings stay large:** they are sized in rem from `:root`.
+- **Colour:** text becomes slate.
+- **Buttons:** weight 500, the new blue, new padding.
+- **Inputs:** 8px 10px padding.
+- **Tabs:** the project page's tabs become underlined.
+- **Height:** pages get shorter.
+- **One regression:** badges with an inline background (the platform's "Here now", the version badge) get grey text
+  and become unreadable. The badge rule would have to leave them alone.
+
+The override can be applied globally, but then it is a restyle of the platform. That belongs in the platform's
+`tokens.css` (and a reviewed density for whole pages, not the panel's 13px), not in a product: this repo's rules forbid
+a product changing the platform's look.
+
+## 8. Bootstrap 6 outlook (alpha.2; read, plus one CSS-only run in the scratch clone)
+
+### Breaking changes that touch us
+
+From the migration guide, counted on our ~1,100 class uses with `bs6/bs6-impact.mjs`. The script checks every class
+of `bootstrap-inventory.json` against v6's compiled CSS (3,121 classes; present or gone), then gives each a category
+from the guide. Output: `bs6/bs6-impact.json`.
+
+| Change (guide) | Class uses | Classes | Platform / OMD / template / simple-chat / useraccounts |
+|---|---|---|---|
+| **Gone: responsive infix → prefix** (`col-lg-12` → `lg:col-12`, `text-md-end`, `d-lg-none`, `navbar-expand-md`) | **299** | 27 | |
+| **Gone: Modal → Dialog** (`<dialog class="dialog">`, `.modal-dialog`/`.modal-content` removed) | **94** | 7 | 14 modal templates |
+| **Gone: button variants** (`.btn-primary` → `.btn-solid.theme-primary`) | 58 | 6 | |
+| Gone: colour utilities (`.text-danger` → `.fg-danger`, `.text-bg-*` removed, `.text-body-secondary`) | 7 | 3 | |
+| Gone: alert variants (`.alert-info` → `.theme-info`): PNotify and useraccounts use them | 5 | 4 | |
+| Gone: Dropdown → Menu | 3 | 3 | |
+| Gone: navbar collapse → Drawer; `.clearfix` | 3 | 2 | |
+| **Total gone** (must be rewritten) | **469** | 52 | 200 / 245 / 17 / 3 / 4 |
+| Kept, changed: **grid gutters → CSS `gap`**, breakpoints lg 992→1024, xl 1200→1280px (`row`, `col-N`, `container`) | 153 | 6 | |
+| Kept, changed: **spacing scale remapped** (`mb-3` 1rem → 0.5rem, `mb-2`, `p-2`) | 50 | 3 | |
+| Kept, changed: `col-form-label` weight 500 | 43 | 1 | |
+| Kept, changed: `.fade` no longer needed (harmless) | 36 | 1 | |
+| Kept, changed: badge grey by default, `bg-*` on badges → `theme-*` | 14 | 3 | |
+| Kept, changed: navbar toggler/collapse; `.rounded` 0.375 → 0.5rem | 4 | 4 | |
+| **Total kept but changed** (silent: same name, new look) | **300** | 18 | 105 / 187 / 6 / 0 / 2 |
+| Unchanged | 331 | 40 | 152 / 150 / 16 / 4 / 9 |
+
+JavaScript (inventory counts; v6 is ESM-only, TypeScript source, **no jQuery interface**, Floating UI instead of Popper):
+
+| Behaviour | Count | In v6 |
+|---|---|---|
+| `Modal.show` / `Modal.hide` (the platform's wrapper) | **38 / 11** | `client/lib/modal.js` calls `$modal.modal(...)`: no jQuery interface. Rewrite the wrapper on Dialog (`showModal`): callers can stay, the 14 modal templates' markup changes; the chat dock's `modalShowing` hook rewritten with it |
+| `data-bs-dismiss="modal"` | 28 | value → `"dialog"` |
+| `$.fn.modal` / `$.fn.tooltip` / `$.fn.tab` | 7 / 8 / 1 | jQuery interface removed: `Dialog`/`Tooltip`/`Tab.getOrCreateInstance(el)` from an ES import (no `window.bootstrap` either) |
+| `data-bs-toggle="tab"` | 24 | kept; Tab now throws without a `.nav`/`[role=tablist]` ancestor; `shown.bs.tab` after the pane's transition |
+| offcanvas (chat dock): toggle, dismiss, 5 listeners | 7 | → Drawer, a `<dialog class="drawer">`; `.offcanvas-lg` → `lg:drawer` |
+| dropdown, navbar collapse, `shown/hidden.bs.modal` | 4 | → Menu, Drawer, `.bs.dialog` |
+
+Other breaking changes that touch us:
+- **Sass modules and design tokens.** We use none of the Sass: the platform copies the compiled CSS.
+- **CSS variables.**
+  - 17 of the 25 `--bs-*` names that the platform's own CSS and the chart's JS read are gone, among them
+    `--bs-primary`, `--bs-body-color` and `--bs-font-sans-serif` (the font fallback). Colours are now `oklch()` and
+    `light-dark()`: the same break of the edits chart as under Tabler (measured below).
+  - 15 of the 52 names that the step-7 override sets are gone.
+- **Layers.** v6 ships in `@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers,
+  utilities`. The names `components` and `utilities` are Tailwind's too, and they would merge unless the platform
+  wraps Bootstrap in `@layer bootstrap` (spike 2's patch). An unlayered override now always wins over Bootstrap.
+- **Forms.**
+  - `.form-select` is merged into `.form-control`; checks become `.check`/`.radio`/`.switch`.
+  - Validation uses `data-bs-validate`; `.input-group` no longer wraps.
+  - We use none of those classes. The label-weight and validation changes reach useraccounts' forms.
+- **Removed or replaced components.**
+  - Modal → Dialog, Offcanvas → Drawer, Dropdown → Menu.
+  - Accordion → `<details>`; Carousel rebuilt (both unused).
+  - New and free: Combobox, Datepicker (Vanilla Calendar Pro), Chips, OTP input, Range. These could one day replace
+    select2 and Tempus Dominus; Web Awesome's equivalents are Pro (paid).
+- **Third parties.**
+  - DataTables' `bs5` styling, useraccounts' Bootstrap 3 markup (`col-md-6`, `alert-danger` gone) and PNotify's
+    `alert-*` all lose classes.
+  - select2 inside a native modal `<dialog>` meets the top-layer problem measured with `wa-dialog` in step 4. That is
+    read from the guide, not run with v6.
+
+**Measured: v6's CSS with our markup unchanged** (alpha.2 `dist/css/bootstrap.css` copied over the clone's Bootstrap
+CSS, Bootstrap 5.3.9's JS kept; then restored):
+
+| | Computed-style differences | Pixels changed (tolerance 12) |
+|---|---|---|
+| home / login | 215 / 246 | 2.5% / 7.5% |
+| me | 1,361 | 48.9% |
+| project / notes modal | 3,435 / 3,561 | 10.4% / 70.4% |
+
+What broke (`screens/pages-bs6css-*.png`):
+- **Navbar:** collapsed to its toggle at 1400px (`navbar-expand-md` is gone).
+- **Columns:** `col-md-*`/`col-xl-*` stack to full width.
+- **Buttons:** `btn-primary` and the others turn grey.
+- **The notes modal:** unstyled, laid out at the end of the page.
+- **The chat dock:** drawn over the content.
+- **The chart:** its lines go black and dashed.
+- **Not broken:** no page error with 5.3.9's JS.
+
+So the renames are not optional. Every page changes at once: v5 and v6 share class names with new meanings, so the
+two cannot run on one page.
+
+### Each option, and a later move to Bootstrap 6
+
+| | Cost of a later Bootstrap 6 move | Still needed? |
+|---|---|---|
+| **Restyled Bootstrap** (step 7) | The full migration above (469 + 300 class uses, the modal wrapper and 14 templates, 16 jQuery calls, the chat dock drawer), plus rewriting the override: 15 of its variables are gone, and v6's tokens and `.theme-*` work differently. Nothing of the restyle carries over except the token values | Yes, for everything. Bootstrap 5.3 is the base being restyled |
+| **Tabler** | The same markup migration, **but only once Tabler ships on Bootstrap 6**. None does: npm's latest is 1.8.2, still on Popper and Bootstrap 5.3.8. Then the 41-variable bridge, the chart and the badges again | Yes, and on Tabler's timeline |
+| **Web Awesome beside Bootstrap** | **New screens: none.** The Web Awesome screen uses 0 Bootstrap classes and reads 0 `--bs-*` variables (checked in its files), so a Bootstrap swap cannot reach it except through the page around it. Old screens: the same migration, shrinking with every screen moved | Only for the screens still on Bootstrap. Not needed if they are moved, or if the platform stays on 5.3 |
+| **daisyUI** | Prefixed (`tpl:`) screens: none from class names, but the layer wrapper is a must with v6 (the shared layer names). A full replacement removes Bootstrap, so it **replaces** the Bootstrap 6 migration rather than adding to it | No, after a full replacement |
+
+**Web Awesome if Bootstrap later becomes 6.** New screens unaffected, as read from the code. Not run, because a full
+v6 needs the JS migration first:
+- **No shared names:** their styles are in shadow DOM; classes are `wa-*`/`tpl-wa-*`, variables `--wa-*`/`--tpl-*`.
+- **No shared data API:** v6's data API listens only for `data-bs-*`, which those screens do not use.
+- **What can touch them:**
+  - v6's root tokens on `:root, :host` reach only shadow roots that adopt Bootstrap's stylesheet, which Web
+    Awesome's do not;
+  - `color-scheme`: both set it on `:root`, and Web Awesome's unlayered `light` wins over v6's layered value, which
+    keeps light mode;
+  - the frame around the screen (navbar, project page) changes with the platform.
+- **Shared library:** both use `@floating-ui/dom` (a v6 peer dependency, already in this branch through Web Awesome).
+
+### Browser floors
+
+| | Chrome / Edge | Firefox | Safari macOS / iOS | Source |
+|---|---|---|---|---|
+| **Bootstrap 6 alpha.2** | **138** | **147** | **26 / 26** | `.browserslistrc` and the docs page at the tag (read). No fallbacks: "Pages will not render correctly in unsupported browsers, most visibly, colors depending on `light-dark()`" |
+| Bootstrap 5.3 (today) | 60 | 60 | 12 | the guide's comparison |
+| Tailwind 4 (daisyUI's base) | 111 | 128 | 16.4 | tailwindcss.com/docs/compatibility (read by fetch). daisyUI states none |
+| Web Awesome 3 | "latest two major versions" | same | same | webawesome.com/docs/resources/browser-support (read by fetch). No numbers. A rolling policy, and no promise for older browsers ("fixes ... at our discretion") |
+
+Who is affected (release dates and device support are from memory, not checked here):
+- **iPhones and iPads on iOS 18 or older:** they get a broken Bootstrap 6 page. Devices that cannot run iOS 26
+  never get there, and on iOS every browser is Safari's engine.
+- **Firefox ESR on managed workstations:** behind 147 until the next ESR line.
+- **School Chromebooks and laptops past their update end.**
+- **Workshop participants on their own phones and tablets are the group most likely below the floor.** Tailwind 4's
+  floor (2023 browsers) is far more forgiving. Web Awesome gives no number; its components need custom elements,
+  shadow DOM and form-associated elements (ElementInternals), all available long before Bootstrap 6's floor.
+
+### Is a Bootstrap 6 migration the same kind of work as daisyUI or Web Awesome?
+
+**Yes, in kind.** All three are a class and modal rewrite:
+- **The shared core:**
+  - every template touched;
+  - the modal wrapper rewritten on a native `<dialog>`, which brings the same top-layer issue for select2;
+  - the offcanvas turned into a drawer;
+  - test selectors updated (`.modal.show` → `dialog[open]`).
+- **Bootstrap 6 by the numbers:**
+  - 469 class uses cannot stay as written; 300 more keep their name and change their look;
+  - 49 `Modal` calls go through a wrapper that must be rewritten, plus 28 dismiss attributes and 16 jQuery calls.
+- **Spike 2's daisyUI estimate:** ~1,100 class uses, ~150 JS call sites.
+
+**What differs:**
+- **Mechanics.** Bootstrap 6's renames are largely mechanical (299 infix → prefix, button and modal class maps),
+  and it keeps a grid (400 uses).
+- **Order.** It must be done everywhere at once, platform and every product together, since v5 and v6 cannot share a
+  page. daisyUI (prefixed) and Web Awesome can be adopted screen by screen.
+- **Browsers.** Bootstrap 6 raises the floor to 2025-26 browsers.
+
+**What each gives for that cost:**
+- **Bootstrap 6:** the same Bootstrap idiom and markup knowledge, still restyled through variables. Plus free modern
+  components (Dialog, Drawer, Combobox, Datepicker), dark mode, layers and ESM; but the highest browser floor.
+- **daisyUI:** Tailwind's utilities and any density, near-zero JS. It needs a build step and a prefix during the
+  transition.
+- **Web Awesome:** components that are isolated from the platform and need no build, with a gradual path. It costs
+  ~100 KB of JS gzip, offers no grid, and its combobox, date picker and data grid are paid (Pro).
+
+### Verified versus assumed
+
+- **Verified (run):**
+  - alpha.2 is the newest on npm;
+  - which of our 110 classes exist in its CSS;
+  - which `--bs-*` names exist;
+  - its JS is ESM with 0 jQuery references and peer dependencies `@floating-ui/dom` and `vanilla-calendar-pro`;
+  - Tabler's latest is still on Bootstrap 5;
+  - v6's CSS on our five pages, measured;
+  - the Web Awesome screen uses no Bootstrap class or variable.
+- **Read only:**
+  - the migration guide, the browsers page and `.browserslistrc`;
+  - the category given to each class (from the guide);
+  - the JS changes;
+  - Tailwind's and Web Awesome's stated floors.
+- **Assumed:**
+  - Meteor bundles v6's ESM `bootstrap.js` (not run);
+  - v6's Dialog has the same select2 top-layer issue as `wa-dialog`;
+  - Web Awesome screens survive a full v6 page;
+  - the device and ESR details above.
+- **The alpha can still change:**
+  - alpha.2 already raised the floor (Chrome 130 → 138, Firefox 132 → 147, Safari 18 → 26) and replaced gutters
+    with `gap`;
+  - class names, tokens and the floor may move again before 6.0;
+  - these counts should be redone on the final release.

@@ -1,0 +1,980 @@
+{
+ "v6Classes": 3121,
+ "byCategory": {
+  "kept, unchanged": {
+   "uses": 331,
+   "classes": [
+    "d-none",
+    "rounded-pill",
+    "table",
+    "table-striped",
+    "table-bordered",
+    "table-sm",
+    "form-control",
+    "btn",
+    "btn-close",
+    "nav",
+    "nav-tabs",
+    "nav-fill",
+    "nav-item",
+    "nav-link",
+    "active",
+    "visually-hidden",
+    "alert",
+    "d-flex",
+    "gap-1",
+    "mt-1",
+    "btn-sm",
+    "input-group",
+    "input-group-text",
+    "text-center",
+    "navbar",
+    "fixed-top",
+    "navbar-brand",
+    "img-fluid",
+    "navbar-nav",
+    "ms-auto",
+    "rounded-circle",
+    "tab-content",
+    "tab-pane",
+    "show",
+    "small",
+    "table-responsive",
+    "mb-1",
+    "border",
+    "bg-body",
+    "btn-lg"
+   ],
+   "change": ""
+  },
+  "kept, changed: badge: theme instead of bg-*": {
+   "uses": 14,
+   "classes": [
+    "badge",
+    "bg-secondary",
+    "bg-danger"
+   ],
+   "change": "badge default is grey with inherited text; .badge.bg-x -> .badge.theme-x"
+  },
+  "kept, changed: grid: gap instead of gutters": {
+   "uses": 153,
+   "classes": [
+    "row",
+    "container",
+    "col-4",
+    "col-2",
+    "col-10",
+    "col-12"
+   ],
+   "change": "rows use CSS gap, no negative margins or column padding; lg/xl/2xl breakpoints move (992->1024, 1200->1280px)"
+  },
+  "gone: responsive infix -> prefix": {
+   "uses": 299,
+   "classes": [
+    "col-md-12",
+    "col-md-2",
+    "text-md-end",
+    "col-md-10",
+    "col-md-4",
+    "col-md-8",
+    "col-lg-8",
+    "d-lg-none",
+    "col-md-3",
+    "col-md-6",
+    "navbar-expand-md",
+    "d-lg-inline",
+    "col-lg-12",
+    "col-xl-3",
+    "col-xl-8",
+    "col-md-9",
+    "col-xl-12",
+    "col-lg-4",
+    "col-xl-4",
+    "col-lg-1",
+    "col-lg-2",
+    "col-lg-5",
+    "col-lg-6",
+    "col-lg-3",
+    "col-lg-10",
+    "col-lg-9",
+    "modal-lg"
+   ],
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "kept, changed: spacing scale remapped": {
+   "uses": 50,
+   "classes": [
+    "mb-3",
+    "mb-2",
+    "p-2"
+   ],
+   "change": "same name, new value: 2 = .375rem (was .5), 3 = .5rem (was 1), 4 = .75rem (was 1.5), 5 = 1rem (was 3)"
+  },
+  "kept, changed: form label weight": {
+   "uses": 43,
+   "classes": [
+    "col-form-label"
+   ],
+   "change": "font-weight 500 by default (was inherit)"
+  },
+  "gone: button variants -> theme": {
+   "uses": 58,
+   "classes": [
+    "btn-info",
+    "btn-primary",
+    "btn-danger",
+    "btn-warning",
+    "btn-outline-secondary",
+    "btn-secondary"
+   ],
+   "change": ".btn-primary -> .btn-solid.theme-primary, .btn-outline-x -> .btn-outline.theme-x"
+  },
+  "gone: colour utilities -> fg-*/theme": {
+   "uses": 7,
+   "classes": [
+    "text-bg-danger",
+    "text-body-secondary",
+    "text-danger"
+   ],
+   "change": ".text-danger -> .fg-danger, .text-body-secondary -> .fg-2, .text-bg-x -> .bg-x.fg-contrast-x"
+  },
+  "gone: alert variants -> theme": {
+   "uses": 5,
+   "classes": [
+    "alert-info",
+    "alert-warning",
+    "alert-danger",
+    "alert-success"
+   ],
+   "change": ".alert-info -> .alert.theme-info"
+  },
+  "gone: dropdown -> menu": {
+   "uses": 3,
+   "classes": [
+    "dropdown-toggle",
+    "dropdown-menu",
+    "dropdown-item"
+   ],
+   "change": ".dropdown-menu -> .menu, .dropdown-item -> .menu-item, data-bs-toggle=\"menu\""
+  },
+  "kept, changed: navbar collapse -> drawer": {
+   "uses": 3,
+   "classes": [
+    "navbar-toggler",
+    "navbar-toggler-icon",
+    "collapse"
+   ],
+   "change": "the toggler targets a drawer (data-bs-toggle=\"drawer\")"
+  },
+  "gone: navbar collapse -> drawer": {
+   "uses": 1,
+   "classes": [
+    "navbar-collapse"
+   ],
+   "change": "the collapsible region becomes <dialog class=\"drawer\">"
+  },
+  "gone: modal -> dialog": {
+   "uses": 94,
+   "classes": [
+    "modal",
+    "modal-dialog",
+    "modal-content",
+    "modal-header",
+    "modal-title",
+    "modal-body",
+    "modal-footer"
+   ],
+   "change": "<dialog class=\"dialog\">, .modal-dialog/.modal-content removed, .modal-* -> .dialog-*"
+  },
+  "kept, changed: no longer needed": {
+   "uses": 36,
+   "classes": [
+    "fade"
+   ],
+   "change": "tab panes, alerts, tooltips animate without .fade (harmless)"
+  },
+  "gone: helper removed": {
+   "uses": 2,
+   "classes": [
+    "clearfix"
+   ],
+   "change": ".clearfix -> .d-flow-root"
+  },
+  "kept, changed: radius scale remapped": {
+   "uses": 1,
+   "classes": [
+    "rounded"
+   ],
+   "change": ".rounded .375rem -> .5rem"
+  }
+ },
+ "byTree": {
+  "platform": {
+   "uses": 457,
+   "gone": 200,
+   "keptChanged": 105,
+   "unchanged": 152
+  },
+  "simple-chat": {
+   "uses": 7,
+   "gone": 3,
+   "keptChanged": 0,
+   "unchanged": 4
+  },
+  "openmetadesign": {
+   "uses": 582,
+   "gone": 245,
+   "keptChanged": 187,
+   "unchanged": 150
+  },
+  "template": {
+   "uses": 39,
+   "gone": 17,
+   "keptChanged": 6,
+   "unchanged": 16
+  },
+  "useraccounts-bootstrap": {
+   "uses": 15,
+   "gone": 4,
+   "keptChanged": 2,
+   "unchanged": 9
+  }
+ },
+ "classes": {
+  "d-none": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 4,
+   "change": ""
+  },
+  "badge": {
+   "category": "kept, changed: badge: theme instead of bg-*",
+   "present": true,
+   "uses": 9,
+   "change": "badge default is grey with inherited text; .badge.bg-x -> .badge.theme-x"
+  },
+  "rounded-pill": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 5,
+   "change": ""
+  },
+  "bg-secondary": {
+   "category": "kept, changed: badge: theme instead of bg-*",
+   "present": true,
+   "uses": 3,
+   "change": "badge default is grey with inherited text; .badge.bg-x -> .badge.theme-x"
+  },
+  "row": {
+   "category": "kept, changed: grid: gap instead of gutters",
+   "present": true,
+   "uses": 143,
+   "change": "rows use CSS gap, no negative margins or column padding; lg/xl/2xl breakpoints move (992->1024, 1200->1280px)"
+  },
+  "col-md-12": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 15,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "table": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 11,
+   "change": ""
+  },
+  "table-striped": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 8,
+   "change": ""
+  },
+  "table-bordered": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 8,
+   "change": ""
+  },
+  "table-sm": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 8,
+   "change": ""
+  },
+  "mb-3": {
+   "category": "kept, changed: spacing scale remapped",
+   "present": true,
+   "uses": 46,
+   "change": "same name, new value: 2 = .375rem (was .5), 3 = .5rem (was 1), 4 = .75rem (was 1.5), 5 = 1rem (was 3)"
+  },
+  "col-md-2": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 6,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-form-label": {
+   "category": "kept, changed: form label weight",
+   "present": true,
+   "uses": 43,
+   "change": "font-weight 500 by default (was inherit)"
+  },
+  "text-md-end": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 43,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-md-10": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 3,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "form-control": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 41,
+   "change": ""
+  },
+  "col-md-4": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 1,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-md-8": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 2,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "btn": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 69,
+   "change": ""
+  },
+  "btn-info": {
+   "category": "gone: button variants -> theme",
+   "present": false,
+   "uses": 14,
+   "change": ".btn-primary -> .btn-solid.theme-primary, .btn-outline-x -> .btn-outline.theme-x"
+  },
+  "btn-primary": {
+   "category": "gone: button variants -> theme",
+   "present": false,
+   "uses": 21,
+   "change": ".btn-primary -> .btn-solid.theme-primary, .btn-outline-x -> .btn-outline.theme-x"
+  },
+  "col-lg-8": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 1,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "btn-danger": {
+   "category": "gone: button variants -> theme",
+   "present": false,
+   "uses": 8,
+   "change": ".btn-primary -> .btn-solid.theme-primary, .btn-outline-x -> .btn-outline.theme-x"
+  },
+  "btn-warning": {
+   "category": "gone: button variants -> theme",
+   "present": false,
+   "uses": 12,
+   "change": ".btn-primary -> .btn-solid.theme-primary, .btn-outline-x -> .btn-outline.theme-x"
+  },
+  "btn-close": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 2,
+   "change": ""
+  },
+  "d-lg-none": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 3,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "nav": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 6,
+   "change": ""
+  },
+  "nav-tabs": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 6,
+   "change": ""
+  },
+  "nav-fill": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "nav-item": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 32,
+   "change": ""
+  },
+  "nav-link": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 31,
+   "change": ""
+  },
+  "active": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 18,
+   "change": ""
+  },
+  "text-bg-danger": {
+   "category": "gone: colour utilities -> fg-*/theme",
+   "present": false,
+   "uses": 3,
+   "change": ".text-danger -> .fg-danger, .text-body-secondary -> .fg-2, .text-bg-x -> .bg-x.fg-contrast-x"
+  },
+  "visually-hidden": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 4,
+   "change": ""
+  },
+  "alert": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 5,
+   "change": ""
+  },
+  "alert-info": {
+   "category": "gone: alert variants -> theme",
+   "present": false,
+   "uses": 2,
+   "change": ".alert-info -> .alert.theme-info"
+  },
+  "d-flex": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "gap-1": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "mt-1": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "btn-sm": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 8,
+   "change": ""
+  },
+  "btn-outline-secondary": {
+   "category": "gone: button variants -> theme",
+   "present": false,
+   "uses": 2,
+   "change": ".btn-primary -> .btn-solid.theme-primary, .btn-outline-x -> .btn-outline.theme-x"
+  },
+  "input-group": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 3,
+   "change": ""
+  },
+  "col-md-3": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 9,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "input-group-text": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "dropdown-toggle": {
+   "category": "gone: dropdown -> menu",
+   "present": false,
+   "uses": 1,
+   "change": ".dropdown-menu -> .menu, .dropdown-item -> .menu-item, data-bs-toggle=\"menu\""
+  },
+  "dropdown-menu": {
+   "category": "gone: dropdown -> menu",
+   "present": false,
+   "uses": 1,
+   "change": ".dropdown-menu -> .menu, .dropdown-item -> .menu-item, data-bs-toggle=\"menu\""
+  },
+  "dropdown-item": {
+   "category": "gone: dropdown -> menu",
+   "present": false,
+   "uses": 1,
+   "change": ".dropdown-menu -> .menu, .dropdown-item -> .menu-item, data-bs-toggle=\"menu\""
+  },
+  "col-md-6": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 5,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "text-center": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 4,
+   "change": ""
+  },
+  "navbar": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "navbar-expand-md": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 1,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "fixed-top": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "container": {
+   "category": "kept, changed: grid: gap instead of gutters",
+   "present": true,
+   "uses": 3,
+   "change": "rows use CSS gap, no negative margins or column padding; lg/xl/2xl breakpoints move (992->1024, 1200->1280px)"
+  },
+  "navbar-brand": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "img-fluid": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 3,
+   "change": ""
+  },
+  "d-lg-inline": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 1,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "navbar-toggler": {
+   "category": "kept, changed: navbar collapse -> drawer",
+   "present": true,
+   "uses": 1,
+   "change": "the toggler targets a drawer (data-bs-toggle=\"drawer\")"
+  },
+  "navbar-toggler-icon": {
+   "category": "kept, changed: navbar collapse -> drawer",
+   "present": true,
+   "uses": 1,
+   "change": "the toggler targets a drawer (data-bs-toggle=\"drawer\")"
+  },
+  "collapse": {
+   "category": "kept, changed: navbar collapse -> drawer",
+   "present": true,
+   "uses": 1,
+   "change": "the toggler targets a drawer (data-bs-toggle=\"drawer\")"
+  },
+  "navbar-collapse": {
+   "category": "gone: navbar collapse -> drawer",
+   "present": false,
+   "uses": 1,
+   "change": "the collapsible region becomes <dialog class=\"drawer\">"
+  },
+  "navbar-nav": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "ms-auto": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "rounded-circle": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "col-lg-12": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 55,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "modal": {
+   "category": "gone: modal -> dialog",
+   "present": false,
+   "uses": 14,
+   "change": "<dialog class=\"dialog\">, .modal-dialog/.modal-content removed, .modal-* -> .dialog-*"
+  },
+  "fade": {
+   "category": "kept, changed: no longer needed",
+   "present": true,
+   "uses": 36,
+   "change": "tab panes, alerts, tooltips animate without .fade (harmless)"
+  },
+  "modal-dialog": {
+   "category": "gone: modal -> dialog",
+   "present": false,
+   "uses": 14,
+   "change": "<dialog class=\"dialog\">, .modal-dialog/.modal-content removed, .modal-* -> .dialog-*"
+  },
+  "modal-content": {
+   "category": "gone: modal -> dialog",
+   "present": false,
+   "uses": 14,
+   "change": "<dialog class=\"dialog\">, .modal-dialog/.modal-content removed, .modal-* -> .dialog-*"
+  },
+  "modal-header": {
+   "category": "gone: modal -> dialog",
+   "present": false,
+   "uses": 14,
+   "change": "<dialog class=\"dialog\">, .modal-dialog/.modal-content removed, .modal-* -> .dialog-*"
+  },
+  "modal-title": {
+   "category": "gone: modal -> dialog",
+   "present": false,
+   "uses": 14,
+   "change": "<dialog class=\"dialog\">, .modal-dialog/.modal-content removed, .modal-* -> .dialog-*"
+  },
+  "modal-body": {
+   "category": "gone: modal -> dialog",
+   "present": false,
+   "uses": 14,
+   "change": "<dialog class=\"dialog\">, .modal-dialog/.modal-content removed, .modal-* -> .dialog-*"
+  },
+  "modal-footer": {
+   "category": "gone: modal -> dialog",
+   "present": false,
+   "uses": 10,
+   "change": "<dialog class=\"dialog\">, .modal-dialog/.modal-content removed, .modal-* -> .dialog-*"
+  },
+  "col-xl-3": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 40,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-xl-8": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 42,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "bg-danger": {
+   "category": "kept, changed: badge: theme instead of bg-*",
+   "present": true,
+   "uses": 2,
+   "change": "badge default is grey with inherited text; .badge.bg-x -> .badge.theme-x"
+  },
+  "tab-content": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 5,
+   "change": ""
+  },
+  "tab-pane": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 22,
+   "change": ""
+  },
+  "show": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 8,
+   "change": ""
+  },
+  "col-md-9": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 1,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-xl-12": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 5,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "text-body-secondary": {
+   "category": "gone: colour utilities -> fg-*/theme",
+   "present": false,
+   "uses": 3,
+   "change": ".text-danger -> .fg-danger, .text-body-secondary -> .fg-2, .text-bg-x -> .bg-x.fg-contrast-x"
+  },
+  "small": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 3,
+   "change": ""
+  },
+  "col-4": {
+   "category": "kept, changed: grid: gap instead of gutters",
+   "present": true,
+   "uses": 3,
+   "change": "rows use CSS gap, no negative margins or column padding; lg/xl/2xl breakpoints move (992->1024, 1200->1280px)"
+  },
+  "col-lg-4": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 11,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-xl-4": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 3,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-2": {
+   "category": "kept, changed: grid: gap instead of gutters",
+   "present": true,
+   "uses": 1,
+   "change": "rows use CSS gap, no negative margins or column padding; lg/xl/2xl breakpoints move (992->1024, 1200->1280px)"
+  },
+  "col-10": {
+   "category": "kept, changed: grid: gap instead of gutters",
+   "present": true,
+   "uses": 1,
+   "change": "rows use CSS gap, no negative margins or column padding; lg/xl/2xl breakpoints move (992->1024, 1200->1280px)"
+  },
+  "col-12": {
+   "category": "kept, changed: grid: gap instead of gutters",
+   "present": true,
+   "uses": 2,
+   "change": "rows use CSS gap, no negative margins or column padding; lg/xl/2xl breakpoints move (992->1024, 1200->1280px)"
+  },
+  "clearfix": {
+   "category": "gone: helper removed",
+   "present": false,
+   "uses": 2,
+   "change": ".clearfix -> .d-flow-root"
+  },
+  "col-lg-1": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 3,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-lg-2": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 20,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-lg-5": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 1,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-lg-6": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 11,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-lg-3": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 4,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-lg-10": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 10,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "col-lg-9": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 2,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "table-responsive": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 2,
+   "change": ""
+  },
+  "modal-lg": {
+   "category": "gone: responsive infix -> prefix",
+   "present": false,
+   "uses": 1,
+   "change": "col-lg-12 -> lg:col-12, text-md-end -> md:text-end, d-lg-none -> lg:d-none, navbar-expand-md -> md:navbar-expand"
+  },
+  "alert-warning": {
+   "category": "gone: alert variants -> theme",
+   "present": false,
+   "uses": 1,
+   "change": ".alert-info -> .alert.theme-info"
+  },
+  "mb-2": {
+   "category": "kept, changed: spacing scale remapped",
+   "present": true,
+   "uses": 3,
+   "change": "same name, new value: 2 = .375rem (was .5), 3 = .5rem (was 1), 4 = .75rem (was 1.5), 5 = 1rem (was 3)"
+  },
+  "mb-1": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "border": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "rounded": {
+   "category": "kept, changed: radius scale remapped",
+   "present": true,
+   "uses": 1,
+   "change": ".rounded .375rem -> .5rem"
+  },
+  "bg-body": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "p-2": {
+   "category": "kept, changed: spacing scale remapped",
+   "present": true,
+   "uses": 1,
+   "change": "same name, new value: 2 = .375rem (was .5), 3 = .5rem (was 1), 4 = .75rem (was 1.5), 5 = 1rem (was 3)"
+  },
+  "text-danger": {
+   "category": "gone: colour utilities -> fg-*/theme",
+   "present": false,
+   "uses": 1,
+   "change": ".text-danger -> .fg-danger, .text-body-secondary -> .fg-2, .text-bg-x -> .bg-x.fg-contrast-x"
+  },
+  "btn-secondary": {
+   "category": "gone: button variants -> theme",
+   "present": false,
+   "uses": 1,
+   "change": ".btn-primary -> .btn-solid.theme-primary, .btn-outline-x -> .btn-outline.theme-x"
+  },
+  "alert-danger": {
+   "category": "gone: alert variants -> theme",
+   "present": false,
+   "uses": 1,
+   "change": ".alert-info -> .alert.theme-info"
+  },
+  "btn-lg": {
+   "category": "kept, unchanged",
+   "present": true,
+   "uses": 1,
+   "change": ""
+  },
+  "alert-success": {
+   "category": "gone: alert variants -> theme",
+   "present": false,
+   "uses": 1,
+   "change": ".alert-info -> .alert.theme-info"
+  }
+ },
+ "total": 1100,
+ "js": {
+  "$.fn.modal": {
+   "count": 7,
+   "change": "jQuery interface removed: Dialog API"
+  },
+  "$.fn.tooltip": {
+   "count": 8,
+   "change": "jQuery interface removed: Tooltip.getOrCreateInstance(el)"
+  },
+  "shown.bs.modal": {
+   "count": 1,
+   "change": "shown.bs.dialog"
+  },
+  "hidden.bs.modal": {
+   "count": 1,
+   "change": "hidden.bs.dialog"
+  },
+  "Modal.hide": {
+   "count": 11,
+   "change": "as Modal.show"
+  },
+  "data-bs-toggle=tab": {
+   "count": 24,
+   "change": "unchanged; Tab now throws without a .nav / [role=tablist] ancestor; panes fade without .fade"
+  },
+  "Modal.show": {
+   "count": 38,
+   "change": "the platform's wrapper (client/lib/modal.js) calls $.fn.modal: rewrite it on Dialog (showModal); callers can stay if the API is kept, but each modal template's markup changes"
+  },
+  "data-bs-toggle=offcanvas": {
+   "count": 1,
+   "change": "-> \"drawer\", element becomes <dialog class=\"drawer\">"
+  },
+  "data-bs-dismiss=offcanvas": {
+   "count": 1,
+   "change": "-> \"drawer\""
+  },
+  "data-bs-target": {
+   "count": 3,
+   "change": "unchanged"
+  },
+  "shown.bs.offcanvas": {
+   "count": 3,
+   "change": "offcanvas -> drawer: shown.bs.drawer"
+  },
+  "hidden.bs.offcanvas": {
+   "count": 2,
+   "change": "offcanvas -> drawer: hidden.bs.drawer"
+  },
+  "data-bs-toggle=dropdown": {
+   "count": 1,
+   "change": "-> \"menu\""
+  },
+  "data-bs-toggle=collapse": {
+   "count": 1,
+   "change": "navbar: -> drawer"
+  },
+  "data-bs-dismiss=modal": {
+   "count": 28,
+   "change": "attribute value -> \"dialog\""
+  },
+  "$.fn.tab": {
+   "count": 1,
+   "change": "jQuery interface removed: Tab.getOrCreateInstance(el)"
+  },
+  "data-bs-toggle=tooltip": {
+   "count": 1,
+   "change": "unchanged"
+  },
+  "shown.bs.tab": {
+   "count": 1,
+   "change": "fires after the incoming pane finishes its transition"
+  }
+ }
+}
