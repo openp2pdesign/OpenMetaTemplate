@@ -1,0 +1,21 @@
+UI SPIKE ONLY (branch ui-spike-alt). Tabler's CSS in place of Bootstrap's, class names and Bootstrap's JS unchanged.
+Also copy ui/spike/tabler/bs-bridge.css to app/client/lib/bootstrap/bs-bridge.css (the --bs-* variables the
+platform reads, from Tabler's --tblr-*; and the presence badges' text colour), then run node scripts/copy-vendor-css.js.
+Here Tabler comes from the product slot's node_modules (the spike's product dependency); a real adoption would make
+@tabler/core a dependency of the platform. Applied to platform master d91c368 (throwaway clone), never to the platform repo.
+
+diff --git a/app/scripts/copy-vendor-css.js b/app/scripts/copy-vendor-css.js
+index 03e8e8a..8ca3bbf 100644
+--- a/app/scripts/copy-vendor-css.js
++++ b/app/scripts/copy-vendor-css.js
+@@ -11,7 +11,9 @@ const appDir = path.join(__dirname, '..');
+ 
+ // [source in node_modules, destination in the app]
+ const files = [
+-    ['bootstrap/dist/css/bootstrap.css',
++    // SPIKE (ui-spike-alt): Tabler's CSS (from the product slot's node_modules) instead of Bootstrap's; Bootstrap's
++    // JS unchanged
++    ['../imports/product/node_modules/@tabler/core/dist/css/tabler.css',
+         'client/lib/bootstrap/bootstrap.css'],
+     ['select2/dist/css/select2.css',
+         'client/lib/select2/select2.css'],

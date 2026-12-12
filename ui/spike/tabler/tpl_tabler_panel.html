@@ -1,0 +1,79 @@
+<!-- UI SPIKE ONLY (branch ui-spike-alt): the mockup's right panel with Bootstrap 5 class names, as Tabler styles them
+     (Tabler's CSS in place of Bootstrap's, Bootstrap's JS unchanged: the tabs are data-bs-toggle="tab"). Tabler-only
+     classes: datagrid, datagrid-title, btn-orange, btn-icon, bg-*-lt, subheader (under plain Bootstrap they do
+     nothing). Not linked from any page: tests/app/spike_wa.js panel (SPIKE_PANEL=TplTablerPanel) renders it. -->
+<template name="TplTablerPanel">
+    <aside class="tpl-tb-panel card card-sm rounded-0 border-0 border-start" id="tpl-tb-panel">
+        <div class="card-header d-block border-0 pb-0 px-3">
+            <div class="subheader"><span class="font-monospace">A1</span> Activity</div>
+            <h3 class="card-title mb-2">Teaching unit on energy</h3>
+            <ul class="nav nav-tabs tpl-tb-tabs" role="tablist">
+                <li class="nav-item"><a class="nav-link active" href="#tpl-tb-details" data-bs-toggle="tab" role="tab">Details</a></li>
+                <li class="nav-item"><a class="nav-link" href="#tpl-tb-chat" data-bs-toggle="tab" role="tab">Chat <span class="badge bg-blue-lt ms-1">3</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="#tpl-tb-pins" data-bs-toggle="tab" role="tab">Pins <span class="badge bg-secondary-lt ms-1">2</span></a></li>
+            </ul>
+        </div>
+        <div class="card-body tab-content px-3 pt-2">
+            <div class="tab-pane active show" id="tpl-tb-details" role="tabpanel">
+                <div class="tpl-tb-fields">
+                    <div class="tpl-tb-field">
+                        <div class="datagrid-title">Subject</div>
+                        <div class="datagrid-content">Year 9 students</div>
+                    </div>
+                    <div class="tpl-tb-field">
+                        <div class="datagrid-title">Object</div>
+                        <div class="datagrid-content">Understanding energy transfer</div>
+                    </div>
+                    <div class="tpl-tb-field">
+                        <div class="datagrid-title d-flex align-items-center justify-content-between">
+                            Notes
+                            {{#unless editing}}
+                            <button type="button" class="btn btn-orange btn-icon btn-sm tpl-tb-edit" id="tpl-tb-panel-edit" title="Edit the notes">
+                                <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </button>
+                            {{/unless}}
+                        </div>
+                        {{#if editing}}
+                            {{> TplTablerPanelEditor projectId=projectId done=done}}
+                        {{else}}
+                            <div class="datagrid-content tpl-tb-value" data-field="notes">{{notes}}</div>
+                        {{/if}}
+                    </div>
+                    <div class="tpl-tb-field">
+                        <div class="datagrid-title">Tags</div>
+                        <div class="datagrid-content"><span class="badge badge-outline text-secondary">physics</span> <span class="badge badge-outline text-secondary">lab</span></div>
+                    </div>
+                </div>
+                <p class="text-secondary small font-monospace mt-2 mb-0">updated 12-12-2026 20:21 by tester1</p>
+            </div>
+            <div class="tab-pane" id="tpl-tb-chat" role="tabpanel">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0"><strong>tester2</strong> <span class="text-secondary small font-monospace">20:02</span><br>Is the object the same for all classes?</li>
+                    <li class="list-group-item px-0"><strong>tester1</strong> <span class="text-secondary small font-monospace">20:05</span><br>For now yes, we split it later.</li>
+                    <li class="list-group-item px-0"><strong>tester2</strong> <span class="text-secondary small font-monospace">20:06</span><br>OK, pinning this.</li>
+                </ul>
+                <div class="input-group input-group-sm mt-2">
+                    <input type="text" class="form-control" placeholder="Write a message">
+                    <button type="button" class="btn btn-primary">Send</button>
+                </div>
+            </div>
+            <div class="tab-pane" id="tpl-tb-pins" role="tabpanel">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0"><span class="badge bg-yellow-lt">rule</span> Lab safety comes first</li>
+                    <li class="list-group-item px-0"><span class="badge bg-green-lt">outcome</span> A poster per group</li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+</template>
+
+<!-- The Notes editor: a plain <textarea data-field>, which formSession takes as it is (no widget) -->
+<template name="TplTablerPanelEditor">
+    <form class="tpl-tb-editor">
+        <textarea class="form-control form-control-sm" data-field="notes" rows="3"></textarea>
+        <div class="d-flex justify-content-end gap-1 mt-1">
+            <button type="button" class="btn btn-sm btn-link tpl-tb-cancel">Cancel</button>
+            <button type="button" class="btn btn-sm btn-primary tpl-tb-save" data-form-save>Save</button>
+        </div>
+    </form>
+</template>

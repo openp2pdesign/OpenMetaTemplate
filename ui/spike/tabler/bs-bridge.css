@@ -1,0 +1,47 @@
+/* UI SPIKE ONLY (branch ui-spike-alt): Tabler's CSS defines its variables as --tblr-*, Bootstrap's as --bs-*. The
+   platform's own CSS and JS read or set 41 --bs-* variables in 5 files (tokens.css, main.css, chat_dock.css,
+   project_activity_viz.js for the chart's colours). Without this bridge they are undefined under Tabler: the font
+   falls back to Times, the accent and button colours are lost, the chat dock has no background.
+   Loaded right after Tabler's CSS (client/lib/bootstrap/bs-bridge.css in the throwaway platform clone). */
+:root {
+  /* read by the platform */
+  --bs-primary: var(--tblr-primary);
+  --bs-success: var(--tblr-success);
+  --bs-warning: var(--tblr-warning);
+  --bs-danger: var(--tblr-danger);
+  --bs-emphasis-color-rgb: var(--tblr-emphasis-color-rgb);
+  --bs-secondary-color: var(--tblr-secondary-color);
+  --bs-font-sans-serif: var(--tblr-font-sans-serif);
+  --bs-body-bg: var(--tblr-body-bg);
+  --bs-body-color: var(--tblr-body-color);
+  --bs-tertiary-bg: var(--tblr-tertiary-bg);
+  --bs-border-width: var(--tblr-border-width);
+  --bs-border-color: var(--tblr-border-color);
+  --bs-border-color-translucent: var(--tblr-border-color-translucent);
+  --bs-border-radius-lg: var(--tblr-border-radius-lg);
+  --bs-box-shadow: var(--tblr-box-shadow);
+  /* set by the platform's tokens.css (--bs-body-font-size, --bs-font-monospace): passed on to Tabler */
+  --tblr-body-font-size: var(--omp-font-size-base);
+  --tblr-font-monospace: var(--omp-font-mono);
+}
+.modal {
+  --bs-modal-width: var(--tblr-modal-width);
+  --bs-modal-margin: var(--tblr-modal-margin);
+  --bs-modal-border-width: var(--tblr-modal-border-width);
+  --bs-modal-border-color: var(--tblr-modal-border-color);
+  --bs-modal-border-radius: var(--tblr-modal-border-radius);
+}
+/* set by the platform's main.css for the navbar's links */
+.navbar {
+  --tblr-navbar-color: var(--omp-color-navbar-link);
+  --tblr-navbar-hover-color: var(--omp-color-navbar-link-hover);
+  --tblr-navbar-active-color: var(--omp-color-navbar-link-active);
+}
+
+/* A platform fix needed under Tabler, not a variable: the platform draws its presence badges ("Here now", "X is
+   editing this now") as .badge with an inline background (the user's colour). Bootstrap's .badge text is white;
+   Tabler's is its secondary grey, unreadable on those colours. */
+.omp-presence-label,
+.omp-presence-user {
+  color: #fff;
+}
