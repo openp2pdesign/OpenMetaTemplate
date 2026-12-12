@@ -5,7 +5,7 @@ export const brand = {
     // An EXAMPLE mark: replace it with your product's own, or delete the line
     // (no mark: the name alone). A mark is one symbol repeated three times,
     // attached to the name with no space, like OpenMetaDesign's "÷÷÷": here
-    // "□□□" (U+25A1 three times), so the page title reads "□□□OpenMetaTemplate".
+    // "---" (the hyphen-minus three times), so the page title reads "---OpenMetaTemplate".
     // It is shown exactly as written. Plain text, at most 8 characters.
     mark: '---',
     title: 'OpenMetaTemplate',

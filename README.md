@@ -70,8 +70,10 @@ Not a Meteor package: a package can't import the app's code. A product with
 npm dependencies of its own has its own `package.json` and
 `package-lock.json`, installed in the platform's slot; this one has none.
 
-It has no `tokens.json` either, so it looks like plain Bootstrap (the
-platform's defaults). A product's colours and fonts go in `tokens.json`
+It has no `tokens.json` either, so it takes the platform's defaults: plain
+Bootstrap colours, with the platform's fonts (IBM Plex Sans for the text,
+IBM Plex Mono for code, Dosis only for the brand name with its mark). A
+product's colours and fonts go in `tokens.json`
 (W3C Design Tokens format), see the platform's
 `docs/platform/PRODUCT-CONTRACT.md`, section 5.
 
