@@ -1,0 +1,1898 @@
+{
+ "bootstrapClassesInCss": 2026,
+ "trees": {
+  "platform": {
+   "dir": "<scratchpad>/omp/app/client",
+   "files": 100,
+   "templates": 43,
+   "behaviours": {
+    "$.fn.modal": 7,
+    "$.fn.tooltip": 2,
+    "shown.bs.modal": 1,
+    "hidden.bs.modal": 1,
+    "Modal.hide": 3,
+    "data-bs-toggle=tab": 4,
+    "Modal.show": 10,
+    "data-bs-toggle=offcanvas": 1,
+    "data-bs-dismiss=offcanvas": 1,
+    "data-bs-target": 3,
+    "shown.bs.offcanvas": 3,
+    "hidden.bs.offcanvas": 2,
+    "data-bs-toggle=dropdown": 1,
+    "data-bs-toggle=collapse": 1,
+    "data-bs-dismiss=modal": 23
+   },
+   "behaviourFiles": {
+    "lib/bootstrap.js": {
+     "$.fn.modal": 1,
+     "$.fn.tooltip": 1
+    },
+    "lib/modal.js": {
+     "$.fn.modal": 6,
+     "shown.bs.modal": 1,
+     "hidden.bs.modal": 1,
+     "Modal.hide": 1
+    },
+    "lib/platform_api.js": {
+     "Modal.hide": 1
+    },
+    "lib/tab_tooltips.js": {
+     "data-bs-toggle=tab": 1,
+     "$.fn.tooltip": 1
+    },
+    "templates/buttons/discussion_buttons/discussion_buttons.js": {
+     "Modal.show": 1
+    },
+    "templates/buttons/edit_project/edit_project.js": {
+     "Modal.show": 2
+    },
+    "templates/buttons/edit_user/edit_user.js": {
+     "Modal.show": 3
+    },
+    "templates/chat_dock/chat_dock.html": {
+     "data-bs-toggle=offcanvas": 1,
+     "data-bs-dismiss=offcanvas": 1,
+     "data-bs-target": 2
+    },
+    "templates/chat_dock/chat_dock.js": {
+     "shown.bs.offcanvas": 3,
+     "hidden.bs.offcanvas": 2
+    },
+    "templates/forms/i18n_dropdown/i18n_dropdown.html": {
+     "data-bs-toggle=dropdown": 1
+    },
+    "templates/layouts/master_layout/master_layout.html": {
+     "data-bs-toggle=collapse": 1,
+     "data-bs-target": 1
+    },
+    "templates/me/me.js": {
+     "Modal.show": 2
+    },
+    "templates/me/my_password_edit/my_password_edit.html": {
+     "data-bs-dismiss=modal": 1
+    },
+    "templates/me/my_profile_edit/my_profile_edit.html": {
+     "data-bs-dismiss=modal": 3
+    },
+    "templates/modals/change_password/change_password.html": {
+     "data-bs-dismiss=modal": 1
+    },
+    "templates/modals/confirm_user_delete/confirm_user_delete.html": {
+     "data-bs-dismiss=modal": 3
+    },
+    "templates/modals/generic_modal/generic_modal.html": {
+     "data-bs-dismiss=modal": 3
+    },
+    "templates/modals/invite_users_to_project/invite_users_to_project.html": {
+     "data-bs-dismiss=modal": 3
+    },
+    "templates/modals/project/confirm_project_delete/confirm_project_delete.html": {
+     "data-bs-dismiss=modal": 3
+    },
+    "templates/modals/project/discuss_modal/discuss_modal.html": {
+     "data-bs-dismiss=modal": 1
+    },
+    "templates/modals/project/edit_html/edit_html.html": {
+     "data-bs-toggle=tab": 2,
+     "data-bs-dismiss=modal": 2
+    },
+    "templates/modals/project/edit_html/edit_html.js": {
+     "Modal.hide": 1
+    },
+    "templates/modals/user_profile_edit/user_profile_edit.html": {
+     "data-bs-dismiss=modal": 3
+    },
+    "templates/projects/viz/viz.html": {
+     "data-bs-toggle=tab": 1
+    },
+    "templates/projects/viz/viz.js": {
+     "Modal.show": 2
+    }
+   },
+   "modalShowTargets": {
+    "DiscussModal": 1,
+    "InviteUsersToProject": 1,
+    "ConfirmProjectDelete": 1,
+    "UserProfileEdit": 1,
+    "ChangePassword": 2,
+    "ConfirmUserDelete": 1,
+    "MyProfileEdit": 1,
+    "EditHtml": 1,
+    "DiscussHtml": 1
+   },
+   "modalTemplates": [
+    {
+     "name": "MyPasswordEdit",
+     "file": "templates/me/my_password_edit/my_password_edit.html",
+     "form": false
+    },
+    {
+     "name": "MyProfileEdit",
+     "file": "templates/me/my_profile_edit/my_profile_edit.html",
+     "form": true
+    },
+    {
+     "name": "ChangePassword",
+     "file": "templates/modals/change_password/change_password.html",
+     "form": false
+    },
+    {
+     "name": "ConfirmUserDelete",
+     "file": "templates/modals/confirm_user_delete/confirm_user_delete.html",
+     "form": false
+    },
+    {
+     "name": "GenericModal",
+     "file": "templates/modals/generic_modal/generic_modal.html",
+     "form": false
+    },
+    {
+     "name": "InviteUsersToProject",
+     "file": "templates/modals/invite_users_to_project/invite_users_to_project.html",
+     "form": true
+    },
+    {
+     "name": "ConfirmProjectDelete",
+     "file": "templates/modals/project/confirm_project_delete/confirm_project_delete.html",
+     "form": false
+    },
+    {
+     "name": "DiscussModal",
+     "file": "templates/modals/project/discuss_modal/discuss_modal.html",
+     "form": false
+    },
+    {
+     "name": "EditHtml",
+     "file": "templates/modals/project/edit_html/edit_html.html",
+     "form": true
+    },
+    {
+     "name": "UserProfileEdit",
+     "file": "templates/modals/user_profile_edit/user_profile_edit.html",
+     "form": true
+    }
+   ],
+   "classes": {
+    "d-none": {
+     "uses": 4,
+     "files": 2,
+     "category": "utility",
+     "component": "d-none",
+     "templates": 2
+    },
+    "badge": {
+     "uses": 9,
+     "files": 7,
+     "category": "component",
+     "component": "badge",
+     "templates": 7
+    },
+    "rounded-pill": {
+     "uses": 5,
+     "files": 3,
+     "category": "utility",
+     "component": "rounded-pill",
+     "templates": 3
+    },
+    "bg-secondary": {
+     "uses": 3,
+     "files": 3,
+     "category": "utility",
+     "component": "bg-secondary",
+     "templates": 3
+    },
+    "row": {
+     "uses": 41,
+     "files": 14,
+     "category": "grid",
+     "component": "row",
+     "templates": 14
+    },
+    "col-md-12": {
+     "uses": 13,
+     "files": 6,
+     "category": "grid",
+     "component": "col-md-12",
+     "templates": 6
+    },
+    "table": {
+     "uses": 6,
+     "files": 4,
+     "category": "component",
+     "component": "table",
+     "templates": 4
+    },
+    "table-striped": {
+     "uses": 5,
+     "files": 3,
+     "category": "component",
+     "component": "table",
+     "templates": 3
+    },
+    "table-bordered": {
+     "uses": 5,
+     "files": 3,
+     "category": "component",
+     "component": "table",
+     "templates": 3
+    },
+    "table-sm": {
+     "uses": 5,
+     "files": 3,
+     "category": "component",
+     "component": "table",
+     "templates": 3
+    },
+    "mb-3": {
+     "uses": 13,
+     "files": 4,
+     "category": "utility",
+     "component": "mb-3",
+     "templates": 4
+    },
+    "col-md-2": {
+     "uses": 6,
+     "files": 4,
+     "category": "grid",
+     "component": "col-md-2",
+     "templates": 4
+    },
+    "col-form-label": {
+     "uses": 13,
+     "files": 4,
+     "category": "component",
+     "component": "col-form-label",
+     "templates": 4
+    },
+    "text-md-end": {
+     "uses": 13,
+     "files": 4,
+     "category": "utility",
+     "component": "text-md-end",
+     "templates": 4
+    },
+    "col-md-10": {
+     "uses": 3,
+     "files": 2,
+     "category": "grid",
+     "component": "col-md-10",
+     "templates": 2
+    },
+    "form-control": {
+     "uses": 14,
+     "files": 5,
+     "category": "component",
+     "component": "form",
+     "templates": 5
+    },
+    "col-md-4": {
+     "uses": 1,
+     "files": 1,
+     "category": "grid",
+     "component": "col-md-4",
+     "templates": 1
+    },
+    "col-md-8": {
+     "uses": 2,
+     "files": 2,
+     "category": "grid",
+     "component": "col-md-8",
+     "templates": 2
+    },
+    "btn": {
+     "uses": 34,
+     "files": 17,
+     "category": "component",
+     "component": "btn",
+     "templates": 17
+    },
+    "btn-info": {
+     "uses": 8,
+     "files": 8,
+     "category": "component",
+     "component": "btn",
+     "templates": 8
+    },
+    "btn-primary": {
+     "uses": 12,
+     "files": 9,
+     "category": "component",
+     "component": "btn",
+     "templates": 9
+    },
+    "col-lg-8": {
+     "uses": 1,
+     "files": 1,
+     "category": "grid",
+     "component": "col-lg-8",
+     "templates": 1
+    },
+    "btn-danger": {
+     "uses": 7,
+     "files": 6,
+     "category": "component",
+     "component": "btn",
+     "templates": 6
+    },
+    "btn-warning": {
+     "uses": 5,
+     "files": 5,
+     "category": "component",
+     "component": "btn",
+     "templates": 5
+    },
+    "btn-close": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "btn-close",
+     "templates": 1
+    },
+    "d-lg-none": {
+     "uses": 3,
+     "files": 2,
+     "category": "utility",
+     "component": "d-lg-none",
+     "templates": 2
+    },
+    "nav": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "nav",
+     "templates": 3
+    },
+    "nav-tabs": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "nav",
+     "templates": 3
+    },
+    "nav-fill": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "nav",
+     "templates": 1
+    },
+    "nav-item": {
+     "uses": 13,
+     "files": 4,
+     "category": "component",
+     "component": "nav",
+     "templates": 4
+    },
+    "nav-link": {
+     "uses": 12,
+     "files": 4,
+     "category": "component",
+     "component": "nav",
+     "templates": 4
+    },
+    "active": {
+     "uses": 6,
+     "files": 3,
+     "category": "state",
+     "component": "active",
+     "templates": 3
+    },
+    "text-bg-danger": {
+     "uses": 3,
+     "files": 1,
+     "category": "utility",
+     "component": "text-bg-danger",
+     "templates": 1
+    },
+    "visually-hidden": {
+     "uses": 4,
+     "files": 2,
+     "category": "utility",
+     "component": "visually-hidden",
+     "templates": 2
+    },
+    "alert": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "alert",
+     "templates": 1
+    },
+    "alert-info": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "alert",
+     "templates": 1
+    },
+    "d-flex": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "d-flex",
+     "templates": 1
+    },
+    "gap-1": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "gap-1",
+     "templates": 1
+    },
+    "mt-1": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "mt-1",
+     "templates": 1
+    },
+    "btn-sm": {
+     "uses": 5,
+     "files": 2,
+     "category": "component",
+     "component": "btn",
+     "templates": 2
+    },
+    "btn-outline-secondary": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "btn",
+     "templates": 1
+    },
+    "input-group": {
+     "uses": 2,
+     "files": 2,
+     "category": "component",
+     "component": "input-group",
+     "templates": 2
+    },
+    "col-md-3": {
+     "uses": 5,
+     "files": 2,
+     "category": "grid",
+     "component": "col-md-3",
+     "templates": 2
+    },
+    "input-group-text": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "input-group",
+     "templates": 1
+    },
+    "dropdown-toggle": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "dropdown",
+     "templates": 1
+    },
+    "dropdown-menu": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "dropdown",
+     "templates": 1
+    },
+    "dropdown-item": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "dropdown",
+     "templates": 1
+    },
+    "col-md-6": {
+     "uses": 2,
+     "files": 1,
+     "category": "grid",
+     "component": "col-md-6",
+     "templates": 1
+    },
+    "text-center": {
+     "uses": 2,
+     "files": 1,
+     "category": "utility",
+     "component": "text-center",
+     "templates": 1
+    },
+    "navbar": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "navbar",
+     "templates": 1
+    },
+    "navbar-expand-md": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "navbar",
+     "templates": 1
+    },
+    "fixed-top": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "fixed-top",
+     "templates": 1
+    },
+    "container": {
+     "uses": 2,
+     "files": 1,
+     "category": "grid",
+     "component": "container",
+     "templates": 1
+    },
+    "navbar-brand": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "navbar",
+     "templates": 1
+    },
+    "img-fluid": {
+     "uses": 3,
+     "files": 2,
+     "category": "component",
+     "component": "img",
+     "templates": 2
+    },
+    "d-lg-inline": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "d-lg-inline",
+     "templates": 1
+    },
+    "navbar-toggler": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "navbar",
+     "templates": 1
+    },
+    "navbar-toggler-icon": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "navbar",
+     "templates": 1
+    },
+    "collapse": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "collapse",
+     "templates": 1
+    },
+    "navbar-collapse": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "navbar",
+     "templates": 1
+    },
+    "navbar-nav": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "navbar",
+     "templates": 1
+    },
+    "ms-auto": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "ms-auto",
+     "templates": 1
+    },
+    "rounded-circle": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "rounded-circle",
+     "templates": 1
+    },
+    "col-lg-12": {
+     "uses": 8,
+     "files": 4,
+     "category": "grid",
+     "component": "col-lg-12",
+     "templates": 4
+    },
+    "modal": {
+     "uses": 10,
+     "files": 10,
+     "category": "component",
+     "component": "modal",
+     "templates": 10
+    },
+    "fade": {
+     "uses": 13,
+     "files": 11,
+     "category": "state",
+     "component": "fade",
+     "templates": 11
+    },
+    "modal-dialog": {
+     "uses": 10,
+     "files": 10,
+     "category": "component",
+     "component": "modal",
+     "templates": 10
+    },
+    "modal-content": {
+     "uses": 10,
+     "files": 10,
+     "category": "component",
+     "component": "modal",
+     "templates": 10
+    },
+    "modal-header": {
+     "uses": 10,
+     "files": 10,
+     "category": "component",
+     "component": "modal",
+     "templates": 10
+    },
+    "modal-title": {
+     "uses": 10,
+     "files": 10,
+     "category": "component",
+     "component": "modal",
+     "templates": 10
+    },
+    "modal-body": {
+     "uses": 10,
+     "files": 10,
+     "category": "component",
+     "component": "modal",
+     "templates": 10
+    },
+    "modal-footer": {
+     "uses": 9,
+     "files": 9,
+     "category": "component",
+     "component": "modal",
+     "templates": 9
+    },
+    "col-xl-3": {
+     "uses": 10,
+     "files": 2,
+     "category": "grid",
+     "component": "col-xl-3",
+     "templates": 2
+    },
+    "col-xl-8": {
+     "uses": 10,
+     "files": 2,
+     "category": "grid",
+     "component": "col-xl-8",
+     "templates": 2
+    },
+    "bg-danger": {
+     "uses": 2,
+     "files": 2,
+     "category": "utility",
+     "component": "bg-danger",
+     "templates": 2
+    },
+    "tab-content": {
+     "uses": 2,
+     "files": 2,
+     "category": "component",
+     "component": "tab",
+     "templates": 2
+    },
+    "tab-pane": {
+     "uses": 3,
+     "files": 2,
+     "category": "component",
+     "component": "tab",
+     "templates": 2
+    },
+    "show": {
+     "uses": 2,
+     "files": 2,
+     "category": "state",
+     "component": "show",
+     "templates": 2
+    },
+    "col-md-9": {
+     "uses": 1,
+     "files": 1,
+     "category": "grid",
+     "component": "col-md-9",
+     "templates": 1
+    },
+    "col-xl-12": {
+     "uses": 5,
+     "files": 2,
+     "category": "grid",
+     "component": "col-xl-12",
+     "templates": 2
+    },
+    "text-body-secondary": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "text-body-secondary",
+     "templates": 1
+    },
+    "small": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "small",
+     "templates": 1
+    },
+    "col-4": {
+     "uses": 2,
+     "files": 1,
+     "category": "grid",
+     "component": "col-4",
+     "templates": 1
+    },
+    "col-lg-4": {
+     "uses": 2,
+     "files": 1,
+     "category": "grid",
+     "component": "col-lg-4",
+     "templates": 1
+    },
+    "col-xl-4": {
+     "uses": 2,
+     "files": 1,
+     "category": "grid",
+     "component": "col-xl-4",
+     "templates": 1
+    },
+    "col-2": {
+     "uses": 1,
+     "files": 1,
+     "category": "grid",
+     "component": "col-2",
+     "templates": 1
+    },
+    "col-10": {
+     "uses": 1,
+     "files": 1,
+     "category": "grid",
+     "component": "col-10",
+     "templates": 1
+    },
+    "col-12": {
+     "uses": 2,
+     "files": 1,
+     "category": "grid",
+     "component": "col-12",
+     "templates": 1
+    }
+   },
+   "dynamicClassFragments": {},
+   "filesWithBootstrapClasses": 34,
+   "templatesWithBootstrapClasses": 34,
+   "summary": {
+    "distinctBootstrapClasses": 88,
+    "uses": 457,
+    "byCategory": {
+     "component": {
+      "classes": 45,
+      "uses": 255
+     },
+     "grid": {
+      "classes": 21,
+      "uses": 120
+     },
+     "utility": {
+      "classes": 19,
+      "uses": 61
+     },
+     "state": {
+      "classes": 3,
+      "uses": 21
+     }
+    },
+    "components": [
+     {
+      "component": "btn",
+      "uses": 72,
+      "templatesOfMostUsedClass": 17
+     },
+     {
+      "component": "modal",
+      "uses": 69,
+      "templatesOfMostUsedClass": 10
+     },
+     {
+      "component": "nav",
+      "uses": 32,
+      "templatesOfMostUsedClass": 4
+     },
+     {
+      "component": "table",
+      "uses": 21,
+      "templatesOfMostUsedClass": 4
+     },
+     {
+      "component": "form",
+      "uses": 14,
+      "templatesOfMostUsedClass": 5
+     },
+     {
+      "component": "col-form-label",
+      "uses": 13,
+      "templatesOfMostUsedClass": 4
+     },
+     {
+      "component": "badge",
+      "uses": 9,
+      "templatesOfMostUsedClass": 7
+     },
+     {
+      "component": "navbar",
+      "uses": 7,
+      "templatesOfMostUsedClass": 1
+     },
+     {
+      "component": "tab",
+      "uses": 5,
+      "templatesOfMostUsedClass": 2
+     },
+     {
+      "component": "input-group",
+      "uses": 3,
+      "templatesOfMostUsedClass": 2
+     },
+     {
+      "component": "dropdown",
+      "uses": 3,
+      "templatesOfMostUsedClass": 1
+     },
+     {
+      "component": "img",
+      "uses": 3,
+      "templatesOfMostUsedClass": 2
+     },
+     {
+      "component": "alert",
+      "uses": 2,
+      "templatesOfMostUsedClass": 1
+     },
+     {
+      "component": "btn-close",
+      "uses": 1,
+      "templatesOfMostUsedClass": 1
+     },
+     {
+      "component": "collapse",
+      "uses": 1,
+      "templatesOfMostUsedClass": 1
+     }
+    ],
+    "behaviourFiles": 25,
+    "modalTemplates": 10,
+    "modalTemplatesWithForms": 4
+   }
+  },
+  "simple-chat": {
+   "dir": "<scratchpad>/omp/app/packages/simple-chat",
+   "files": 17,
+   "templates": 4,
+   "behaviours": {},
+   "behaviourFiles": {},
+   "modalShowTargets": {},
+   "modalTemplates": [],
+   "classes": {
+    "input-group": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "input-group",
+     "templates": 1
+    },
+    "form-control": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "form",
+     "templates": 1
+    },
+    "btn": {
+     "uses": 2,
+     "files": 2,
+     "category": "component",
+     "component": "btn",
+     "templates": 2
+    },
+    "btn-primary": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "btn",
+     "templates": 1
+    },
+    "clearfix": {
+     "uses": 2,
+     "files": 1,
+     "category": "utility",
+     "component": "clearfix",
+     "templates": 1
+    }
+   },
+   "dynamicClassFragments": {},
+   "filesWithBootstrapClasses": 3,
+   "templatesWithBootstrapClasses": 3,
+   "summary": {
+    "distinctBootstrapClasses": 5,
+    "uses": 7,
+    "byCategory": {
+     "component": {
+      "classes": 4,
+      "uses": 5
+     },
+     "grid": {
+      "classes": 0,
+      "uses": 0
+     },
+     "utility": {
+      "classes": 1,
+      "uses": 2
+     },
+     "state": {
+      "classes": 0,
+      "uses": 0
+     }
+    },
+    "components": [
+     {
+      "component": "btn",
+      "uses": 3,
+      "templatesOfMostUsedClass": 2
+     },
+     {
+      "component": "input-group",
+      "uses": 1,
+      "templatesOfMostUsedClass": 1
+     },
+     {
+      "component": "form",
+      "uses": 1,
+      "templatesOfMostUsedClass": 1
+     }
+    ],
+    "behaviourFiles": 0,
+    "modalTemplates": 0,
+    "modalTemplatesWithForms": 0
+   }
+  },
+  "openmetadesign": {
+   "dir": "<OpenMetaApps>/OpenMetaDesign",
+   "files": 73,
+   "templates": 29,
+   "behaviours": {
+    "Modal.show": 27,
+    "data-bs-toggle=tab": 20,
+    "data-bs-dismiss=modal": 3,
+    "$.fn.tab": 1,
+    "Modal.hide": 7,
+    "data-bs-toggle=tooltip": 1,
+    "$.fn.tooltip": 6,
+    "shown.bs.tab": 1
+   },
+   "behaviourFiles": {
+    "ui/buttons/activities_buttons/activities_buttons.js": {
+     "Modal.show": 1
+    },
+    "ui/buttons/contradiction_buttons/contradiction_buttons.js": {
+     "Modal.show": 1
+    },
+    "ui/buttons/flow_buttons/flow_buttons.js": {
+     "Modal.show": 1
+    },
+    "ui/modals/project/activity/activity.html": {
+     "data-bs-toggle=tab": 7,
+     "data-bs-dismiss=modal": 1
+    },
+    "ui/modals/project/activity_delete/activity_delete.js": {
+     "$.fn.tab": 1,
+     "Modal.hide": 1
+    },
+    "ui/modals/project/activity_edit/activity_edit.js": {
+     "Modal.hide": 2
+    },
+    "ui/modals/project/contradiction/contradiction.html": {
+     "data-bs-toggle=tab": 6,
+     "data-bs-dismiss=modal": 1
+    },
+    "ui/modals/project/contradiction/contradiction.js": {
+     "Modal.hide": 1
+    },
+    "ui/modals/project/contradiction_edit/contradiction_edit.js": {
+     "Modal.hide": 1
+    },
+    "ui/modals/project/flow/flow.html": {
+     "data-bs-toggle=tab": 6,
+     "data-bs-dismiss=modal": 1
+    },
+    "ui/modals/project/flow/flow.js": {
+     "Modal.hide": 1
+    },
+    "ui/modals/project/flow_edit/flow_edit.js": {
+     "Modal.hide": 1
+    },
+    "ui/projects/activities/activities.js": {
+     "Modal.show": 1
+    },
+    "ui/projects/contradictions/contradictions.js": {
+     "Modal.show": 1
+    },
+    "ui/projects/flows/flows.js": {
+     "Modal.show": 1
+    },
+    "ui/projects/project_page.js": {
+     "Modal.show": 6
+    },
+    "ui/projects/viz_locations/viz_locations.html": {
+     "data-bs-toggle=tooltip": 1
+    },
+    "ui/projects/viz_locations/viz_locations.js": {
+     "data-bs-toggle=tab": 1,
+     "$.fn.tooltip": 1,
+     "shown.bs.tab": 1,
+     "Modal.show": 4
+    },
+    "ui/projects/viz_visualization/viz_visualization.js": {
+     "$.fn.tooltip": 5,
+     "Modal.show": 11
+    }
+   },
+   "modalShowTargets": {
+    "OmdActivity": 11,
+    "OmdContradiction": 4,
+    "OmdFlow": 4,
+    "OmdActivityDiscuss": 2,
+    "ActivityFlows": 2,
+    "ActivityIssues": 2,
+    "OmdActivityDelete": 2
+   },
+   "modalTemplates": [
+    {
+     "name": "OmdActivity",
+     "file": "ui/modals/project/activity/activity.html",
+     "form": false
+    },
+    {
+     "name": "OmdContradiction",
+     "file": "ui/modals/project/contradiction/contradiction.html",
+     "form": false
+    },
+    {
+     "name": "OmdFlow",
+     "file": "ui/modals/project/flow/flow.html",
+     "form": false
+    }
+   ],
+   "classes": {
+    "btn": {
+     "uses": 25,
+     "files": 16,
+     "category": "component",
+     "component": "btn",
+     "templates": 16
+    },
+    "btn-primary": {
+     "uses": 5,
+     "files": 5,
+     "category": "component",
+     "component": "btn",
+     "templates": 5
+    },
+    "modal": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "modal",
+     "templates": 3
+    },
+    "fade": {
+     "uses": 22,
+     "files": 3,
+     "category": "state",
+     "component": "fade",
+     "templates": 3
+    },
+    "modal-dialog": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "modal",
+     "templates": 3
+    },
+    "modal-content": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "modal",
+     "templates": 3
+    },
+    "modal-header": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "modal",
+     "templates": 3
+    },
+    "modal-title": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "modal",
+     "templates": 3
+    },
+    "modal-body": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "modal",
+     "templates": 3
+    },
+    "nav": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "nav",
+     "templates": 3
+    },
+    "nav-tabs": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "nav",
+     "templates": 3
+    },
+    "nav-item": {
+     "uses": 19,
+     "files": 3,
+     "category": "component",
+     "component": "nav",
+     "templates": 3
+    },
+    "nav-link": {
+     "uses": 19,
+     "files": 3,
+     "category": "component",
+     "component": "nav",
+     "templates": 3
+    },
+    "active": {
+     "uses": 12,
+     "files": 3,
+     "category": "state",
+     "component": "active",
+     "templates": 3
+    },
+    "tab-content": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "tab",
+     "templates": 3
+    },
+    "tab-pane": {
+     "uses": 19,
+     "files": 3,
+     "category": "component",
+     "component": "tab",
+     "templates": 3
+    },
+    "show": {
+     "uses": 6,
+     "files": 3,
+     "category": "state",
+     "component": "show",
+     "templates": 3
+    },
+    "row": {
+     "uses": 101,
+     "files": 21,
+     "category": "grid",
+     "component": "row",
+     "templates": 21
+    },
+    "col-lg-12": {
+     "uses": 47,
+     "files": 20,
+     "category": "grid",
+     "component": "col-lg-12",
+     "templates": 20
+    },
+    "btn-warning": {
+     "uses": 7,
+     "files": 7,
+     "category": "component",
+     "component": "btn",
+     "templates": 7
+    },
+    "btn-danger": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "btn",
+     "templates": 1
+    },
+    "mb-3": {
+     "uses": 33,
+     "files": 4,
+     "category": "utility",
+     "component": "mb-3",
+     "templates": 4
+    },
+    "col-xl-3": {
+     "uses": 30,
+     "files": 4,
+     "category": "grid",
+     "component": "col-xl-3",
+     "templates": 4
+    },
+    "col-form-label": {
+     "uses": 30,
+     "files": 4,
+     "category": "component",
+     "component": "col-form-label",
+     "templates": 4
+    },
+    "text-md-end": {
+     "uses": 30,
+     "files": 4,
+     "category": "utility",
+     "component": "text-md-end",
+     "templates": 4
+    },
+    "col-xl-8": {
+     "uses": 32,
+     "files": 4,
+     "category": "grid",
+     "component": "col-xl-8",
+     "templates": 4
+    },
+    "form-control": {
+     "uses": 23,
+     "files": 4,
+     "category": "component",
+     "component": "form",
+     "templates": 4
+    },
+    "btn-info": {
+     "uses": 6,
+     "files": 6,
+     "category": "component",
+     "component": "btn",
+     "templates": 6
+    },
+    "col-lg-4": {
+     "uses": 9,
+     "files": 2,
+     "category": "grid",
+     "component": "col-lg-4",
+     "templates": 2
+    },
+    "col-lg-1": {
+     "uses": 3,
+     "files": 3,
+     "category": "grid",
+     "component": "col-lg-1",
+     "templates": 3
+    },
+    "col-lg-2": {
+     "uses": 20,
+     "files": 4,
+     "category": "grid",
+     "component": "col-lg-2",
+     "templates": 4
+    },
+    "col-lg-5": {
+     "uses": 1,
+     "files": 1,
+     "category": "grid",
+     "component": "col-lg-5",
+     "templates": 1
+    },
+    "col-lg-6": {
+     "uses": 11,
+     "files": 5,
+     "category": "grid",
+     "component": "col-lg-6",
+     "templates": 5
+    },
+    "col-lg-3": {
+     "uses": 4,
+     "files": 1,
+     "category": "grid",
+     "component": "col-lg-3",
+     "templates": 1
+    },
+    "col-lg-10": {
+     "uses": 10,
+     "files": 2,
+     "category": "grid",
+     "component": "col-lg-10",
+     "templates": 2
+    },
+    "col-lg-9": {
+     "uses": 2,
+     "files": 2,
+     "category": "grid",
+     "component": "col-lg-9",
+     "templates": 2
+    },
+    "col-md-3": {
+     "uses": 4,
+     "files": 1,
+     "category": "grid",
+     "component": "col-md-3",
+     "templates": 1
+    },
+    "col-md-6": {
+     "uses": 2,
+     "files": 1,
+     "category": "grid",
+     "component": "col-md-6",
+     "templates": 1
+    },
+    "text-center": {
+     "uses": 2,
+     "files": 1,
+     "category": "utility",
+     "component": "text-center",
+     "templates": 1
+    },
+    "table": {
+     "uses": 5,
+     "files": 5,
+     "category": "component",
+     "component": "table",
+     "templates": 5
+    },
+    "table-striped": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "table",
+     "templates": 3
+    },
+    "table-bordered": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "table",
+     "templates": 3
+    },
+    "table-sm": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "table",
+     "templates": 3
+    },
+    "table-responsive": {
+     "uses": 2,
+     "files": 2,
+     "category": "component",
+     "component": "table",
+     "templates": 2
+    },
+    "col-4": {
+     "uses": 1,
+     "files": 1,
+     "category": "grid",
+     "component": "col-4",
+     "templates": 1
+    },
+    "col-xl-4": {
+     "uses": 1,
+     "files": 1,
+     "category": "grid",
+     "component": "col-xl-4",
+     "templates": 1
+    },
+    "col-md-12": {
+     "uses": 2,
+     "files": 1,
+     "category": "grid",
+     "component": "col-md-12",
+     "templates": 1
+    }
+   },
+   "dynamicClassFragments": {},
+   "filesWithBootstrapClasses": 30,
+   "templatesWithBootstrapClasses": 30,
+   "summary": {
+    "distinctBootstrapClasses": 47,
+    "uses": 582,
+    "byCategory": {
+     "component": {
+      "classes": 24,
+      "uses": 197
+     },
+     "grid": {
+      "classes": 17,
+      "uses": 280
+     },
+     "utility": {
+      "classes": 3,
+      "uses": 65
+     },
+     "state": {
+      "classes": 3,
+      "uses": 40
+     }
+    },
+    "components": [
+     {
+      "component": "btn",
+      "uses": 44,
+      "templatesOfMostUsedClass": 16
+     },
+     {
+      "component": "nav",
+      "uses": 44,
+      "templatesOfMostUsedClass": 3
+     },
+     {
+      "component": "col-form-label",
+      "uses": 30,
+      "templatesOfMostUsedClass": 4
+     },
+     {
+      "component": "form",
+      "uses": 23,
+      "templatesOfMostUsedClass": 4
+     },
+     {
+      "component": "tab",
+      "uses": 22,
+      "templatesOfMostUsedClass": 3
+     },
+     {
+      "component": "modal",
+      "uses": 18,
+      "templatesOfMostUsedClass": 3
+     },
+     {
+      "component": "table",
+      "uses": 16,
+      "templatesOfMostUsedClass": 5
+     }
+    ],
+    "behaviourFiles": 19,
+    "modalTemplates": 3,
+    "modalTemplatesWithForms": 0
+   }
+  },
+  "template": {
+   "dir": "<scratchpad>/tpl-main",
+   "files": 9,
+   "templates": 2,
+   "behaviours": {
+    "data-bs-dismiss=modal": 2,
+    "Modal.hide": 1,
+    "Modal.show": 1
+   },
+   "behaviourFiles": {
+    "ui/notes_edit.html": {
+     "data-bs-dismiss=modal": 2
+    },
+    "ui/notes_edit.js": {
+     "Modal.hide": 1
+    },
+    "ui/notes_tab.js": {
+     "Modal.show": 1
+    }
+   },
+   "modalShowTargets": {
+    "TplNotesEdit": 1
+   },
+   "modalTemplates": [
+    {
+     "name": "TplNotesEdit",
+     "file": "ui/notes_edit.html",
+     "form": true
+    }
+   ],
+   "classes": {
+    "modal": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "modal",
+     "templates": 1
+    },
+    "fade": {
+     "uses": 1,
+     "files": 1,
+     "category": "state",
+     "component": "fade",
+     "templates": 1
+    },
+    "modal-dialog": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "modal",
+     "templates": 1
+    },
+    "modal-lg": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "modal",
+     "templates": 1
+    },
+    "modal-content": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "modal",
+     "templates": 1
+    },
+    "modal-header": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "modal",
+     "templates": 1
+    },
+    "modal-title": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "modal",
+     "templates": 1
+    },
+    "btn-close": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "btn-close",
+     "templates": 1
+    },
+    "modal-body": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "modal",
+     "templates": 1
+    },
+    "alert": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "alert",
+     "templates": 1
+    },
+    "alert-warning": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "alert",
+     "templates": 1
+    },
+    "mb-2": {
+     "uses": 3,
+     "files": 1,
+     "category": "utility",
+     "component": "mb-2",
+     "templates": 1
+    },
+    "mb-1": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "mb-1",
+     "templates": 1
+    },
+    "small": {
+     "uses": 2,
+     "files": 1,
+     "category": "utility",
+     "component": "small",
+     "templates": 1
+    },
+    "text-body-secondary": {
+     "uses": 2,
+     "files": 1,
+     "category": "utility",
+     "component": "text-body-secondary",
+     "templates": 1
+    },
+    "border": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "border",
+     "templates": 1
+    },
+    "rounded": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "rounded",
+     "templates": 1
+    },
+    "bg-body": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "bg-body",
+     "templates": 1
+    },
+    "p-2": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "p-2",
+     "templates": 1
+    },
+    "btn": {
+     "uses": 5,
+     "files": 2,
+     "category": "component",
+     "component": "btn",
+     "templates": 2
+    },
+    "btn-sm": {
+     "uses": 3,
+     "files": 2,
+     "category": "component",
+     "component": "btn",
+     "templates": 2
+    },
+    "btn-primary": {
+     "uses": 3,
+     "files": 2,
+     "category": "component",
+     "component": "btn",
+     "templates": 2
+    },
+    "btn-outline-secondary": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "btn",
+     "templates": 1
+    },
+    "form-control": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "form",
+     "templates": 1
+    },
+    "text-danger": {
+     "uses": 1,
+     "files": 1,
+     "category": "utility",
+     "component": "text-danger",
+     "templates": 1
+    },
+    "modal-footer": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "modal",
+     "templates": 1
+    },
+    "btn-secondary": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "btn",
+     "templates": 1
+    }
+   },
+   "dynamicClassFragments": {},
+   "filesWithBootstrapClasses": 2,
+   "templatesWithBootstrapClasses": 2,
+   "summary": {
+    "distinctBootstrapClasses": 27,
+    "uses": 39,
+    "byCategory": {
+     "component": {
+      "classes": 17,
+      "uses": 25
+     },
+     "grid": {
+      "classes": 0,
+      "uses": 0
+     },
+     "utility": {
+      "classes": 9,
+      "uses": 13
+     },
+     "state": {
+      "classes": 1,
+      "uses": 1
+     }
+    },
+    "components": [
+     {
+      "component": "btn",
+      "uses": 13,
+      "templatesOfMostUsedClass": 2
+     },
+     {
+      "component": "modal",
+      "uses": 8,
+      "templatesOfMostUsedClass": 1
+     },
+     {
+      "component": "alert",
+      "uses": 2,
+      "templatesOfMostUsedClass": 1
+     },
+     {
+      "component": "btn-close",
+      "uses": 1,
+      "templatesOfMostUsedClass": 1
+     },
+     {
+      "component": "form",
+      "uses": 1,
+      "templatesOfMostUsedClass": 1
+     }
+    ],
+    "behaviourFiles": 3,
+    "modalTemplates": 1,
+    "modalTemplatesWithForms": 1
+   }
+  },
+  "useraccounts-bootstrap": {
+   "dir": "~/.meteor/packages/useraccounts_bootstrap/1.15.3/web.browser",
+   "files": 37,
+   "templates": 24,
+   "behaviours": {},
+   "behaviourFiles": {},
+   "modalShowTargets": {},
+   "modalTemplates": [],
+   "classes": {
+    "alert": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "alert",
+     "templates": 3
+    },
+    "alert-danger": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "alert",
+     "templates": 1
+    },
+    "form-control": {
+     "uses": 2,
+     "files": 1,
+     "category": "component",
+     "component": "form",
+     "templates": 2
+    },
+    "alert-info": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "alert",
+     "templates": 1
+    },
+    "btn": {
+     "uses": 3,
+     "files": 3,
+     "category": "component",
+     "component": "btn",
+     "templates": 3
+    },
+    "btn-lg": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "btn",
+     "templates": 1
+    },
+    "alert-success": {
+     "uses": 1,
+     "files": 1,
+     "category": "component",
+     "component": "alert",
+     "templates": 1
+    },
+    "container": {
+     "uses": 1,
+     "files": 1,
+     "category": "grid",
+     "component": "container",
+     "templates": 1
+    },
+    "row": {
+     "uses": 1,
+     "files": 1,
+     "category": "grid",
+     "component": "row",
+     "templates": 1
+    },
+    "col-md-6": {
+     "uses": 1,
+     "files": 1,
+     "category": "grid",
+     "component": "col-md-6",
+     "templates": 1
+    }
+   },
+   "dynamicClassFragments": {},
+   "filesWithBootstrapClasses": 8,
+   "templatesWithBootstrapClasses": 9,
+   "summary": {
+    "distinctBootstrapClasses": 10,
+    "uses": 15,
+    "byCategory": {
+     "component": {
+      "classes": 7,
+      "uses": 12
+     },
+     "grid": {
+      "classes": 3,
+      "uses": 3
+     },
+     "utility": {
+      "classes": 0,
+      "uses": 0
+     },
+     "state": {
+      "classes": 0,
+      "uses": 0
+     }
+    },
+    "components": [
+     {
+      "component": "alert",
+      "uses": 6,
+      "templatesOfMostUsedClass": 3
+     },
+     {
+      "component": "btn",
+      "uses": 4,
+      "templatesOfMostUsedClass": 3
+     },
+     {
+      "component": "form",
+      "uses": 2,
+      "templatesOfMostUsedClass": 2
+     }
+    ],
+    "behaviourFiles": 0,
+    "modalTemplates": 0,
+    "modalTemplatesWithForms": 0
+   }
+  }
+ }
+}
