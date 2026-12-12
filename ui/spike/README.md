@@ -279,3 +279,242 @@ convert pages under the prefix, then drop Bootstrap and the prefix together.
 
 Restyled Bootstrap (tokens into Bootstrap's own variables) remains the cheapest way to change the look without new
 components; it does not give daisyUI's components.
+
+---
+
+# Spike 3: Tabler and Web Awesome (branch `ui-spike-alt`)
+
+Branch `ui-spike-alt`, from `ui-spike-daisyui`. Same throwaway platform clone (master d91c368). Dependencies added on
+this branch only, as runtime `dependencies` (the platform's `install-product-deps` installs a product with
+`npm ci --omit=dev --omit=peer`): `@tabler/core` 1.8.2 and `@awesome.me/webawesome` 3.16.0 (and what they pull in:
+Lit, Floating UI, Popper, marked, nanoid and others, 36 packages; `npm install` reported 0 vulnerabilities).
+Screenshots in `screens/`.
+
+## 1. Licences
+
+| | Licence files read | Free | Paid | Anything we would use that is paid? |
+|---|---|---|---|---|
+| Tabler (`@tabler/core`) | The npm package has **no LICENSE file**; its CSS/JS headers say MIT and point to the repo's LICENSE, read in full from GitHub (`tabler/tabler`, branch dev): MIT, "Copyright (c) 2018-2026 The Tabler Authors". | All of `@tabler/core` | Nothing in the package. Its README: the demo libraries in `dist/libs` keep their own licences, and **ApexCharts is no longer MIT** (free under $2M revenue, paid above, OEM licence to redistribute). | No: only `tabler.css` is used. |
+| Web Awesome (`@awesome.me/webawesome`) | `LICENSE.md` in the package, read in full: MIT, "Copyright (c) 2025 Fonticons, Inc." | "Web Awesome Core": every component used here (button, tabs, input, textarea, select, drawer, dialog, tooltip, popover, badge, tag), themes Default, Awesome, Shoelace | "Web Awesome Pro" (webawesome.com/pro and /docs, read; not in this package): components Combobox, Data Grid, Date Input, Date Picker, File Input, Rich Text Editor, Video, Sparkline and the charts; 8 more themes, Pro palettes, the theme builder, the Figma kit, Pro icons. | No, as used. But the pieces that would replace select2, Tempus Dominus and DataTables (combobox, date picker, data grid) are Pro: we would keep those libraries. Its icon component (`wa-icon`) loads icons from Font Awesome's CDN (`ka-f.fontawesome.com`) by default (read in its code; not used here). |
+
+## 2. Integration in Meteor 3.6.2
+
+**Tabler** (`platform-patches/03-tabler-css.patch` + `tabler/bs-bridge.css`). No build step. Its CSS goes where
+Bootstrap's is now (`copy-vendor-css.js` copies `tabler.css` to `client/lib/bootstrap/bootstrap.css`). Bootstrap's own
+JS (5.3.9) is kept. Tabler's JS bundles **Bootstrap 5.3.8** (`tabler.js`, under a `tabler` global) and is not needed.
+Tabler 1.8 is built on Bootstrap 5.3. Its CSS variables are all `--tblr-*` (1,521 of them, and none `--bs-*`).
+
+**Web Awesome** (`wa/`). No build tool:
+- **JS:** Meteor bundles the ES modules from `node_modules`, one import per component.
+- **CSS:** `wa/flatten-wa-css.mjs` makes one copy of the theme with its `@import`s inlined (`wa/tpl_wa.vendor.css`,
+  64 KB), to run again when upgrading Web Awesome. Meteor ships CSS imported from JS as it is, so the nested
+  `@import url('../layers.css')` is fetched relative to the page. Meteor answers with the app's HTML, the browser
+  ignores it, and the palette never loads (measured).
+- **Tokens:** `wa/tokens-to-webawesome.mjs` turns `tpl_spike.tokens.json` into `wa/tpl_wa.theme.css` (light only,
+  IBM Plex Sans and Mono, radius 0.25/0.375/0.5rem, brand/success/warning/danger scales made with `color-mix()`).
+- **Not loaded:** `native.css`. It styles plain elements (buttons, inputs, headings) and would restyle the platform.
+
+**Sizes** (measured with `--production`, and in dev, on the template's home page; the baseline is the template
+without any spike code):
+
+| | Production JS (gzip) | Production CSS: merged + `<style>` (gzip) | Dev JS (gzip) | Dev CSS (gzip) |
+|---|---|---|---|---|
+| Baseline (Bootstrap) | 3,812,734 (1,125,500) | 320,160 + 14,906 (41,817 + 2,946) | 11,913,393 (2,413,729) | 393,706 + 17,235 |
+| Tabler in place of Bootstrap | unchanged | **858,745** + 14,906 (105,799 + 2,946) | unchanged | 1,007,670 + 17,235 (116,247) |
+| Web Awesome, 14 components + spike templates | **+450,064 (+101,306)** | merged unchanged; `<style>` 71,860 (+56,954; +8,125 gzip) | +764,931 (+136,379) | `<style>` +73,958 |
+| daisyUI (spike 1, route b) | +37,391 (CSS in the JS bundle) | (6,733 gzip) | | |
+
+**Rebuild** (dev, median of 5): template edit 319 ms with Tabler and 327 ms with Web Awesome (spike 1 baseline:
+317 ms). Platform CSS edit: 396 ms with Tabler, 344 ms with Bootstrap. Web Awesome product CSS edit: 324 ms; product
+JS edit: 301 ms.
+
+## 3. Tabler in place of Bootstrap's CSS (run)
+
+Checked with `tests/app/spike_daisyui.js snapshot`, `spike_compare.js` and pixel-diff, against a baseline taken twice
+(0 differences between the two runs). Also `tests/app/spike_bsjs.js`, new: Bootstrap's JS on the project page.
+
+**Bootstrap's JS works unchanged under Tabler's CSS.** All 18 checks of `spike_bsjs.js` pass, as with Bootstrap:
+- tabs (`data-bs-toggle="tab"`);
+- the tooltip on a tab (`$.fn.tooltip`);
+- `Modal.show` of the notes editor, its backdrop, `body.modal-open`, closing with `data-bs-dismiss`;
+- the chat dock as an offcanvas below 992px (toggle, backdrop, dismiss) and as a column above.
+
+Not tested: the navbar collapse and the dropdown.
+
+**Without a bridge, Tabler breaks the platform's own CSS.** The platform reads or sets 41 `--bs-*` variables in 5
+files (`tokens.css`, `main.css`, `chat_dock.css`, `project_activity_viz.js`). Undefined under Tabler:
+- the font falls back to **Times** (`--omp-font-body` is `"IBM Plex Sans", var(--bs-font-sans-serif)`);
+- the accent and form-button colours are lost, and the icon buttons turn black;
+- the chat dock's background goes;
+- the "Here now" badge becomes unreadable.
+
+Screenshot: `screens/pages-tabler-without-bridge-project.png`.
+
+**With `tabler/bs-bridge.css`** (each `--bs-*` from its `--tblr-*` twin, the platform's size and mono font passed
+on, the navbar link colours):
+
+| Page | Computed-style differences | Pixels changed | Pixels changed, tolerance 12 |
+|---|---|---|---|
+| home | 276 | 92.8% | 10.5% |
+| login | 308 | 88.1% | 15.3% |
+| me | 2,056 | 92.9% | 23.4% |
+| project (Notes tab) | 2,470 | 93.4% | 6.3% |
+| notes modal | 2,622 | 86.6% | 68.2% |
+
+What changes (`screens/pages-bootstrap-*.png` against `screens/pages-tabler-*.png`):
+- The page background becomes a light grey (`oklch(98.5% 0 0)`), and the body takes at least the viewport's height. That alone changes most pixels.
+- Headings shrink (h1 40px to 24px). Line height goes from 24px to 22.9px.
+- Buttons become inline-flex, so the space between icon and label goes.
+- Small buttons are taller.
+- Table headers become small uppercase, and pagination and "New project" are restyled.
+- The modal's title is smaller and the dialog narrower.
+- `color-scheme: light` and a `scrollbar-color` apply everywhere.
+
+Most properties changed, across the 5 pages:
+
+| Property | Elements |
+|---|---|
+| line-height | 843 |
+| color | 759 |
+| font-family | 659 (only the fallback list; IBM Plex Sans stays first) |
+| font-size | 379 |
+| width / height | 368 / 351 |
+
+What breaks even with the bridge:
+- **The edits chart.** `project_activity_viz.js` reads `--bs-primary`, `--bs-border-color` and others as strings for
+  ECharts. Tabler's values are `oklch()`, `light-dark()` and `color-mix()`, and the axis lines come out black and
+  dashed. A fix: resolve the colour through a computed style, not the variable's text.
+- **The platform's presence badges.** "Here now" and "X is editing this now" are `.badge` elements with an inline
+  background. Bootstrap's badge text is white; Tabler's is grey and unreadable. A fix (in the bridge): white text on
+  `.omp-presence-label` and `.omp-presence-user`. That is a platform CSS change.
+- **The chat dock.** Its background is now Tabler's grey rather than white. Still opaque, so no regression.
+
+So Tabler is not a drop-in skin. Class names and JS carry over, but the look changes on every page at once, and the
+platform needs the bridge and two fixes.
+
+## 4. Web Awesome in Blaze (run: `tests/app/spike_wa.js bench`, all PASS)
+
+`wa/tpl_wa.html`, TplWa, rendered on a project page. Platform pages with Web Awesome loaded: **0 pixels changed** on
+the 5 pages. In computed styles only `color-scheme: light` (inherited by every element) and the `<html>` element's
+font and colour change; `<body>` keeps Bootstrap's.
+
+| Case | Result |
+|---|---|
+| Components load and upgrade; theme from the tokens | All 14 defined, shadow roots. The brand is `#0d6efd`, IBM Plex Sans in the button, radius 6px |
+| **Attributes after reactive re-render** | `variant`, `disabled`, `label`, `active`, `open` and the text content set from helpers all reach the component's property and its look |
+| **Attribute vs property, after the user acts** | Blaze sets attributes; the component then keeps its own state. Values: `info` lines in `report-bench.json`; fix below |
+| Custom events in Blaze event maps | `input`, `change` (wa-input, wa-select), `wa-show`, `wa-after-show`, `wa-hide` (dialog, drawer) and `wa-tab-show` all reach the event maps. A `wa-select` inside a dialog fires `wa-show`/`wa-hide` too, and they bubble: compare `event.target` with `event.currentTarget`. select2's own changes are jQuery events |
+| **Form submission** | `wa-input` and `wa-select` are form-associated: `FormData` has their values. Enter in a `wa-input` submits. A `required` empty `wa-input` blocks the submit and fires `wa-invalid`. A `wa-button type="submit"` submits |
+| **The form helper (formSession) and presence outlines** | See section 5: real, with two users |
+| A component destroyed and re-created (`{{#if}}`) | The new elements upgrade, take the helper's value, and the event map works on them |
+| **A popup over an open `wa-dialog`** | The dialog is a modal `<dialog>`, in the top layer. See below |
+
+Attribute vs property, in detail:
+- **Tabs:** after the user picks Chat, setting the helper again to "pins" (unchanged) leaves Chat.
+- **Drawer:** after Escape closes it, a helper still `true` does not reopen it.
+- **Input:** after the user types, `value=` from a helper does not replace the text, as with a native input.
+- **Fix:** set properties from event handlers (`dialog.open = true`, `input.value = ...`), or make the helper change.
+
+A popup over the open `wa-dialog`:
+- **select2 at its default** (dropdown at the end of `<body>`): not visible and not usable, because it is below the
+  top layer. Escape then closes the dialog. The platform's select2 wrapper adds `dropdownParent` only inside a
+  Bootstrap `.modal`.
+- **select2 with `dropdownParent` inside the dialog:** at first clipped by the dialog's scrolling body. It works once
+  the product's CSS sets `wa-dialog::part(body) { overflow: visible }`.
+- **wa-select:** works.
+- **Tempus Dominus:** the platform uses it inline, so there is no popup to test.
+
+Theming, measured:
+- **Scale variables only work where the theme is declared.** Web Awesome computes its derived variables (sizes from
+  `--wa-font-size-scale`, colour roles from the scales) at `:root`. Setting a scale on any other element changes
+  nothing. A dense panel needs the class `wa-theme-default`, which re-declares the variables there, and the tokens
+  must be on that class too.
+- **Colours inside a component need its parts.** The orange edit button can't come from `wa-brand-orange` on the
+  button. It is styled through `::part(base)`.
+- **Global classes don't reach inside a component.** Shadow DOM: Bootstrap's utility classes don't style anything
+  inside a component; only `--wa-*` variables and `::part()` do.
+
+## 5. One real screen: the right panel (run: `tests/app/spike_wa.js panel`, both ALL PASS)
+
+The mockup's right panel, written twice:
+- `wa/tpl_wa.html` (TplWaPanel), Web Awesome;
+- `tabler/tpl_tabler_panel.html` (TplTablerPanel), Bootstrap class names under Tabler's CSS.
+
+Both have a header, tabs Details | Chat (3) | Pins (2), fields, and **Notes with an orange edit button**. The Notes
+field is real: it saves through the platform's `formSession` and the template's `tplEditNotes`, and shows the
+platform's `presenceMarkers`.
+
+Two editors (A the owner, B invited) on the same project:
+- B opens the editor and types; A's Notes field gets B's outline and "spikewa2 is editing this now";
+- B saves; A sees the new notes and the marker goes;
+- no page errors.
+
+For Web Awesome, `formSession` needs a widget for the `wa-textarea`: 10 lines (`get`, `set`, `subscribe` to `input`).
+`formSession` takes only `INPUT`/`TEXTAREA`/`SELECT` by tag. The outline is drawn on the custom element itself.
+
+Density, measured against ActivityGraph's right inspector panel. ActivityGraph's is a static copy with its own
+Tailwind classes (`activitygraph-ref/`); its fonts, DM Sans and Plus Jakarta Sans, are not installed here:
+
+| | ActivityGraph | Web Awesome panel | Tabler panel |
+|---|---|---|---|
+| Body text | 12px / 19.5px (relaxed), 16px lines elsewhere | 12px / 17.4px | 13px / 18.2px |
+| Field labels | 12px medium, slate | 11px medium | 12px, **uppercase** (Tabler's `datagrid-title`) |
+| Tabs | (none) | 31.8px | 32.2px |
+| Text input / 3-row text box | input 30px | text box, 3 rows: 66.8px | text box, 3 rows: 64px |
+| Buttons | 24px | edit 24px, Save 32px | edit 24px, Save 32px (Tabler's `btn-sm`) |
+
+Both reach ActivityGraph's density with a few variables:
+- **Web Awesome:** `--wa-font-size-scale: 0.8125`, `--wa-space-scale: 0.75`, a tighter line height, a 2rem control height.
+- **Tabler:** `--tblr-body-font-size: 0.8125rem` on the panel. Tabler's default is already 14px; the platform's
+  tokens raise the page to 16px through the bridge.
+
+Neither matches ActivityGraph's 24px buttons without more overrides. Screens:
+- `screens/panels-side-by-side.png`;
+- `screens/wa-panel-*.png` and `screens/tabler-panel-*.png`: details, editing, presence, chat, pins;
+- `screens/activitygraph-panel.png`;
+- `screens/wa-bench.png`, `wa-drawer.png`, and `wa-dialog-*.png` (the popups).
+
+## 6. Tabler vs Web Awesome vs daisyUI
+
+| | Tabler 1.8 | Web Awesome 3 | daisyUI 5 + Tailwind 4 (spikes 1-2) |
+|---|---|---|---|
+| Licence | MIT (no LICENSE in the npm package). ApexCharts in its `dist/libs` is not MIT (unused) | MIT core. Pro is paid: date picker, combobox, data grid, file input, rich text, charts, themes. Nothing used here is Pro | MIT (both) |
+| Build step | None (a CSS file in place of Bootstrap's) | None for JS. A copy step to inline the theme's `@import`s (Meteor does not), plus the tokens script | Tailwind CLI. The output is committed, because the platform's install wipes a product's devDependencies |
+| Coexistence with Bootstrap | It **replaces** Bootstrap's CSS: all or nothing, every page changes | **Side by side, no conflict**: 0 pixels changed on the platform's pages. Shadow DOM, `--wa-*` names. Only `color-scheme: light` on `:root` | Only with the `tpl:` prefix and layers (spike 2: 0 changes). Unprefixed, 32 class names collide |
+| Migration size | No template change. 41 variables bridged, the chart's colours, the presence badges, then a visual review of every page | Gradual, per screen. Full replacement as in spike 2's estimate (~1,100 Bootstrap class uses; modals to `wa-dialog`). No grid: the Bootstrap grid or plain CSS stays. Forms: one widget adapter per kind of field for `formSession` | Spike 2: ~1,100 class uses, ~150 JS call sites, a platform build step |
+| Blaze | Unchanged (it is Bootstrap) | Works: attributes from helpers, native and custom events in event maps, forms, re-created blocks. Watch attribute/property drift (open, active, value): set properties in handlers | Works (CSS only); class names must be written whole |
+| Density / look | Dense admin look out of the box (14px). Uppercase labels, grey page. Close to ActivityGraph with 1 variable | Roomy by default (16px text; controls from 16px text and 0.75em padding). Close to ActivityGraph with 4 variables on a themed container | Any density via utilities; ActivityGraph itself is Tailwind |
+| JS weight (production, gzip) | 0 (keeps Bootstrap's JS) | +101 KB for 14 components (Lit, Floating UI) | ~+7 KB (CSS in the bundle), no JS |
+| CSS weight (production, gzip) | 42 KB → 106 KB (×2.5) | +8 KB | +7 KB |
+| Risks | Visual change everywhere at once. `oklch()`/`light-dark()` values break JS that reads CSS variables. Tied to Bootstrap's version (5.3.8 inside) | Open core owned by a company (Fonticons): what is free could move to Pro. Shadow DOM: only variables and parts style the inside. Top-layer dialogs need fixes for select2/Tempus Dominus popups. Escape closes the dialog. Icons from a CDN by default. +100 KB JS | Build step and its tooling. Prefix everywhere. Class collisions block a gradual unprefixed path |
+
+## 7. Recommendation
+
+**For new screens: Web Awesome, beside Bootstrap.**
+- It was the only one of the three to coexist with the platform's Bootstrap pages with no change at all, and with no
+  build tool.
+- It worked in Blaze, including the platform's own form helper and presence, through a small adapter.
+- It reached ActivityGraph's density with a few theme variables.
+
+The costs:
+- about 100 KB gzip of JS;
+- a copy step for its CSS;
+- the attribute/property discipline in templates;
+- fixes for select2 inside its dialogs;
+- the paid Pro tier for the date picker, combobox and data grid. We would keep Tempus Dominus, select2 and DataTables.
+
+The platform could take two small changes to make it routine:
+- `formSession` accepting form-associated custom elements (anything with `.value` and an `input` event);
+- the select2 wrapper picking a `wa-dialog` as the `dropdownParent`.
+
+**Tabler**: only if the aim is to restyle all the platform's pages at once while keeping Bootstrap. It is the
+"restyled Bootstrap" option ready-made. It costs:
+- the variable bridge;
+- two platform fixes (chart colours, presence badges);
+- a visual review of every page;
+- 2.5 times the CSS.
+
+It gives no new components beyond Bootstrap's, and it can't be adopted one page at a time.
+
+**daisyUI** stays viable for a prefixed, gradual path (spike 2). It costs a Tailwind build step and a prefix, and gives
+CSS-only components with no JS weight.
