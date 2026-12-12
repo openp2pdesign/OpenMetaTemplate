@@ -14,5 +14,9 @@
     "@tailwindcss/postcss": "^4.3.5",
     "daisyui": "^5.8.3",
     "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "@awesome.me/webawesome": "^3.16.0",
+    "@tabler/core": "^1.8.2"
   }
 }
