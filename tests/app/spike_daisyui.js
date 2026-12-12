@@ -139,7 +139,10 @@ async function render(b) {
 async function snapshot(b) {
   const anon = await page(b);
   const shots = {};
+  // SPIKE_INJECT=<css file>: added to each page last, before its screenshot (ui-spike-alt, step 7: the global restyle)
+  const inject = process.env.SPIKE_INJECT ? fs.readFileSync(process.env.SPIKE_INJECT, 'utf8') : null;
   const take = async (p, name) => {
+    if (inject) await p.addStyleTag({ content: inject });
     await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1200);
     await p.screenshot({ path: path.join(outDir, name + '.png'), fullPage: true });
     shots[name] = await styles(p);

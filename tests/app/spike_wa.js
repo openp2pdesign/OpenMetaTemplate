@@ -6,6 +6,9 @@
 //   tests/run spike_wa.js panel <out dir>   the right panel (SPIKE_PANEL: TplWaPanel, default, or TplTablerPanel) for
 //       two editors of one project: B edits the Notes field, A sees "B is editing this now" on it; B saves, A sees
 //       the new notes. Screenshots of the panel (Details, editing, presence, Chat, Pins) and its density.
+//       SPIKE_SKIN=1 (step 7, with TplTablerPanel under the platform's Bootstrap): the host gets the class tpl-bs-skin
+//       (ui/spike/bs-skin/tpl_bs_skin.css) and the mockup's 340px width, and the panel is measured against the
+//       mockup's values (lines "ref"). SPIKE_LABEL: the screenshots' prefix (default wa / tabler).
 // Lines starting with "info" are observations (no PASS/FAIL).
 const { chromium } = require('playwright-core');
 const fs = require('fs');
@@ -14,6 +17,8 @@ const helpers = require('omp/helpers.js');
 const { base, adminUser } = helpers;
 const [mode, outDir] = process.argv.slice(2);
 const PANEL = process.env.SPIKE_PANEL || 'TplWaPanel';
+const SKIN = !!process.env.SPIKE_SKIN;
+const HOST_W = SKIN ? 340 : 380;
 if (!['bench', 'panel'].includes(mode) || !outDir) { console.error('usage: spike_wa.js bench|panel <out dir>'); process.exit(2); }
 fs.mkdirSync(outDir, { recursive: true });
 let failures = 0; const report = {};
@@ -182,6 +187,77 @@ async function bench(b) {
   check('no page errors', p.errors, []);
 }
 
+// The mockup's values, measured on the Bootstrap-class panel (TplTablerPanel): each line "ref <what>: got / want",
+// counted in report.refSummary (match = equal, after rounding to 0.1px)
+const REF = {
+  details: [
+    ['panel width', '.tpl-tb-panel', 'width', '340px'],
+    ['panel left border', '.tpl-tb-panel', 'border-left', '1px solid rgb(226, 232, 240)'],
+    ['panel background', '.tpl-tb-panel', 'background-color', 'rgb(255, 255, 255)'],
+    ['tab font size', '.tpl-tb-tabs .nav-link', 'font-size', '13px'],
+    ['active tab colour', '.tpl-tb-tabs .nav-link.active', 'color', 'rgb(29, 78, 216)'],
+    ['active tab underline', '.tpl-tb-tabs .nav-link.active', 'border-bottom', '2px solid rgb(37, 99, 235)'],
+    ['inactive tab box', '.tpl-tb-tabs .nav-item:nth-child(2) .nav-link', 'border-top-width', '0px'],
+    ['body padding (top right bottom left)', '.tab-content', 'padding', '16px'],
+    ['field label size/weight', '.datagrid-title', 'font', '12px 600'],
+    ['field label colour', '.datagrid-title', 'color', 'rgb(71, 85, 105)'],
+    ['field value size/line height', '.tpl-tb-value', 'font', '13px 18.85px'],
+    ['field value border', '.tpl-tb-value', 'border', '1px solid rgb(226, 232, 240)'],
+    ['field value radius', '.tpl-tb-value', 'border-radius', '6px'],
+    ['field value padding', '.tpl-tb-value', 'padding', '8px 10px'],
+    ['edit button size', '#tpl-tb-panel-edit', 'box', '26x26'],
+    ['edit button radius', '#tpl-tb-panel-edit', 'border-radius', '6px'],
+    ['edit button border', '#tpl-tb-panel-edit', 'border', '1px solid rgb(253, 186, 116)'],
+    ['edit button fill', '#tpl-tb-panel-edit', 'background-color', 'rgb(255, 247, 237)'],
+    ['edit icon colour', '#tpl-tb-panel-edit i', 'color', 'rgb(194, 65, 12)'],
+    ['edit icon size', '#tpl-tb-panel-edit i', 'font-size', '14px'],
+    ['text font', '.tpl-tb-value', 'font-family', '"IBM Plex Sans"'],
+    ['code font and size', '.subheader .font-monospace, .font-monospace', 'monofont', '"IBM Plex Mono" 11-12px'],
+  ],
+  presence: [
+    ['presence outline', '[data-field="notes"].omp-presence-editing', 'outline', '2px solid rgb(15, 118, 110)'],
+    ['presence label size/weight', '.omp-presence-label', 'font', '11px 600'],
+    ['presence label colours', '.omp-presence-label', 'colours', 'rgb(255, 255, 255) on rgb(15, 118, 110)'],
+    ['presence label radius', '.omp-presence-label', 'border-radius', '4px'],
+  ],
+  editor: [
+    ['button font', '.tpl-tb-save', 'font', '13px 500'],
+    ['button padding', '.tpl-tb-save', 'padding', '6px 12px'],
+    ['button radius', '.tpl-tb-save', 'border-radius', '6px'],
+    ['text box padding (as the value box)', 'form [data-field="notes"]', 'padding', '8px 10px'],
+    ['text box font', 'form [data-field="notes"]', 'font', '13px 18.85px'],
+  ]
+};
+async function reference(p, part) {
+  const rows = await p.evaluate(list => list.map(([what, sel, prop, want]) => {
+    const e = document.querySelector('#tpl-panel-host ' + sel.split(', ').join(', #tpl-panel-host '));
+    if (!e) return [what, null, want];
+    const c = getComputedStyle(e); const r = e.getBoundingClientRect();
+    const px = v => String(Math.round(parseFloat(v) * 100) / 100) + 'px';
+    const side = k => { const v = [c[k + 'Top'], c[k + 'Right'], c[k + 'Bottom'], c[k + 'Left']].map(px); return v.every(x => x === v[0]) ? v[0] : v[0] === v[2] && v[1] === v[3] ? v[0] + ' ' + v[1] : v.join(' '); };
+    const got = {
+      'width': px(r.width), 'font': c.fontSize + ' ' + (/^\d+$/.test(c.fontWeight) && !/px$/.test(want.split(' ')[1] || '') ? c.fontWeight : px(c.lineHeight)),
+      'padding': side('padding'), 'border-radius': c.borderTopLeftRadius,
+      'border': c.borderTopWidth + ' ' + c.borderTopStyle + ' ' + c.borderTopColor,
+      'border-left': c.borderLeftWidth + ' ' + c.borderLeftStyle + ' ' + c.borderLeftColor,
+      'border-bottom': c.borderBottomWidth + ' ' + c.borderBottomStyle + ' ' + c.borderBottomColor,
+      'outline': c.outlineWidth + ' ' + c.outlineStyle + ' ' + c.outlineColor,
+      'box': Math.round(r.width) + 'x' + Math.round(r.height), 'font-family': c.fontFamily.split(',')[0],
+      'monofont': c.fontFamily.split(',')[0] + ' ' + c.fontSize, 'colours': c.color + ' on ' + c.backgroundColor
+    }[prop] ?? c.getPropertyValue(prop);
+    return [what, got, want];
+  }), REF[part]);
+  report.ref = report.ref || {};
+  for (const [what, got, want] of rows) {
+    let ok = got === want;
+    if (want === '"IBM Plex Mono" 11-12px' && got) { const s = parseFloat(got.split(' ').pop()); ok = got.startsWith('"IBM Plex Mono" ') && s >= 11 && s <= 12.5; }
+    report.ref[what] = (ok ? 'match ' : 'differs ') + JSON.stringify(got) + (ok ? '' : ' (mockup ' + JSON.stringify(want) + ')');
+    console.log('ref ' + what + ': ' + report.ref[what]);
+  }
+  const vals = Object.values(report.ref);
+  report.refSummary = vals.filter(v => v.startsWith('match')).length + ' of ' + vals.length + ' match';
+}
+
 async function panel(b) {
   // A: the admin (owner of the project); B: a second editor, invited
   const A = await helpers.login(b, adminUser, makePage(1400, 1000));
@@ -191,20 +267,21 @@ async function panel(b) {
   try { B = await helpers.login(b, nameB, makePage(1400, 1000)); } catch (e) { B = await helpers.register(b, nameB, makePage(1400, 1000)); }
   await callIn(A, 'updateInvitedUsersToProject', pid, [nameB]);
   await B.goto(base + '/projects/' + pid); await B.waitForSelector('a[href="#view-notes"]', { timeout: 20000 }); await B.waitForTimeout(1500);
-  const mount = p => p.evaluate(([name, projectId]) => {
+  const mount = p => p.evaluate(([name, projectId, w, skin]) => {
     const host = document.createElement('div'); host.id = 'tpl-panel-host';
-    host.style.cssText = 'position: fixed; top: 70px; right: 0; bottom: 0; width: 380px; z-index: 1035; background: #fff; box-shadow: -4px 0 12px rgba(0,0,0,.08)';
+    host.style.cssText = `position: fixed; top: 70px; right: 0; bottom: 0; width: ${w}px; z-index: 1035; background: #fff; box-shadow: -4px 0 12px rgba(0,0,0,.08)`;
+    if (skin) host.classList.add('tpl-bs-skin');
     document.body.appendChild(host);
     Blaze.renderWithData(Template[name], { projectId }, host);
-  }, [PANEL, pid]);
+  }, [PANEL, pid, HOST_W, SKIN]).then(() => null);
   await mount(A); await mount(B); await flushed(A); await flushed(B); await A.waitForTimeout(800);
   // The notes the screens show (from what A's panel shows now: { from, to })
   const NOTES = 'Lab safety first; posters in week 3.';
   const current = await A.$eval('#tpl-panel-host [data-field="notes"]', e => e.textContent.trim());
   if (current !== NOTES) check('notes set for the screens', (await callIn(A, 'tplEditNotes', pid, { from: current || null, to: NOTES })).status, 'ok');
   await A.waitForTimeout(800); await flushed(A); await flushed(B);
-  const clip = { x: 1020, y: 70, width: 380, height: 560 };
-  const prefix = PANEL === 'TplWaPanel' ? 'wa' : 'tabler';
+  const clip = { x: 1400 - HOST_W, y: 70, width: HOST_W, height: 560 };
+  const prefix = process.env.SPIKE_LABEL || (PANEL === 'TplWaPanel' ? 'wa' : 'tabler');
   await A.screenshot({ path: path.join(outDir, prefix + '-panel-details.png'), clip });
 
   // Density, measured
@@ -217,6 +294,7 @@ async function panel(b) {
   }, sel);
   info('density (A\'s panel, Details)', density);
   report.density = density;
+  if (PANEL === 'TplTablerPanel') await reference(A, 'details');
 
   // B edits the notes: B's editor opens; A sees B's marker on the field
   await B.click('#tpl-panel-host ' + sel.edit); await B.waitForTimeout(300); await flushed(B);
@@ -236,6 +314,7 @@ async function panel(b) {
   const marked = await A.waitForFunction(f => { const e = document.querySelector(f); return e && e.classList.contains('omp-presence-editing') && document.querySelector('#tpl-panel-host .omp-presence-labels'); }, field, { timeout: 15000 }).then(() => true, () => false);
   check('presence: A sees B\'s outline on the Notes field and the label', [marked, await A.$eval('#tpl-panel-host .omp-presence-labels', e => e.textContent.trim()).catch(() => null)], [true, nameB + ' is editing this now']);
   await A.screenshot({ path: path.join(outDir, prefix + '-panel-presence.png'), clip });
+  if (PANEL === 'TplTablerPanel') { await reference(A, 'presence'); await reference(B, 'editor'); }
   // The outline is drawn (the element has a visible outline in B's colour)
   info('presence: outline on A\'s field', await A.$eval(field, e => { const c = getComputedStyle(e); return { outline: c.outlineStyle + ' ' + c.outlineWidth + ' ' + c.outlineColor }; }).catch(() => null));
 

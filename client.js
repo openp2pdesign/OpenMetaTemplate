@@ -18,6 +18,9 @@ import './ui/spike/wa/tpl_wa.html';
 import './ui/spike/wa/tpl_wa.js';
 import './ui/spike/tabler/tpl_tabler_panel.html';
 import './ui/spike/tabler/tpl_tabler_panel.js';
+// UI SPIKE ONLY (branch ui-spike-alt), step 7: the same panel under the platform's Bootstrap, restyled by an override
+// scoped to .tpl-bs-skin (tokens, --bs-* variables, a few rules). See ui/spike/README.md, spike 4.
+import './ui/spike/bs-skin/tpl_bs_skin.css';
 
 export default defineProduct({
     // What the product draws on the platform's project page. Tab titles are
