@@ -10,15 +10,17 @@ const TABS = [
     { id: 'three', label: 'Contradictions' }
 ];
 
-Template.TplSpike.onCreated(function() {
+// The same state for TplSpikePlain (step 2b), when it is imported
+const templates = ['TplSpike', 'TplSpikePlain'].filter((name) => Template[name]).map((name) => Template[name]);
+templates.forEach((t) => t.onCreated(function() {
     this.count = new ReactiveVar(0);
     this.tab = new ReactiveVar('one');
     this.text = new ReactiveVar('');
     this.showBlock = new ReactiveVar(true);
     this.generation = new ReactiveVar(1);
-});
+}));
 
-Template.TplSpike.helpers({
+templates.forEach((t) => t.helpers({
     count: () => Template.instance().count.get(),
     tabs: () => TABS,
     items: () => TABS,
@@ -28,9 +30,9 @@ Template.TplSpike.helpers({
     textOrDash: () => Template.instance().text.get() || '-',
     showBlock: () => Template.instance().showBlock.get(),
     generation: () => Template.instance().generation.get()
-});
+}));
 
-Template.TplSpike.events({
+templates.forEach((t) => t.events({
     'click #tpl-spike-count'(event, instance) {
         instance.count.set(instance.count.get() + 1);
     },
@@ -49,4 +51,4 @@ Template.TplSpike.events({
             instance.showBlock.set(true);
         });
     }
-});
+}));

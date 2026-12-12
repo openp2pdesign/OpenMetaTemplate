@@ -1,0 +1,10 @@
+/* UI SPIKE ONLY (branch ui-spike-daisyui), step 2b: Tailwind 4 + daisyUI 5 as they come (no prefix, preflight and
+   daisyUI's base styles included, no island), next to Bootstrap in a cascade layer. Only TplSpikePlain is scanned.
+   Built to tpl_spike_plain.gen.css: npx tailwindcss -i ui/spike/plain/tpl_spike_plain.input.css -o ui/spike/plain/tpl_spike_plain.gen.css */
+@import "tailwindcss" source(none);
+@source "./tpl_spike_plain.html";
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+@import "./tpl_spike_plain.theme.css";

@@ -1,0 +1,50 @@
+diff --git a/app/client/templates/chat_dock/chat_dock.css b/app/client/templates/chat_dock/chat_dock.css
+index 2b1dcfb..a9d079b 100644
+--- a/app/client/templates/chat_dock/chat_dock.css
++++ b/app/client/templates/chat_dock/chat_dock.css
+@@ -78,6 +78,17 @@
+     overflow-y: auto;
+ }
+ 
++/* SPIKE (ui-spike-daisyui): Bootstrap is in a layer; its .offcanvas-lg background !important beats any unlayered
++   !important, so this one is in the layer omp-important, declared before bootstrap (for !important the first layer
++   wins) */
++@media (min-width: 992px) {
++    @layer omp-important {
++        .omp-chat-dock.omp-chat-page {
++            background-color: var(--bs-body-bg) !important;
++        }
++    }
++}
++
+ /* The page's dock, from lg up: a column beside the page */
+ @media (min-width: 992px) {
+     .omp-chat-dock.omp-chat-page {
+@@ -88,7 +99,6 @@
+         width: var(--omp-dock-width);
+         z-index: 1020;
+         border-left: var(--bs-border-width) solid var(--bs-border-color);
+-        background-color: var(--bs-body-bg) !important;
+     }
+ 
+     /* The page keeps its container, centred in what is left */
+diff --git a/app/scripts/copy-vendor-css.js b/app/scripts/copy-vendor-css.js
+index 03e8e8a..1e2359f 100644
+--- a/app/scripts/copy-vendor-css.js
++++ b/app/scripts/copy-vendor-css.js
+@@ -30,7 +30,14 @@ for (const [source, destination] of files) {
+         continue;
+     }
+     fs.mkdirSync(path.dirname(to), { recursive: true });
+-    fs.copyFileSync(from, to);
++    // SPIKE (ui-spike-daisyui): Bootstrap in a cascade layer. Meteor merges client/lib/ first, so this is the first
++    // layer declared and the lowest: every unlayered rule (the platform's, the other vendors') and every later layer
++    // (Tailwind, daisyUI) wins over Bootstrap whatever the specificity.
++    if (source.startsWith('bootstrap/')) {
++        fs.writeFileSync(to, '@layer omp-important, theme, base, bootstrap, components, utilities;\n@layer bootstrap {\n' + fs.readFileSync(from, 'utf8').replace(/^@charset [^;]*;/, '').replace(/\/\*# sourceMappingURL=.*\*\//, '') + '\n}\n');
++    } else {
++        fs.copyFileSync(from, to);
++    }
+     console.log(`copy-vendor-css: ${source} -> ${destination}`);
+ }
+ 

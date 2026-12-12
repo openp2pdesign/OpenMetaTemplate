@@ -1,0 +1,26 @@
+/* UI SPIKE ONLY (branch ui-spike-daisyui), step 2c: the gradual path's clean form. Bootstrap is in a cascade layer,
+   below Tailwind's (the platform declares @layer omp-important, theme, base, bootstrap, components, utilities: see
+   ../platform-patches/). TplSpike as in route b (prefix tpl:, theme and preflight scoped to .tpl-ui) but WITHOUT the
+   unlayered revert-layer island rule: the scoped preflight is in the layer components, above bootstrap.
+   Built to tpl_spike_layered.gen.css: npx tailwindcss -i ui/spike/layered/tpl_spike_layered.input.css -o ui/spike/layered/tpl_spike_layered.gen.css */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tpl);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../tpl_spike.html";
+
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+  exclude: rootcolor, rootscrollgutter, rootscrolllock, scrollbar, themecontroller;
+}
+@import "../tpl_spike.theme.css";
+@import "./tpl_spike_layered.preflight.css";
+
+/* What Bootstrap's reboot sets and Tailwind's preflight does not reset (inside the island, same layer as the scoped
+   preflight): code, kbd and samp are pink / dark in Bootstrap. */
+@layer components {
+  :where(.tpl-ui) :where(code, kbd, samp) {
+    color: inherit;
+    background-color: transparent;
+  }
+}

@@ -12,6 +12,12 @@ const path = require('path');
 const helpers = require('omp/helpers.js');
 const { base, adminUser } = helpers;
 const [mode, outDir] = process.argv.slice(2);
+// render: SPIKE_PREFIX (default "tpl:"; "" for daisyUI without prefix), SPIKE_TEMPLATE (default TplSpike), SPIKE_PAGE
+// (default /)
+const PFX = process.env.SPIKE_PREFIX === undefined ? 'tpl:' : process.env.SPIKE_PREFIX;
+const SEL = PFX.replace(':', '\\:');
+const TEMPLATE = process.env.SPIKE_TEMPLATE || 'TplSpike';
+const PAGE = process.env.SPIKE_PAGE || '/';
 if (!['render', 'snapshot'].includes(mode) || !outDir) { console.error('usage: spike_daisyui.js render|snapshot <out dir>'); process.exit(2); }
 fs.mkdirSync(outDir, { recursive: true });
 let failures = 0; const report = {};
@@ -49,13 +55,13 @@ const styles = (p, selector = 'html') => p.evaluate(([sel, props]) => {
 
 async function render(b) {
   const p = await page(b);
-  await p.goto(base + '/'); await p.waitForFunction(() => window.Template && Template.TplSpike, null, { timeout: 30000 });
+  await p.goto(base + PAGE); await p.waitForFunction(name => window.Template && Template[name], TEMPLATE, { timeout: 30000 });
   await p.waitForTimeout(1000);
   const homeBefore = await styles(p);
-  await p.evaluate(() => {
+  await p.evaluate(name => {
     const div = document.createElement('div'); div.id = 'tpl-spike-host'; div.style.margin = '96px 16px 16px'; // below the platform's fixed-top navbar
-    document.body.prepend(div); Blaze.render(Template.TplSpike, div);
-  });
+    document.body.prepend(div); Blaze.render(Template[name], div);
+  }, TEMPLATE);
   await p.waitForSelector('#tpl-spike');
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: path.join(outDir, 'spike-1-rendered.png') });
@@ -87,24 +93,26 @@ async function render(b) {
   check('font: code = IBM Plex Mono', (await cs('#tpl-spike-block code', ['font-family']))['font-family'], f => f.startsWith('"IBM Plex Mono"'));
   check('font: button and input = IBM Plex Sans (not the browser\'s control font)', [(await cs('#tpl-spike-count', ['font-family']))['font-family'].split(',')[0], (await cs('#tpl-spike-input', ['font-family']))['font-family'].split(',')[0]], ['"IBM Plex Sans"', '"IBM Plex Sans"']);
   check('menu: no browser margin on the ul (scoped preflight)', (await cs('#tpl-spike-menu', ['margin-top']))['margin-top'], '0px');
+  check('tabs and menu links: no underline (Bootstrap reboot a { text-decoration: underline })', await p.$$eval('#tpl-spike-tabs a, #tpl-spike-menu a', es => [...new Set(es.map(e => getComputedStyle(e).textDecorationLine))]), ['none']);
+  check('code: not Bootstrap\'s pink (reboot code { color })', (await cs('#tpl-spike-block code', ['color'])).color !== 'rgb(214, 51, 132)', true);
   check('fonts loaded: IBM Plex Sans and Mono', await p.evaluate(() => [document.fonts.check('16px "IBM Plex Sans"'), document.fonts.check('16px "IBM Plex Mono"')]), [true, true]);
 
   // Reactive updates: counter, tabs, input
   for (let i = 0; i < 3; i++) { await p.click('#tpl-spike-count'); await flushed(); }
   check('button: counter re-rendered', await p.textContent('#tpl-spike-count-badge'), '3');
   const tabStyle = sel => cs(sel, ['background-color', 'color', 'border-top-left-radius']);
-  const activeBefore = await tabStyle('#tpl-spike-tabs .tpl\\:tab-active');
+  const activeBefore = await tabStyle('#tpl-spike-tabs .' + SEL + 'tab-active');
   const inactiveBefore = await tabStyle('#tpl-spike-tabs [data-tab="two"]');
   check('tabs: active tab styled differently from the others', JSON.stringify(activeBefore) !== JSON.stringify(inactiveBefore), true);
   await p.click('#tpl-spike-tabs [data-tab="two"]'); await flushed(); await p.mouse.move(0, 900);
-  check('tabs: active class moved, panel re-rendered', [await p.getAttribute('#tpl-spike-tabs [data-tab="two"]', 'class'), await p.textContent('#tpl-spike-tab-panel')], ['tpl:tab tpl:tab-active', 'Panel: Flows']);
+  check('tabs: active class moved, panel re-rendered', [await p.getAttribute('#tpl-spike-tabs [data-tab="two"]', 'class'), await p.textContent('#tpl-spike-tab-panel')], [PFX + 'tab ' + PFX + 'tab-active', 'Panel: Flows']);
   check('tabs: the newly active tab has the active style', await tabStyle('#tpl-spike-tabs [data-tab="two"]'), activeBefore);
   await p.fill('#tpl-spike-input', 'hello'); await flushed();
   check('input: echoed in a badge', await p.textContent('#tpl-spike-echo'), 'hello');
   await p.screenshot({ path: path.join(outDir, 'spike-2-reactive.png') });
 
   // Drawer and menu: open, a reactive change inside it, the drawer stays open
-  const side = () => cs('.tpl\\:drawer-side', ['visibility', 'opacity', 'pointer-events']);
+  const side = () => cs('.' + SEL + 'drawer-side', ['visibility', 'opacity', 'pointer-events']);
   check('drawer: closed at first', (await side()).visibility, 'hidden');
   await p.click('#tpl-spike-open'); await p.waitForTimeout(500);
   check('drawer: open', (await side()).visibility, 'visible');
@@ -112,10 +120,10 @@ async function render(b) {
   check('menu: visible, styled (menu padding, base-200)', await cs('#tpl-spike-menu', ['background-color', 'display']), { 'background-color': 'rgb(248, 249, 250)', display: 'flex' });
   await p.screenshot({ path: path.join(outDir, 'spike-3-drawer.png') });
   await p.click('#tpl-spike-menu [data-tab="three"]'); await p.waitForTimeout(300);
-  check('menu: click re-renders the active item and the tabs', [await p.getAttribute('#tpl-spike-menu [data-tab="three"]', 'class'), await p.textContent('#tpl-spike-tab-panel')], ['tpl:menu-active', 'Panel: Contradictions']);
+  check('menu: click re-renders the active item and the tabs', [await p.getAttribute('#tpl-spike-menu [data-tab="three"]', 'class'), await p.textContent('#tpl-spike-tab-panel')], [PFX + 'menu-active', 'Panel: Contradictions']);
   check('drawer: still open after the reactive update', [await p.isChecked('#tpl-spike-drawer'), (await side()).visibility], [true, 'visible']);
   check('menu: active item styled (neutral background)', (await cs('#tpl-spike-menu [data-tab="three"]', ['background-color']))['background-color'], 'rgb(33, 37, 41)');
-  await p.click('.tpl\\:drawer-overlay', { position: { x: 1300, y: 500 } }); await p.waitForTimeout(500);
+  await p.click('.' + SEL + 'drawer-overlay', { position: { x: 1300, y: 500 } }); await p.waitForTimeout(500);
   check('drawer: closed by the overlay', (await side()).visibility, 'hidden');
 
   // A block destroyed and re-created (new DOM nodes): still styled
@@ -132,15 +140,13 @@ async function snapshot(b) {
   const anon = await page(b);
   const shots = {};
   const take = async (p, name) => {
-    await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(800);
+    await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1200);
     await p.screenshot({ path: path.join(outDir, name + '.png'), fullPage: true });
     shots[name] = await styles(p);
   };
-  await anon.goto(base + '/'); await anon.waitForTimeout(2500); await take(anon, 'home');
-  await anon.goto(base + '/login'); await anon.waitForSelector('#at-field-username_and_email'); await take(anon, 'login');
   const a = await admin(b);
-  await a.goto(base + '/me'); await a.waitForTimeout(2500); await take(a, 'me');
-  // A project of the admin's with notes (made once; its id kept next to the out dir, so every run shows the same one)
+  // A project of the admin's with notes (made once, before any screenshot; its id kept next to the out dir, so every
+  // run shows the same pages)
   const idFile = path.join(outDir, '..', 'spike-project-id');
   let pid = fs.existsSync(idFile) ? fs.readFileSync(idFile, 'utf8').trim() : null;
   if (!pid) {
@@ -148,10 +154,13 @@ async function snapshot(b) {
     await a.evaluate(id => new Promise(r => Meteor.call('tplEditNotes', id, { from: null, to: 'Spike notes' }, () => r())), pid);
     fs.writeFileSync(idFile, pid);
   }
+  await anon.goto(base + '/'); await anon.waitForTimeout(2500); await take(anon, 'home');
+  await anon.goto(base + '/login'); await anon.waitForSelector('#at-field-username_and_email'); await take(anon, 'login');
+  await a.goto(base + '/me'); await a.waitForTimeout(2500); await take(a, 'me');
   await a.goto(base + '/projects/' + pid); await a.waitForSelector('a[href="#view-notes"]', { timeout: 20000 });
   await a.click('a[href="#view-notes"]'); await a.waitForSelector('#view-notes .tpl-notes-edit', { state: 'visible' });
   await take(a, 'project-notes');
-  await a.click('#view-notes .tpl-notes-edit'); await a.waitForSelector('.tpl-notes-edit-modal.show .tpl-notes-input'); await a.waitForTimeout(600);
+  await a.click('#view-notes .tpl-notes-edit'); await a.waitForSelector('.tpl-notes-edit-modal.show .tpl-notes-input'); await a.waitForTimeout(1500);
   await take(a, 'notes-modal');
   fs.writeFileSync(path.join(outDir, 'styles.json'), JSON.stringify(shots));
   check('no page errors', [...anon.errors, ...a.errors], []);
