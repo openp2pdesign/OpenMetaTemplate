@@ -1,0 +1,76 @@
+/* UI SPIKE ONLY (branch ui-spike-alt): the daisyUI right panel (TplDaisyPanel). The layered setup of spike 2c: prefix
+   tpl:, Tailwind's preflight scoped to .tpl-ui in the layer components, ABOVE the platform's @layer bootstrap
+   (../platform-patches/01-bootstrap-in-a-layer.patch); no revert-layer island rule. Without that patch Bootstrap is
+   unlayered and its reboot wins over this panel.
+   Built to tpl_daisy_panel.gen.css (committed: the platform's install wipes the product's devDependencies):
+     npx tailwindcss -i ui/spike/daisy/tpl_daisy_panel.input.css -o ui/spike/daisy/tpl_daisy_panel.gen.css */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tpl);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./tpl_daisy_panel.html";
+
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+  exclude: rootcolor, rootscrollgutter, rootscrolllock, scrollbar, themecontroller;
+}
+/* The mockup's values as a daisyUI theme, on the panel (not :root) */
+@plugin "daisyui/theme" {
+  name: "tplpanel";
+  default: true;
+  root: ".tpl-dz-panel";
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f8fafc;
+  --color-base-300: #e2e8f0;
+  --color-base-content: #0f172a;
+  --color-primary: #2563eb;
+  --color-primary-content: #ffffff;
+  --color-secondary: #64748b;
+  --color-secondary-content: #ffffff;
+  --color-accent: #0f766e;
+  --color-accent-content: #ffffff;
+  --color-neutral: #0f172a;
+  --color-neutral-content: #ffffff;
+  --color-info: #0284c7;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #b45309;
+  --color-warning-content: #ffffff;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+  --radius-box: 0.5rem;
+  --radius-field: 6px;
+  --radius-selector: 4px;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "Roboto", "Helvetica Neue", "Arial", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+}
+@import "../layered/tpl_spike_layered.preflight.css";
+
+/* What Bootstrap's reboot sets and the scoped preflight does not reset (as in ../layered/) */
+@layer components {
+  :where(.tpl-ui) :where(code, kbd, samp) {
+    color: inherit;
+    background-color: transparent;
+  }
+}
+
+/* Unlayered, because they style the platform's own presence label (a Bootstrap .badge with the editor's colour
+   inline, inserted by presenceMarkers): the platform's presence.css is unlayered (font-weight: 500), so a layered
+   utility cannot win; Bootstrap's .badge is now layered under the scoped preflight, which removed its padding. */
+.tpl-dz-panel .omp-presence-label {
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  border-radius: 4px;
+}

@@ -1,0 +1,82 @@
+<!-- UI SPIKE ONLY (branch ui-spike-alt): the mockup's right panel in daisyUI 5 + Tailwind 4, prefix tpl:, the layered
+     setup (spike 2c: needs the platform's Bootstrap in @layer bootstrap, ../platform-patches/01). Styled only by
+     classes in this file (and a few rules in tpl_daisy_panel.input.css); tpl-dz-* classes are hooks for the JS and the
+     tests, with no style. Not linked from any page: tests/app/spike_wa.js panel (SPIKE_PANEL=TplDaisyPanel). -->
+<template name="TplDaisyPanel">
+    <aside class="tpl-ui tpl-dz-panel tpl:w-[340px] tpl:h-full tpl:overflow-auto tpl:bg-base-100 tpl:border-l tpl:border-base-300 tpl:font-sans tpl:text-[13px] tpl:leading-[1.45] tpl:text-base-content" id="tpl-dz-panel">
+        <header class="tpl:px-4 tpl:pt-4">
+            <div class="tpl:text-[11px] tpl:text-base-content/60"><span class="tpl-dz-mono tpl:font-mono">A1</span> Activity</div>
+            <h3 class="tpl:text-[15px] tpl:font-semibold tpl:mt-0.5 tpl:mb-2">Teaching unit on energy</h3>
+            <div role="tablist" class="tpl-dz-tabs tpl:tabs tpl:border-b tpl:border-base-300">
+                <a role="tab" data-tab="details" aria-selected="{{selected 'details'}}" class="tpl:tab tpl:h-auto tpl:px-2.5 tpl:py-2 tpl:text-[13px] tpl:border-b-2 tpl:-mb-px {{#if is 'details'}}tpl:tab-active tpl:border-[#2563EB] tpl:text-[#1D4ED8]{{else}}tpl:border-transparent tpl:text-base-content/60{{/if}}">Details</a>
+                <a role="tab" data-tab="chat" aria-selected="{{selected 'chat'}}" class="tpl:tab tpl:h-auto tpl:px-2.5 tpl:py-2 tpl:text-[13px] tpl:border-b-2 tpl:-mb-px {{#if is 'chat'}}tpl:tab-active tpl:border-[#2563EB] tpl:text-[#1D4ED8]{{else}}tpl:border-transparent tpl:text-base-content/60{{/if}}">Chat · 3</a>
+                <a role="tab" data-tab="pins" aria-selected="{{selected 'pins'}}" class="tpl:tab tpl:h-auto tpl:px-2.5 tpl:py-2 tpl:text-[13px] tpl:border-b-2 tpl:-mb-px {{#if is 'pins'}}tpl:tab-active tpl:border-[#2563EB] tpl:text-[#1D4ED8]{{else}}tpl:border-transparent tpl:text-base-content/60{{/if}}">Pins · 2</a>
+            </div>
+        </header>
+        <div class="tpl-dz-body tpl:p-4">
+            {{#if is 'details'}}
+            <div class="tpl-dz-fields tpl:flex tpl:flex-col tpl:gap-3">
+                <div class="tpl-dz-field">
+                    <div class="tpl-dz-label tpl:mb-1 tpl:text-[12px] tpl:font-semibold tpl:text-[#475569]">Subject</div>
+                    <div class="tpl:border tpl:border-base-300 tpl:rounded-field tpl:px-[10px] tpl:py-2">Year 9 students</div>
+                </div>
+                <div class="tpl-dz-field">
+                    <div class="tpl-dz-label tpl:mb-1 tpl:text-[12px] tpl:font-semibold tpl:text-[#475569]">Object</div>
+                    <div class="tpl:border tpl:border-base-300 tpl:rounded-field tpl:px-[10px] tpl:py-2">Understanding energy transfer</div>
+                </div>
+                <div class="tpl-dz-field">
+                    <div class="tpl:mb-1 tpl:flex tpl:items-center tpl:justify-between">
+                        <span class="tpl:text-[12px] tpl:font-semibold tpl:text-[#475569]">Notes</span>
+                        {{#unless editing}}
+                        <button type="button" id="tpl-dz-panel-edit" title="Edit the notes" class="tpl:btn tpl:btn-square tpl:size-[26px] tpl:min-h-0 tpl:p-0 tpl:rounded-field tpl:border-[#FDBA74] tpl:bg-[#FFF7ED] tpl:text-[#C2410C] tpl:text-[14px] tpl:shadow-none">
+                            <i class="fa fa-pencil" aria-hidden="true"></i>
+                        </button>
+                        {{/unless}}
+                    </div>
+                    {{#if editing}}
+                        {{> TplDaisyPanelEditor projectId=projectId done=done}}
+                    {{else}}
+                        <div class="tpl-dz-value tpl:whitespace-pre-wrap tpl:min-h-[38px] tpl:border tpl:border-base-300 tpl:rounded-field tpl:px-[10px] tpl:py-2" data-field="notes">{{notes}}</div>
+                    {{/if}}
+                </div>
+                <div class="tpl-dz-field">
+                    <div class="tpl-dz-label tpl:mb-1 tpl:text-[12px] tpl:font-semibold tpl:text-[#475569]">Tags</div>
+                    <div class="tpl:flex tpl:gap-1 tpl:border tpl:border-base-300 tpl:rounded-field tpl:px-[10px] tpl:py-2">
+                        <span class="tpl:badge tpl:badge-sm tpl:badge-outline tpl:text-[11px] tpl:rounded-selector">physics</span>
+                        <span class="tpl:badge tpl:badge-sm tpl:badge-outline tpl:text-[11px] tpl:rounded-selector">lab</span>
+                    </div>
+                </div>
+            </div>
+            <p class="tpl:mt-3 tpl:font-mono tpl:text-[11px] tpl:text-base-content/60">updated 12-12-2026 20:21 by tester1</p>
+            {{/if}}
+            {{#if is 'chat'}}
+            <ul class="tpl:divide-y tpl:divide-base-300">
+                <li class="tpl:py-2"><strong>tester2</strong> <span class="tpl:font-mono tpl:text-[11px] tpl:text-base-content/60">20:02</span><br>Is the object the same for all classes?</li>
+                <li class="tpl:py-2"><strong>tester1</strong> <span class="tpl:font-mono tpl:text-[11px] tpl:text-base-content/60">20:05</span><br>For now yes, we split it later.</li>
+                <li class="tpl:py-2"><strong>tester2</strong> <span class="tpl:font-mono tpl:text-[11px] tpl:text-base-content/60">20:06</span><br>OK, pinning this.</li>
+            </ul>
+            <div class="tpl:join tpl:w-full tpl:mt-2">
+                <input type="text" class="tpl:input tpl:input-sm tpl:join-item tpl:w-full tpl:text-[13px]" placeholder="Write a message">
+                <button type="button" class="tpl:btn tpl:btn-primary tpl:btn-sm tpl:join-item tpl:text-[13px] tpl:font-medium">Send</button>
+            </div>
+            {{/if}}
+            {{#if is 'pins'}}
+            <ul class="tpl:divide-y tpl:divide-base-300">
+                <li class="tpl:py-2"><span class="tpl:badge tpl:badge-sm tpl:badge-soft tpl:badge-warning tpl:text-[11px] tpl:rounded-selector">rule</span> Lab safety comes first</li>
+                <li class="tpl:py-2"><span class="tpl:badge tpl:badge-sm tpl:badge-soft tpl:badge-success tpl:text-[11px] tpl:rounded-selector">outcome</span> A poster per group</li>
+            </ul>
+            {{/if}}
+        </div>
+    </aside>
+</template>
+
+<!-- The Notes editor: a plain <textarea data-field>, which formSession takes as it is (no widget) -->
+<template name="TplDaisyPanelEditor">
+    <form class="tpl-dz-editor">
+        <textarea class="tpl:textarea tpl:w-full tpl:min-h-0 tpl:h-auto tpl:px-[10px] tpl:py-2 tpl:text-[13px] tpl:leading-[1.45] tpl:rounded-field" data-field="notes" rows="3"></textarea>
+        <div class="tpl:flex tpl:justify-end tpl:gap-1 tpl:mt-1">
+            <button type="button" class="tpl-dz-cancel tpl:btn tpl:btn-ghost tpl:h-auto tpl:min-h-0 tpl:px-3 tpl:py-[6px] tpl:text-[13px] tpl:font-medium tpl:leading-[1.45] tpl:rounded-field">Cancel</button>
+            <button type="button" class="tpl-dz-save tpl:btn tpl:btn-primary tpl:h-auto tpl:min-h-0 tpl:px-3 tpl:py-[6px] tpl:text-[13px] tpl:font-medium tpl:leading-[1.45] tpl:rounded-field tpl:shadow-none" data-form-save>Save</button>
+        </div>
+    </form>
+</template>

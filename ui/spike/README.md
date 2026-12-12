@@ -783,3 +783,75 @@ Who is affected (release dates and device support are from memory, not checked h
     with `gap`;
   - class names, tokens and the floor may move again before 6.0;
   - these counts should be redone on the final release.
+
+---
+
+# Spike 5: daisyUI screenshots regenerated, and a daisyUI right panel (branch `ui-spike-alt`)
+
+The daisyUI screenshots of spikes 1-2 were lost; they are regenerated here into `screens/`, from the files in this
+folder, with the same throwaway platform clone (master d91c368, Meteor 3.6.2 dev, port 3100, Chrome). Each platform
+patch was applied in the clone only, then reverted (`git status` clean, Bootstrap 5.3.9's CSS back in place).
+
+| Screens | Setup | Run |
+|---|---|---|
+| `daisyui-test-page.png`, `daisyui-test-reactive.png`, `daisyui-test-drawer-menu.png`: TplSpike (button, badge, tabs, input, drawer, menu) with the `tpl:` prefix | the layered setup (2c): `platform-patches/01` (Bootstrap in `@layer bootstrap`) + `layered/tpl_spike_layered.gen.css` | `spike_daisyui.js render`: **ALL PASS** (31 checks; elements outside the spike unchanged) |
+| `login-*-bootstrap.png`: the platform's login (desktop, wrong password, mobile, mobile menu) | the clone unpatched | `spike_login.js`: **ALL PASS** |
+| `login-*-daisyui.png`: the login rebuilt without Bootstrap | `platform-patches/02` + `login/platform-ui.gen.css` as `client/lib/ui/ui.css`, Bootstrap's CSS and JS removed | `spike_login.js`: **ALL PASS** |
+| `login-desktop-side-by-side.png`, `login-mobile-menu-side-by-side.png` | the two above, composed | |
+| `daisyui-panel-{details,editing,presence,chat,pins}.png`: the right panel in daisyUI | layered setup (patch 01) | `spike_wa.js panel`, `SPIKE_PANEL=TplDaisyPanel`: **ALL PASS** (two editors, presence, save through `formSession`, no page errors) |
+| `panels-side-by-side-5.png`: ActivityGraph, restyled Bootstrap, Tabler, Web Awesome, daisyUI (presence state; ActivityGraph has none) | composed | |
+
+## The daisyUI panel (`daisy/`)
+
+`TplDaisyPanel` (`tpl_daisy_panel.html`, `.js`) has the same content and behaviour as the other panels:
+- Details | Chat · 3 | Pins · 2, as a ReactiveVar (daisyUI's tabs are CSS only).
+- The Notes field is real: `formSession`, `tplEditNotes`, `presenceMarkers`.
+- `tpl-dz-*` classes are hooks for the JS and the tests, with no style.
+
+Its CSS is `tpl_daisy_panel.input.css`, built by the Tailwind CLI to `tpl_daisy_panel.gen.css` (40,799 bytes,
+7,258 gzip; committed). The input holds:
+- the layered setup of spike 2c: the prefix, the scoped preflight in `components`, above `@layer bootstrap`;
+- a daisyUI theme with the mockup's values on `.tpl-dz-panel`;
+- one unlayered rule.
+
+**It needs the platform's patch 01:** without it Bootstrap is unlayered and its reboot wins over the panel.
+
+**Size**
+
+| | |
+|---|---|
+| Template | 82 lines; **209 `tpl:` class uses, 82 distinct**; 51 arbitrary values (17 distinct, 6 of them hex colours) |
+| daisyUI components used | `tabs`/`tab`, `btn` (`-primary`, `-ghost`, `-sm`, `-square`), `badge` (`-outline`, `-soft`, `-sm`, `-warning`, `-success`), `input`, `textarea`, `join` |
+| CSS written by hand | 60 lines without comments: the theme (28 declarations), the setup (imports, plugin, layer order), the `code` reset of 2c, one unlayered rule (6 declarations) |
+| `!important` | **0** |
+
+**How close: 29 of 31** mockup values match (`spike_wa.js`'s `reference()`, the step 7 check, now with selectors per
+panel). It misses the same two as the restyled Bootstrap: the presence colour, which the platform sets inline per
+editor (`#984c0c` for this user, not `#0F766E`).
+
+| Density | Mockup | daisyUI | Restyled Bootstrap | Web Awesome | Tabler |
+|---|---|---|---|---|---|
+| Value text | 13px / 18.85px | 13px / 18.85px | 13px / 18.85px | 12px / 17.4px | 13px / 18.2px |
+| Field label | 12px / 600 | 12px / 600 | 12px / 600 | 11px / 500 | 12px, uppercase |
+| Tab height | | 36.8px | 32.8px | 31.8px | 32.2px |
+| Edit button | 26x26 | 26x26 | 26x26 | 24px | 24px |
+| Save | 13px / 500, 6px 12px | 13px / 500, 32.8px | 13px / 500, 32.8px | 12px, 32px | 12px, 32px |
+| 3-row text box | | 74.5px | 74.5px | 66.8px | 64px |
+
+**What resisted**
+- **Tabs.** `tabs-border` draws its underline with a pseudo-element, so `border-bottom` stays empty, and its size
+  comes from `--tab-height`. The underline is written with utilities (`border-b-2`, `-mb-px`, the two colours) on a
+  plain `tabs`: 12 classes per tab, repeated on the three tabs. The tabs are 4px taller than the others, from the
+  padding chosen; the mockup gives no height.
+- **Buttons.** daisyUI's `btn` has a fixed height (`--size`), so "padding 6px 12px" took `h-auto min-h-0 px-3
+  py-[6px] leading-[1.45]` plus size, weight and radius on each button.
+- **Exact colours.** Tailwind 4's palette is `oklch()`: `orange-300` is not `#FDBA74` once computed. The mockup's hex
+  values are arbitrary values (`tpl:bg-[#FFF7ED]`...), or theme colours.
+- **The platform's presence label.** It is a Bootstrap `.badge`, now layered below the scoped preflight, which removes
+  its padding. The platform's `presence.css` is unlayered (`font-weight: 500`), and no layered utility beats it. Hence
+  the one unlayered rule, scoped to `.tpl-dz-panel`.
+- **Font Awesome.** Its CSS is unlayered (`font-size: inherit` on `.fa`), so the icon's 14px is set on the button.
+- **Focus.** The text box shows daisyUI's dark focus outline. The mockup does not give one, and it was left as it is.
+
+Not run this time: the five platform pages with this panel's CSS loaded. Spike 2 measured the layered setup with 0
+differences; this panel adds only `.tpl-dz-panel`-scoped rules and a `[data-theme="tplpanel"]` selector.

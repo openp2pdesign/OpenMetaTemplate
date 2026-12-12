@@ -1,0 +1,1320 @@
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --tpl-font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "Roboto", "Helvetica Neue", "Arial", sans-serif;
+    --tpl-font-mono: "IBM Plex Mono", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+    --tpl-spacing: 0.25rem;
+    --tpl-font-weight-medium: 500;
+    --tpl-font-weight-semibold: 600;
+    --tpl-default-font-family: var(--tpl-font-sans);
+    --tpl-default-mono-font-family: var(--tpl-font-mono);
+  }
+}
+@layer utilities {
+  @layer daisyui.l1.l2.l3 {
+    .tpl\:tab:is(.tpl\:tabs > .tpl\:tab) {
+      position: relative;
+      display: inline-flex;
+      cursor: pointer;
+      appearance: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      webkit-user-select: none;
+      user-select: none;
+      &:hover {
+        @media (hover: hover) {
+          color: var(--color-base-content);
+        }
+      }
+      --tab-p: 0.75rem;
+      --tab-bg: var(--color-base-100);
+      --tab-border-color: var(--color-base-300);
+      --tab-radius-ss: 0;
+      --tab-radius-se: 0;
+      --tab-radius-es: 0;
+      --tab-radius-ee: 0;
+      --tab-order: 0;
+      --tab-radius-min: calc(0.75rem - var(--border));
+      --tab-radius-limit: min(var(--radius-field), var(--tab-radius-min));
+      --tab-radius-grad: #0000 calc(69% - var(--border)), var(--tab-border-color) calc(69% - var(--border) + 0.25px),
+        var(--tab-border-color) 69%, var(--tab-bg) calc(69% + 0.25px);
+      border-color: #0000;
+      order: var(--tab-order);
+      height: var(--tab-height);
+      font-size: 0.875rem;
+      padding-inline: var(--tab-p);
+      &:is(input[type="radio"]) {
+        min-width: fit-content;
+        &:after {
+          --tw-content: attr(aria-label);
+          content: var(--tw-content);
+        }
+      }
+      &:is(label) {
+        position: relative;
+        input {
+          position: absolute;
+          inset: 0px;
+          cursor: pointer;
+          appearance: none;
+          opacity: 0%;
+        }
+      }
+      &:checked, &:is(label:has(:checked)), &:is(.tpl\:tab-active, [aria-selected="true"], [aria-current]:not([aria-current="false"], [aria-current=""]) ) {
+        & + .tpl\:tab-content {
+          display: block;
+        }
+        @media (forced-colors: active) {
+          &:not(.tpl\:tabs-border > *) {
+            border: 1px solid;
+          }
+        }
+      }
+      &:not(:checked, label:has(:checked), :hover, .tpl\:tab-active, [aria-selected="true"], [aria-current]:not([aria-current="false"], [aria-current=""]) ) {
+        color: var(--color-base-content);
+        @supports (color: color-mix(in lab, red, red)) {
+          color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+        }
+      }
+      &:not(input):empty {
+        flex-grow: 1;
+        cursor: default;
+      }
+      &:focus {
+        --tw-outline-style: none;
+        outline-style: none;
+        @media (forced-colors: active) {
+          outline: 2px solid transparent;
+          outline-offset: 2px;
+        }
+      }
+      &:focus-visible, &:is(label:has(:checked:focus-visible)) {
+        outline: 2px solid currentColor;
+        outline-offset: -5px;
+      }
+      &[disabled] {
+        pointer-events: none;
+        opacity: 40%;
+      }
+    }
+    :where(.tpl\:btn) {
+      width: unset;
+    }
+  }
+  .tpl\:prose :where(a.tpl\:btn:not(.tpl\:btn-link)):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    text-decoration-line: none;
+  }
+  @layer daisyui.l1.l2.l3 {
+    .tpl\:btn {
+      --size: calc(var(--size-field, 0.25rem) * 10);
+      --btn-p: 1rem;
+      --btn-fg: var(--color-base-content);
+      display: inline-flex;
+      flex-shrink: 0;
+      cursor: pointer;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: calc(0.25rem * 1.5);
+      text-align: center;
+      vertical-align: middle;
+      outline-offset: 2px;
+      webkit-user-select: none;
+      user-select: none;
+      font-weight: 600;
+      border-start-start-radius: var(--join-ss, var(--radius-field));
+      border-start-end-radius: var(--join-se, var(--radius-field));
+      border-end-start-radius: var(--join-es, var(--radius-field));
+      border-end-end-radius: var(--join-ee, var(--radius-field));
+      border-width: var(--border);
+      touch-action: manipulation;
+      transition-property: color, background-color, border-color, box-shadow, transform;
+      transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+      transition-duration: 0.2s;
+      --btn-bg: var(--btn-color, var(--color-base-200));
+      --btn-border: var(--btn-color, var(--color-base-200));
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .tpl\:btn {
+        --btn-border: color-mix(
+      in oklab,
+      var(--btn-color, var(--color-base-200)),
+      #000 calc(var(--depth) * 5%)
+    );
+      }
+    }
+    .tpl\:btn {
+      --btn-soft-bg: initial;
+      --btn-shadow: 0 3px 2px -2px var(--btn-bg),
+      0 4px 3px -2px var(--btn-bg);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .tpl\:btn {
+        --btn-shadow: 0 3px 2px -2px color-mix(in oklab, var(--btn-bg) calc(var(--depth) * 30%), #0000),
+      0 4px 3px -2px color-mix(in oklab, var(--btn-bg) calc(var(--depth) * 30%), #0000);
+      }
+    }
+    .tpl\:btn {
+      --btn-inset: 0 0.5px 0 0.5px oklch(100% 0 0 / calc(var(--depth) * 6%));
+      height: var(--size);
+      padding-inline: var(--btn-p);
+      font-size: var(--fontsize, 0.875rem);
+      background-color: var(--btn-bg);
+      color: var(--btn-fg);
+      border-color: var(--btn-border);
+      border-style: var(--btn-border-style, solid);
+      outline-color: var(--btn-color, var(--color-base-content));
+      --tw-prose-links: var(--btn-fg);
+      background-image: none, var(--fx-noise);
+      background-size: auto, calc(var(--noise, 0) * 100%);
+      text-shadow: 0 0.5px oklch(100% 0 0 / calc(var(--depth) * 0.15));
+      box-shadow: var(--btn-inset) inset, var(--btn-shadow);
+    }
+    .tpl\:btn:is([type="checkbox"], [type="radio"]) {
+      appearance: none;
+      &[aria-label]::after {
+        --tw-content: attr(aria-label);
+        content: var(--tw-content);
+      }
+    }
+    .tpl\:btn:where(:checked:not(.tpl\:filter [type="radio"].tpl\:btn)) {
+      --btn-color: var(--color-primary);
+      --btn-fg: var(--color-primary-content);
+    }
+  }
+  @layer daisyui.l1 {
+    @media (hover: hover) {
+      .tpl\:btn:hover {
+        --btn-bg: var(--btn-color, var(--color-base-200));
+        @supports (color: color-mix(in lab, red, red)) {
+          --btn-bg: color-mix(in oklab, var(--btn-color, var(--color-base-200)), #000 7%);
+        }
+        color: var(--btn-fg);
+        --btn-border: var(--btn-bg);
+        @supports (color: color-mix(in lab, red, red)) {
+          --btn-border: color-mix(in oklab, var(--btn-bg), #000 calc(var(--depth) * 5%));
+        }
+        --btn-border-style: solid;
+        --btn-inset: 0 0.5px 0 0.5px oklch(100% 0 0 / calc(var(--depth) * 6%));
+        --btn-shadow: 0 3px 2px -2px var(--btn-bg),
+          0 4px 3px -2px var(--btn-bg);
+        @supports (color: color-mix(in lab, red, red)) {
+          --btn-shadow: 0 3px 2px -2px color-mix(in oklab, var(--btn-bg) calc(var(--depth) * 30%), #0000),
+          0 4px 3px -2px color-mix(in oklab, var(--btn-bg) calc(var(--depth) * 30%), #0000);
+        }
+      }
+    }
+    .tpl\:btn:active:not(.tpl\:btn-active, [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"], [aria-current=""]) ) {
+      translate: 0 0.5px;
+      --btn-bg: var(--btn-color, var(--color-base-200));
+      @supports (color: color-mix(in lab, red, red)) {
+        --btn-bg: color-mix(in oklab, var(--btn-color, var(--color-base-200)), #000 5%);
+      }
+      color: var(--btn-fg, var(--color-base-content));
+      --btn-border: var(--btn-color, var(--color-base-200));
+      @supports (color: color-mix(in lab, red, red)) {
+        --btn-border: color-mix(in oklab, var(--btn-color, var(--color-base-200)), #000 7%);
+      }
+      --btn-border-style: solid;
+      --btn-inset: 0 0 0 0 oklch(0% 0 0/0);
+      --btn-shadow: 0 0 0 0 oklch(0% 0 0/0);
+    }
+    .tpl\:btn:where(:checked:not(.tpl\:filter [type="radio"].tpl\:btn), :not([type="radio"], [type="checkbox"]):focus-visible ) {
+      --btn-bg: var(--btn-color, var(--color-base-200));
+      color: var(--btn-fg, var(--color-base-content));
+      --btn-border: var(--btn-bg);
+      @supports (color: color-mix(in lab, red, red)) {
+        --btn-border: color-mix(in oklab, var(--btn-bg), #000 calc(var(--depth) * 5%));
+      }
+      --btn-border-style: solid;
+      --btn-inset: 0 0.5px 0 0.5px oklch(100% 0 0 / calc(var(--depth) * 6%));
+      --btn-shadow: 0 3px 2px -2px var(--btn-bg),
+        0 4px 3px -2px var(--btn-bg);
+      @supports (color: color-mix(in lab, red, red)) {
+        --btn-shadow: 0 3px 2px -2px color-mix(in oklab, var(--btn-bg) calc(var(--depth) * 30%), #0000),
+        0 4px 3px -2px color-mix(in oklab, var(--btn-bg) calc(var(--depth) * 30%), #0000);
+      }
+      isolation: isolate;
+    }
+    .tpl\:btn:focus-visible, .tpl\:btn:has(:focus-visible) {
+      outline-width: 2px;
+      outline-style: solid;
+      isolation: isolate;
+    }
+  }
+  @layer daisyui.l1.l2 {
+    .tpl\:btn:is([aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"], [aria-current=""]) ) {
+      --btn-bg: var(--btn-color, var(--color-base-200));
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .tpl\:btn:is([aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"], [aria-current=""]) ) {
+        --btn-bg: color-mix(in oklab, var(--btn-color, var(--color-base-200)), #000 5%);
+      }
+    }
+    .tpl\:btn:is([aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"], [aria-current=""]) ) {
+      color: var(--btn-fg, var(--color-base-content));
+      --btn-border: var(--btn-color, var(--color-base-200));
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .tpl\:btn:is([aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"], [aria-current=""]) ) {
+        --btn-border: color-mix(in oklab, var(--btn-color, var(--color-base-200)), #000 7%);
+      }
+    }
+    .tpl\:btn:is([aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"], [aria-current=""]) ) {
+      --btn-border-style: solid;
+      --btn-inset: 0 0 0 0 oklch(0% 0 0/0);
+      --btn-shadow: 0 0 0 0 oklch(0% 0 0/0);
+      isolation: isolate;
+    }
+  }
+  @layer daisyui {
+    .tpl\:btn:is(.tpl\:btn-disabled, :disabled, [disabled], [aria-disabled="true"]) {
+      pointer-events: none;
+      color: var(--color-base-content);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .tpl\:btn:is(.tpl\:btn-disabled, :disabled, [disabled], [aria-disabled="true"]) {
+        color: color-mix(in oklch, var(--color-base-content) 20%, #0000);
+      }
+    }
+    .tpl\:btn:is(.tpl\:btn-disabled, :disabled, [disabled], [aria-disabled="true"]) {
+      --btn-bg: #0000;
+      --btn-border: #0000;
+      background-image: none;
+      --btn-inset: 0 0 0 0 oklch(0% 0 0/0);
+      --btn-shadow: 0 0 0 0 oklch(0% 0 0/0);
+    }
+    .tpl\:btn:is(.tpl\:btn-disabled, :disabled, [disabled], [aria-disabled="true"]):not(.tpl\:btn-link, .tpl\:btn-ghost) {
+      background-color: var(--color-base-content);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+      }
+    }
+    @media (forced-colors: active) {
+      .tpl\:btn:is(.tpl\:btn-disabled, :disabled, [disabled], [aria-disabled="true"]) {
+        color: GrayText;
+        border-color: GrayText;
+      }
+    }
+  }
+  @layer daisyui.l1.l2.l3 {
+    .tpl\:input {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 1;
+      appearance: none;
+      align-items: center;
+      gap: calc(0.25rem * 2);
+      background-color: var(--color-base-100);
+      padding-inline: calc(0.25rem * 3);
+      vertical-align: middle;
+      white-space: nowrap;
+      --size: calc(var(--size-field, 0.25rem) * var(--in-size-mul, 10));
+      --input-color: var(--color-base-content);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .tpl\:input {
+        --input-color: color-mix(in oklab, var(--color-base-content) 20%, #0000);
+      }
+    }
+    .tpl\:input {
+      cursor: text;
+      width: clamp(3rem, 20rem, 100%);
+      height: var(--size);
+      font-size: max(var(--font-size, 0rem), var(--font-size-min, 0.875rem));
+      touch-action: manipulation;
+      border-start-start-radius: var(--join-ss, var(--radius-field));
+      border-start-end-radius: var(--join-se, var(--radius-field));
+      border-end-start-radius: var(--join-es, var(--radius-field));
+      border-end-end-radius: var(--join-ee, var(--radius-field));
+      border: var(--border) solid var(--input-color, #0000);
+      box-shadow: 0 1px var(--input-color) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * 0.1)) inset;
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .tpl\:input {
+        box-shadow: 0 1px color-mix(in oklab, var(--input-color) calc(var(--depth) * 10%), #0000) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * 0.1)) inset;
+      }
+    }
+    .tpl\:input input {
+      height: 100%;
+      width: 100%;
+      appearance: none;
+      background-color: transparent;
+      border: none;
+      &::placeholder {
+        color: var(--color-base-content);
+        opacity: 50%;
+      }
+      &:focus, &:focus-within {
+        --tw-outline-style: none;
+        outline-style: none;
+        @media (forced-colors: active) {
+          outline: 2px solid transparent;
+          outline-offset: 2px;
+        }
+      }
+      &::-webkit-calendar-picker-indicator {
+        inset-inline-end: -0.15em;
+      }
+    }
+    .tpl\:input::-webkit-inner-spin-button {
+      margin-inline-end: -10px;
+    }
+    .tpl\:input::-webkit-calendar-picker-indicator {
+      inset-inline-end: 0.75em;
+    }
+    input.tpl\:input, .tpl\:input  input {
+      position: relative;
+      display: inline-flex;
+      text-align: start;
+      &[type="url"], &[type="tel"], &[type="email"], &[type="number"] {
+        direction: ltr;
+      }
+      &::-webkit-datetime-edit, &::-webkit-date-and-time-value {
+        display: grid;
+        min-height: 100%;
+        align-items: center;
+        text-align: inherit;
+      }
+      &::-webkit-inner-spin-button {
+        margin-block: calc(0.25rem * var(--spin-my, -3));
+      }
+      &::-webkit-calendar-picker-indicator {
+        position: absolute;
+        width: 1em;
+        height: 1em;
+        cursor: pointer;
+      }
+      &::-webkit-color-swatch-wrapper {
+        padding-block: 0.25rem;
+      }
+    }
+    .tpl\:input:focus, .tpl\:input:focus-within {
+      --input-color: var(--color-base-content);
+      box-shadow: 0 1px var(--input-color);
+      @supports (color: color-mix(in lab, red, red)) {
+        box-shadow: 0 1px color-mix(in oklab, var(--input-color) calc(var(--depth) * 10%), #0000);
+      }
+      outline: 2px solid var(--input-color);
+      outline-offset: 2px;
+    }
+    @media (pointer: coarse) {
+      @supports (-webkit-touch-callout: none) {
+        .tpl\:input:focus, .tpl\:input:focus-within {
+          --font-size: 1rem;
+        }
+      }
+    }
+  }
+  @layer daisyui.l1.l2 {
+    .tpl\:input:has( > input[disabled]), .tpl\:input:is(:disabled, [disabled]), fieldset:disabled .tpl\:input {
+      cursor: not-allowed;
+      border-color: var(--color-base-200);
+      background-color: var(--color-base-200);
+      &:is(input), :is(input) {
+        color: var(--color-base-content);
+        @supports (color: color-mix(in lab, red, red)) {
+          color: color-mix(in oklab, var(--color-base-content) 40%, transparent);
+        }
+      }
+      box-shadow: none;
+      &::placeholder, ::placeholder {
+        color: var(--color-base-content);
+        opacity: 20%;
+      }
+    }
+    .tpl\:input:has( > input[disabled]) > input[disabled] {
+      cursor: not-allowed;
+    }
+  }
+  :is(.tpl\:input[type="url"], .tpl\:input[type="tel"], .tpl\:input[type="email"], .tpl\:input[type="number"]):dir(rtl) {
+    border-start-start-radius: var(--join-se, var(--radius-field));
+    border-start-end-radius: var(--join-ss, var(--radius-field));
+    border-end-start-radius: var(--join-ee, var(--radius-field));
+    border-end-end-radius: var(--join-es, var(--radius-field));
+  }
+  @layer daisyui.l1.l2.l3 {
+    .tpl\:textarea {
+      min-height: calc(0.25rem * 20);
+      flex-shrink: 1;
+      appearance: none;
+      border-radius: var(--radius-field);
+      background-color: var(--color-base-100);
+      padding-inline: calc(0.25rem * 3);
+      padding-block: calc(0.25rem * 2);
+      vertical-align: middle;
+      --input-color: var(--color-base-content);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .tpl\:textarea {
+        --input-color: color-mix(in oklab, var(--color-base-content) 20%, #0000);
+      }
+    }
+    .tpl\:textarea {
+      width: clamp(3rem, 20rem, 100%);
+      font-size: max(var(--font-size, 0rem), var(--font-size-min, 0.875rem));
+      touch-action: manipulation;
+      border: var(--border) solid var(--input-color, #0000);
+      box-shadow: 0 1px var(--input-color) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * 0.1)) inset;
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .tpl\:textarea {
+        box-shadow: 0 1px color-mix(in oklab, var(--input-color) calc(var(--depth) * 10%), #0000) inset, 0 -1px oklch(100% 0 0 / calc(var(--depth) * 0.1)) inset;
+      }
+    }
+    .tpl\:textarea textarea {
+      appearance: none;
+      background-color: transparent;
+      border: none;
+      &::placeholder {
+        color: var(--color-base-content);
+        opacity: 50%;
+      }
+      &:focus, &:focus-within {
+        --tw-outline-style: none;
+        outline-style: none;
+        @media (forced-colors: active) {
+          outline: 2px solid transparent;
+          outline-offset: 2px;
+        }
+      }
+    }
+    .tpl\:textarea:focus, .tpl\:textarea:focus-within {
+      --input-color: var(--color-base-content);
+      box-shadow: 0 1px var(--input-color);
+      @supports (color: color-mix(in lab, red, red)) {
+        box-shadow: 0 1px color-mix(in oklab, var(--input-color) calc(var(--depth) * 10%), #0000);
+      }
+      outline: 2px solid var(--input-color);
+      outline-offset: 2px;
+      isolation: isolate;
+    }
+    @media (pointer: coarse) {
+      @supports (-webkit-touch-callout: none) {
+        .tpl\:textarea:focus, .tpl\:textarea:focus-within {
+          --font-size: 1rem;
+        }
+      }
+    }
+  }
+  @layer daisyui.l1.l2 {
+    .tpl\:textarea:has( > textarea[disabled]), .tpl\:textarea:is(:disabled, [disabled]) {
+      cursor: not-allowed;
+      border-color: var(--color-base-200);
+      background-color: var(--color-base-200);
+      color: var(--color-base-content);
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, var(--color-base-content) 40%, transparent);
+      }
+      box-shadow: none;
+      &::placeholder, ::placeholder {
+        color: var(--color-base-content);
+        opacity: 20%;
+      }
+    }
+    .tpl\:textarea:has( > textarea[disabled]) > textarea[disabled] {
+      cursor: not-allowed;
+    }
+  }
+  .tpl\:join {
+    display: inline-flex;
+    align-items: stretch;
+    --join-ss: 0;
+    --join-se: 0;
+    --join-es: 0;
+    --join-ee: 0;
+    --join-ml: 0;
+    --join-mt: 0;
+    --join-last: 0;
+    --join-v: 0;
+    --join-h: 1;
+  }
+  @scope (:is(.tpl\:join)) {
+    :where(:scope > :focus, :scope > :has(:focus)) {
+      z-index: 2;
+    }
+    @media (hover: hover) {
+      :where(:scope > .tpl\:btn:hover, :scope > :has(.tpl\:btn:hover)) {
+        z-index: 1;
+      }
+    }
+    :where(:scope > :first-child) {
+      --join-ss: var(--join-r-ss, var(--join-r, var(--radius-field)));
+      --join-se: calc(var(--join-r-se, var(--join-r, var(--radius-field))) * var(--join-v));
+      --join-es: calc(var(--join-r-es, var(--join-r, var(--radius-field))) * var(--join-h));
+      --join-ee: 0;
+    }
+    :where(:scope > :last-child) {
+      --join-ss: 0;
+      --join-se: calc(var(--join-r-se, var(--join-r, var(--radius-field))) * var(--join-h));
+      --join-es: calc(var(--join-r-es, var(--join-r, var(--radius-field))) * var(--join-v));
+      --join-ee: var(--join-r-ee, var(--join-r, var(--radius-field)));
+      --join-last: 1;
+    }
+    :where(:scope > :only-child) {
+      --join-ss: var(--join-r-ss, var(--join-r, var(--radius-field)));
+      --join-se: var(--join-r-se, var(--join-r, var(--radius-field)));
+      --join-es: var(--join-r-es, var(--join-r, var(--radius-field)));
+      --join-ee: var(--join-r-ee, var(--join-r, var(--radius-field)));
+    }
+    :where(:scope > :not(:first-child)) {
+      --join-ml: calc(var(--border, 1px) * -1 * var(--join-h));
+      --join-mt: calc(var(--border, 1px) * -1 * var(--join-v));
+    }
+  }
+  :where(.tpl\:join) {
+    --join-r: initial;
+    --join-r-ss: initial;
+    --join-r-se: initial;
+    --join-r-es: initial;
+    --join-r-ee: initial;
+  }
+  .tpl\:join-item {
+    @layer daisyui.l1.l2.l3.l4 {
+       > * {
+        --join-ss: initial;
+        --join-se: initial;
+        --join-es: initial;
+        --join-ee: initial;
+        --join-last: initial;
+      }
+    }
+    border-style: solid;
+    border-width: var(--border, 1px);
+    border-start-start-radius: var(--join-ss);
+    border-start-end-radius: var(--join-se);
+    border-end-start-radius: var(--join-es);
+    border-end-end-radius: var(--join-ee);
+    &:not(:disabled, [disabled], .tpl\:btn-disabled) {
+      margin-inline-start: var(--join-ml, 0);
+      margin-block-start: var(--join-mt, 0);
+    }
+    &:is(:disabled, [disabled], .tpl\:btn-disabled) {
+      border-width: var(--border, 1px);
+      border-inline-end-width: calc(var(--border, 1px) * max(var(--join-v), var(--join-last, 0)));
+      border-block-end-width: calc(var(--border, 1px) * max(var(--join-h), var(--join-last, 0)));
+    }
+  }
+  .tpl\:mt-0\.5 {
+    margin-top: calc(var(--tpl-spacing) * 0.5);
+  }
+  .tpl\:mt-1 {
+    margin-top: var(--tpl-spacing);
+  }
+  .tpl\:mt-2 {
+    margin-top: calc(var(--tpl-spacing) * 2);
+  }
+  .tpl\:mt-3 {
+    margin-top: calc(var(--tpl-spacing) * 3);
+  }
+  .tpl\:-mb-px {
+    margin-bottom: -1px;
+  }
+  .tpl\:mb-1 {
+    margin-bottom: var(--tpl-spacing);
+  }
+  .tpl\:mb-2 {
+    margin-bottom: calc(var(--tpl-spacing) * 2);
+  }
+  @layer daisyui.l1.l2.l3 {
+    .tpl\:badge {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      gap: calc(0.25rem * 2);
+      border-radius: var(--radius-selector);
+      vertical-align: middle;
+      color: var(--badge-fg);
+      border: var(--border) solid var(--badge-color, var(--color-base-200));
+      font-size: 0.875rem;
+      width: fit-content;
+      background-size: auto, calc(var(--noise) * 100%);
+      background-image: none, var(--fx-noise);
+      background-color: var(--badge-bg);
+      --badge-bg: var(--badge-color, var(--color-base-100));
+      --badge-fg: var(--color-base-content);
+      --size: calc(var(--size-selector, 0.25rem) * 6);
+      height: var(--size);
+      padding-inline: calc(var(--size) / 2 - var(--border));
+    }
+    .tpl\:tabs {
+      display: flex;
+      flex-wrap: wrap;
+      --tabs-height: auto;
+      --tabs-direction: row;
+      --tab-height: calc(var(--size-field, 0.25rem) * 10);
+      height: var(--tabs-height);
+      flex-direction: var(--tabs-direction);
+    }
+  }
+  .tpl\:flex {
+    display: flex;
+  }
+  @layer daisyui.l1.l2 {
+    .tpl\:btn-square {
+      padding-inline: 0px;
+      width: var(--size);
+      height: var(--size);
+    }
+  }
+  .tpl\:size-\[26px\] {
+    width: 26px;
+    height: 26px;
+  }
+  .tpl\:h-auto {
+    height: auto;
+  }
+  .tpl\:h-full {
+    height: 100%;
+  }
+  .tpl\:min-h-0 {
+    min-height: 0px;
+  }
+  .tpl\:min-h-\[38px\] {
+    min-height: 38px;
+  }
+  .tpl\:w-\[340px\] {
+    width: 340px;
+  }
+  .tpl\:w-full {
+    width: 100%;
+  }
+  .tpl\:flex-col {
+    flex-direction: column;
+  }
+  .tpl\:items-center {
+    align-items: center;
+  }
+  .tpl\:justify-between {
+    justify-content: space-between;
+  }
+  .tpl\:justify-end {
+    justify-content: flex-end;
+  }
+  .tpl\:gap-1 {
+    gap: var(--tpl-spacing);
+  }
+  .tpl\:gap-3 {
+    gap: calc(var(--tpl-spacing) * 3);
+  }
+  :where(.tpl\:divide-y > :not(:last-child)) {
+    --tw-divide-y-reverse: 0;
+    border-bottom-style: var(--tw-border-style);
+    border-top-style: var(--tw-border-style);
+    border-top-width: calc(1px * var(--tw-divide-y-reverse));
+    border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+  }
+  :where(.tpl\:divide-base-300 > :not(:last-child)) {
+    border-color: var(--color-base-300);
+  }
+  .tpl\:overflow-auto {
+    overflow: auto;
+  }
+  .tpl\:rounded-field {
+    border-radius: var(--radius-field);
+  }
+  .tpl\:rounded-selector {
+    border-radius: var(--radius-selector);
+  }
+  .tpl\:border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .tpl\:border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .tpl\:border-b-2 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 2px;
+  }
+  .tpl\:border-l {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 1px;
+  }
+  @layer daisyui.l1.l2 {
+    .tpl\:badge-soft {
+      color: var(--badge-color, var(--color-base-content));
+      background-color: var(--badge-color, var(--color-base-content));
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .tpl\:badge-soft {
+        background-color: color-mix( in oklab, var(--badge-color, var(--color-base-content)) 8%, var(--color-base-100) );
+      }
+    }
+    .tpl\:badge-soft {
+      border-color: var(--badge-color, var(--color-base-content));
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .tpl\:badge-soft {
+        border-color: color-mix( in oklab, var(--badge-color, var(--color-base-content)) 10%, var(--color-base-100) );
+      }
+    }
+    .tpl\:badge-soft {
+      background-image: none;
+    }
+    .tpl\:badge-outline {
+      color: var(--badge-color);
+      --badge-bg: #0000;
+      background-image: none;
+      border-color: currentColor;
+    }
+  }
+  .tpl\:border-\[\#2563EB\] {
+    border-color: #2563EB;
+  }
+  .tpl\:border-\[\#FDBA74\] {
+    border-color: #FDBA74;
+  }
+  .tpl\:border-base-300 {
+    border-color: var(--color-base-300);
+  }
+  .tpl\:border-transparent {
+    border-color: transparent;
+  }
+  .tpl\:bg-\[\#FFF7ED\] {
+    background-color: #FFF7ED;
+  }
+  .tpl\:bg-base-100 {
+    background-color: var(--color-base-100);
+  }
+  @layer daisyui.l1.l2.l3 {
+    .tpl\:btn-ghost {
+      --btn-bg: #0000;
+      color: var(--btn-rest-fg, var(--btn-color, var(--color-base-content, currentColor)));
+      --btn-border: #0000;
+      background-image: none;
+      --btn-inset: 0 0 0 0 oklch(0% 0 0/0);
+      --btn-shadow: 0 0 0 0 oklch(0% 0 0/0);
+    }
+  }
+  .tpl\:p-0 {
+    padding: 0px;
+  }
+  .tpl\:p-4 {
+    padding: calc(var(--tpl-spacing) * 4);
+  }
+  .tpl\:px-2\.5 {
+    padding-inline: calc(var(--tpl-spacing) * 2.5);
+  }
+  .tpl\:px-3 {
+    padding-inline: calc(var(--tpl-spacing) * 3);
+  }
+  .tpl\:px-4 {
+    padding-inline: calc(var(--tpl-spacing) * 4);
+  }
+  .tpl\:px-\[10px\] {
+    padding-inline: 10px;
+  }
+  .tpl\:py-2 {
+    padding-block: calc(var(--tpl-spacing) * 2);
+  }
+  .tpl\:py-\[6px\] {
+    padding-block: 6px;
+  }
+  .tpl\:pt-4 {
+    padding-top: calc(var(--tpl-spacing) * 4);
+  }
+  .tpl\:font-mono {
+    font-family: var(--tpl-font-mono);
+  }
+  .tpl\:font-sans {
+    font-family: var(--tpl-font-sans);
+  }
+  @layer daisyui.l1.l2 {
+    .tpl\:badge-sm {
+      --size: calc(var(--size-selector, 0.25rem) * 5);
+      font-size: 0.75rem;
+    }
+  }
+  .tpl\:text-\[11px\] {
+    font-size: 11px;
+  }
+  .tpl\:text-\[12px\] {
+    font-size: 12px;
+  }
+  .tpl\:text-\[13px\] {
+    font-size: 13px;
+  }
+  .tpl\:text-\[14px\] {
+    font-size: 14px;
+  }
+  .tpl\:text-\[15px\] {
+    font-size: 15px;
+  }
+  .tpl\:leading-\[1\.45\] {
+    --tw-leading: 1.45;
+    line-height: 1.45;
+  }
+  .tpl\:font-medium {
+    --tw-font-weight: var(--tpl-font-weight-medium);
+    font-weight: var(--tpl-font-weight-medium);
+  }
+  .tpl\:font-semibold {
+    --tw-font-weight: var(--tpl-font-weight-semibold);
+    font-weight: var(--tpl-font-weight-semibold);
+  }
+  .tpl\:whitespace-pre-wrap {
+    white-space: pre-wrap;
+  }
+  .tpl\:text-\[\#1D4ED8\] {
+    color: #1D4ED8;
+  }
+  .tpl\:text-\[\#475569\] {
+    color: #475569;
+  }
+  .tpl\:text-\[\#C2410C\] {
+    color: #C2410C;
+  }
+  .tpl\:text-base-content {
+    color: var(--color-base-content);
+  }
+  .tpl\:text-base-content\/60 {
+    color: var(--color-base-content);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+    }
+  }
+  .tpl\:shadow-none {
+    --tw-shadow: 0 0 #0000;
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  @layer daisyui.l1.l2 {
+    .tpl\:input-sm {
+      --in-size-mul: 8;
+      --font-size-min: 0.75rem;
+      --spin-my: -2;
+    }
+    .tpl\:floating-label:has(.tpl\:input-sm) {
+      --top-mul: 4;
+      --font-size: 0.75rem;
+    }
+    .tpl\:btn-primary {
+      --btn-color: var(--color-primary);
+      --btn-fg: var(--color-primary-content);
+      --btn-soft-bg: initial;
+    }
+    .tpl\:btn-sm {
+      --fontsize: 0.75rem;
+      --btn-p: 0.75rem;
+      --size: calc(var(--size-field, 0.25rem) * 8);
+    }
+    .tpl\:badge-success {
+      --badge-color: var(--color-success);
+      --badge-fg: var(--color-success-content);
+    }
+    .tpl\:badge-warning {
+      --badge-color: var(--color-warning);
+      --badge-fg: var(--color-warning-content);
+    }
+  }
+}
+@layer components {
+  :where(.tpl-ui) *, :where(.tpl-ui)  ::after, :where(.tpl-ui)  ::before, :where(.tpl-ui)  ::backdrop, :where(.tpl-ui)  ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  :where(.tpl-ui) html, :where(.tpl-ui)  :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--tpl-default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--tpl-default-font-feature-settings, normal);
+    font-variation-settings: var(--tpl-default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  :where(.tpl-ui) hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  :where(.tpl-ui) abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  :where(.tpl-ui) h1, :where(.tpl-ui)  h2, :where(.tpl-ui)  h3, :where(.tpl-ui)  h4, :where(.tpl-ui)  h5, :where(.tpl-ui)  h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  :where(.tpl-ui) a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  :where(.tpl-ui) b, :where(.tpl-ui)  strong {
+    font-weight: bolder;
+  }
+  :where(.tpl-ui) code, :where(.tpl-ui)  kbd, :where(.tpl-ui)  samp, :where(.tpl-ui)  pre {
+    font-family: var(--tpl-default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--tpl-default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--tpl-default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  :where(.tpl-ui) small {
+    font-size: 80%;
+  }
+  :where(.tpl-ui) sub, :where(.tpl-ui)  sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  :where(.tpl-ui) sub {
+    bottom: -0.25em;
+  }
+  :where(.tpl-ui) sup {
+    top: -0.5em;
+  }
+  :where(.tpl-ui) table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :where(.tpl-ui) :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  :where(.tpl-ui) progress {
+    vertical-align: baseline;
+  }
+  :where(.tpl-ui) summary {
+    display: list-item;
+  }
+  :where(.tpl-ui) ol, :where(.tpl-ui)  ul, :where(.tpl-ui)  menu {
+    list-style: none;
+  }
+  :where(.tpl-ui) img, :where(.tpl-ui)  svg, :where(.tpl-ui)  video, :where(.tpl-ui)  canvas, :where(.tpl-ui)  audio, :where(.tpl-ui)  iframe, :where(.tpl-ui)  embed, :where(.tpl-ui)  object {
+    display: block;
+    vertical-align: middle;
+  }
+  :where(.tpl-ui) img, :where(.tpl-ui)  video {
+    max-width: 100%;
+    height: auto;
+  }
+  :where(.tpl-ui) button, :where(.tpl-ui)  input, :where(.tpl-ui)  select, :where(.tpl-ui)  optgroup, :where(.tpl-ui)  textarea, :where(.tpl-ui)  ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(.tpl-ui) :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(.tpl-ui) :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  :where(.tpl-ui) ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  :where(.tpl-ui) ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    :where(.tpl-ui) ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  :where(.tpl-ui) textarea {
+    resize: vertical;
+  }
+  :where(.tpl-ui) ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  :where(.tpl-ui) ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  :where(.tpl-ui) ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  :where(.tpl-ui) ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  :where(.tpl-ui) ::-webkit-datetime-edit, :where(.tpl-ui)  ::-webkit-datetime-edit-year-field, :where(.tpl-ui)  ::-webkit-datetime-edit-month-field, :where(.tpl-ui)  ::-webkit-datetime-edit-day-field, :where(.tpl-ui)  ::-webkit-datetime-edit-hour-field, :where(.tpl-ui)  ::-webkit-datetime-edit-minute-field, :where(.tpl-ui)  ::-webkit-datetime-edit-second-field, :where(.tpl-ui)  ::-webkit-datetime-edit-millisecond-field, :where(.tpl-ui)  ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  :where(.tpl-ui) ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :where(.tpl-ui) :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  :where(.tpl-ui) button, :where(.tpl-ui)  input:where([type='button'], [type='reset'], [type='submit']), :where(.tpl-ui)  ::file-selector-button {
+    appearance: button;
+  }
+  :where(.tpl-ui) ::-webkit-inner-spin-button, :where(.tpl-ui)  ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  :where(.tpl-ui) [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  :where(.tpl-ui) :where(code, kbd, samp) {
+    color: inherit;
+    background-color: transparent;
+  }
+}
+.tpl-dz-panel .omp-presence-label {
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  border-radius: 4px;
+}
+@layer base {
+  @property --radialprogress {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+  }
+  @property --aura-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+  :root {
+    --fx-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.34' numOctaves='4' stitchTiles='stitch'%3E%3C/feTurbulence%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23a)' opacity='0.2'%3E%3C/rect%3E%3C/svg%3E");
+  }
+}
+@keyframes rotator {
+  89.9999%, 100% {
+    --first-item-position: 0 0%;
+  }
+  90%, 99.9999% {
+    --first-item-position: 0 calc(var(--items) * 100%);
+  }
+  100% {
+    translate: 0 -100%;
+  }
+}
+@keyframes radio {
+  0% {
+    padding: 5px;
+  }
+  50% {
+    padding: 3px;
+  }
+}
+@keyframes skeleton {
+  0% {
+    background-position: 150%;
+  }
+  100% {
+    background-position: -50%;
+  }
+}
+@keyframes toast {
+  0% {
+    scale: 0.9;
+    opacity: 0;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes progress {
+  50% {
+    background-position-x: -115%;
+  }
+}
+@keyframes aura {
+  to {
+    --aura-angle: 360deg;
+    transform: translateZ(1px);
+  }
+}
+@keyframes aura-glow {
+  20%, 80% {
+    opacity: 0.7;
+    filter: blur(0.25rem);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(0.75rem);
+  }
+}
+@keyframes aura-glow-after {
+  20%, 80% {
+    opacity: 0.3;
+    filter: blur(1rem);
+  }
+  50% {
+    opacity: 0.6;
+    filter: blur(1.5rem);
+  }
+}
+@keyframes rating {
+  0%, 40% {
+    scale: 1.1;
+    filter: brightness(1.05) contrast(1.05);
+  }
+}
+@keyframes dropdown {
+  0% {
+    opacity: 0;
+  }
+}
+@keyframes menu {
+  0% {
+    opacity: 0;
+  }
+}
+@keyframes menu-paged-page-in {
+  from {
+    translate: var(--menu-paged-enter-x) var(--menu-paged-enter-y);
+  }
+}
+@layer base {
+  :where(.tpl-dz-panel),.tpl-dz-panel:has(input.theme-controller[value="tplpanel"]:checked),[data-theme="tplpanel"] {
+    color-scheme: light;
+    --color-base-100: #ffffff;
+    --color-base-200: #f8fafc;
+    --color-base-300: #e2e8f0;
+    --color-base-content: #0f172a;
+    --color-primary: #2563eb;
+    --color-primary-content: #ffffff;
+    --color-secondary: #64748b;
+    --color-secondary-content: #ffffff;
+    --color-accent: #0f766e;
+    --color-accent-content: #ffffff;
+    --color-neutral: #0f172a;
+    --color-neutral-content: #ffffff;
+    --color-info: #0284c7;
+    --color-info-content: #ffffff;
+    --color-success: #15803d;
+    --color-success-content: #ffffff;
+    --color-warning: #b45309;
+    --color-warning-content: #ffffff;
+    --color-error: #b91c1c;
+    --color-error-content: #ffffff;
+    --radius-box: 0.5rem;
+    --radius-field: 6px;
+    --radius-selector: 4px;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+  }
+}
+@property --tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-divide-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+    }
+  }
+}

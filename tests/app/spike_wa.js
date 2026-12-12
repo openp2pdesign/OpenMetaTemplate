@@ -3,7 +3,8 @@
 //       attributes and properties after reactive re-renders; Blaze event maps on input, change, wa-show, wa-hide,
 //       wa-tab-show; a form (FormData, Enter, required); a block destroyed and re-created; popups (select2 at its
 //       default, select2 with dropdownParent, wa-select) over an open wa-dialog
-//   tests/run spike_wa.js panel <out dir>   the right panel (SPIKE_PANEL: TplWaPanel, default, or TplTablerPanel) for
+//   tests/run spike_wa.js panel <out dir>   the right panel (SPIKE_PANEL: TplWaPanel, default, TplTablerPanel or
+//       TplDaisyPanel: 340px, measured against the mockup like SPIKE_SKIN) for
 //       two editors of one project: B edits the Notes field, A sees "B is editing this now" on it; B saves, A sees
 //       the new notes. Screenshots of the panel (Details, editing, presence, Chat, Pins) and its density.
 //       SPIKE_SKIN=1 (step 7, with TplTablerPanel under the platform's Bootstrap): the host gets the class tpl-bs-skin
@@ -18,7 +19,7 @@ const { base, adminUser } = helpers;
 const [mode, outDir] = process.argv.slice(2);
 const PANEL = process.env.SPIKE_PANEL || 'TplWaPanel';
 const SKIN = !!process.env.SPIKE_SKIN;
-const HOST_W = SKIN ? 340 : 380;
+const HOST_W = SKIN || PANEL === 'TplDaisyPanel' ? 340 : 380;
 if (!['bench', 'panel'].includes(mode) || !outDir) { console.error('usage: spike_wa.js bench|panel <out dir>'); process.exit(2); }
 fs.mkdirSync(outDir, { recursive: true });
 let failures = 0; const report = {};
@@ -189,30 +190,42 @@ async function bench(b) {
 
 // The mockup's values, measured on the Bootstrap-class panel (TplTablerPanel): each line "ref <what>: got / want",
 // counted in report.refSummary (match = equal, after rounding to 0.1px)
+// The selectors of each panel (REF's "@key"s, and the steps of panel())
+const SELS = {
+  TplTablerPanel: { panel: '.tpl-tb-panel', tab: '.tpl-tb-tabs .nav-link', activeTab: '.tpl-tb-tabs .nav-link.active', tab2: '.tpl-tb-tabs .nav-item:nth-child(2) .nav-link',
+    body: '.tab-content', label: '.datagrid-title', value: '.tpl-tb-value', edit: '#tpl-tb-panel-edit', mono: '.subheader .font-monospace, .font-monospace',
+    save: '.tpl-tb-save', text: '.tpl-tb-field .datagrid-content', row: '.tpl-tb-field', tabName: n => `.tpl-tb-tabs a[href$="-${n}"]` },
+  TplDaisyPanel: { panel: '#tpl-dz-panel', tab: '.tpl-dz-tabs [role="tab"]', activeTab: '.tpl-dz-tabs [aria-selected="true"]', tab2: '.tpl-dz-tabs [role="tab"]:nth-child(2)',
+    body: '.tpl-dz-body', label: '.tpl-dz-label', value: '.tpl-dz-value', edit: '#tpl-dz-panel-edit', mono: '.tpl-dz-mono',
+    save: '.tpl-dz-save', text: '.tpl-dz-value', row: '.tpl-dz-field', tabName: n => `.tpl-dz-tabs [data-tab="${n}"]` },
+  TplWaPanel: { text: '.tpl-wa-field dd', label: '.tpl-wa-field dt', tab: 'wa-tab[panel="details"]', edit: '#tpl-wa-panel-edit', row: '.tpl-wa-field',
+    save: '.tpl-wa-save', tabName: n => `wa-tab[panel="${n}"]` }
+};
+const P = SELS[PANEL];
 const REF = {
   details: [
-    ['panel width', '.tpl-tb-panel', 'width', '340px'],
-    ['panel left border', '.tpl-tb-panel', 'border-left', '1px solid rgb(226, 232, 240)'],
-    ['panel background', '.tpl-tb-panel', 'background-color', 'rgb(255, 255, 255)'],
-    ['tab font size', '.tpl-tb-tabs .nav-link', 'font-size', '13px'],
-    ['active tab colour', '.tpl-tb-tabs .nav-link.active', 'color', 'rgb(29, 78, 216)'],
-    ['active tab underline', '.tpl-tb-tabs .nav-link.active', 'border-bottom', '2px solid rgb(37, 99, 235)'],
-    ['inactive tab box', '.tpl-tb-tabs .nav-item:nth-child(2) .nav-link', 'border-top-width', '0px'],
-    ['body padding (top right bottom left)', '.tab-content', 'padding', '16px'],
-    ['field label size/weight', '.datagrid-title', 'font', '12px 600'],
-    ['field label colour', '.datagrid-title', 'color', 'rgb(71, 85, 105)'],
-    ['field value size/line height', '.tpl-tb-value', 'font', '13px 18.85px'],
-    ['field value border', '.tpl-tb-value', 'border', '1px solid rgb(226, 232, 240)'],
-    ['field value radius', '.tpl-tb-value', 'border-radius', '6px'],
-    ['field value padding', '.tpl-tb-value', 'padding', '8px 10px'],
-    ['edit button size', '#tpl-tb-panel-edit', 'box', '26x26'],
-    ['edit button radius', '#tpl-tb-panel-edit', 'border-radius', '6px'],
-    ['edit button border', '#tpl-tb-panel-edit', 'border', '1px solid rgb(253, 186, 116)'],
-    ['edit button fill', '#tpl-tb-panel-edit', 'background-color', 'rgb(255, 247, 237)'],
-    ['edit icon colour', '#tpl-tb-panel-edit i', 'color', 'rgb(194, 65, 12)'],
-    ['edit icon size', '#tpl-tb-panel-edit i', 'font-size', '14px'],
-    ['text font', '.tpl-tb-value', 'font-family', '"IBM Plex Sans"'],
-    ['code font and size', '.subheader .font-monospace, .font-monospace', 'monofont', '"IBM Plex Mono" 11-12px'],
+    ['panel width', '@panel', 'width', '340px'],
+    ['panel left border', '@panel', 'border-left', '1px solid rgb(226, 232, 240)'],
+    ['panel background', '@panel', 'background-color', 'rgb(255, 255, 255)'],
+    ['tab font size', '@tab', 'font-size', '13px'],
+    ['active tab colour', '@activeTab', 'color', 'rgb(29, 78, 216)'],
+    ['active tab underline', '@activeTab', 'border-bottom', '2px solid rgb(37, 99, 235)'],
+    ['inactive tab box', '@tab2', 'border-top-width', '0px'],
+    ['body padding (top right bottom left)', '@body', 'padding', '16px'],
+    ['field label size/weight', '@label', 'font', '12px 600'],
+    ['field label colour', '@label', 'color', 'rgb(71, 85, 105)'],
+    ['field value size/line height', '@value', 'font', '13px 18.85px'],
+    ['field value border', '@value', 'border', '1px solid rgb(226, 232, 240)'],
+    ['field value radius', '@value', 'border-radius', '6px'],
+    ['field value padding', '@value', 'padding', '8px 10px'],
+    ['edit button size', '@edit', 'box', '26x26'],
+    ['edit button radius', '@edit', 'border-radius', '6px'],
+    ['edit button border', '@edit', 'border', '1px solid rgb(253, 186, 116)'],
+    ['edit button fill', '@edit', 'background-color', 'rgb(255, 247, 237)'],
+    ['edit icon colour', '@edit i', 'color', 'rgb(194, 65, 12)'],
+    ['edit icon size', '@edit i', 'font-size', '14px'],
+    ['text font', '@value', 'font-family', '"IBM Plex Sans"'],
+    ['code font and size', '@mono', 'monofont', '"IBM Plex Mono" 11-12px'],
   ],
   presence: [
     ['presence outline', '[data-field="notes"].omp-presence-editing', 'outline', '2px solid rgb(15, 118, 110)'],
@@ -221,14 +234,15 @@ const REF = {
     ['presence label radius', '.omp-presence-label', 'border-radius', '4px'],
   ],
   editor: [
-    ['button font', '.tpl-tb-save', 'font', '13px 500'],
-    ['button padding', '.tpl-tb-save', 'padding', '6px 12px'],
-    ['button radius', '.tpl-tb-save', 'border-radius', '6px'],
+    ['button font', '@save', 'font', '13px 500'],
+    ['button padding', '@save', 'padding', '6px 12px'],
+    ['button radius', '@save', 'border-radius', '6px'],
     ['text box padding (as the value box)', 'form [data-field="notes"]', 'padding', '8px 10px'],
     ['text box font', 'form [data-field="notes"]', 'font', '13px 18.85px'],
   ]
 };
 async function reference(p, part) {
+  const list = REF[part].map(([what, sel, prop, want]) => [what, sel.replace(/@(\w+)/g, (m, k) => P[k]), prop, want]);
   const rows = await p.evaluate(list => list.map(([what, sel, prop, want]) => {
     const e = document.querySelector('#tpl-panel-host ' + sel.split(', ').join(', #tpl-panel-host '));
     if (!e) return [what, null, want];
@@ -246,7 +260,7 @@ async function reference(p, part) {
       'monofont': c.fontFamily.split(',')[0] + ' ' + c.fontSize, 'colours': c.color + ' on ' + c.backgroundColor
     }[prop] ?? c.getPropertyValue(prop);
     return [what, got, want];
-  }), REF[part]);
+  }), list);
   report.ref = report.ref || {};
   for (const [what, got, want] of rows) {
     let ok = got === want;
@@ -281,20 +295,18 @@ async function panel(b) {
   if (current !== NOTES) check('notes set for the screens', (await callIn(A, 'tplEditNotes', pid, { from: current || null, to: NOTES })).status, 'ok');
   await A.waitForTimeout(800); await flushed(A); await flushed(B);
   const clip = { x: 1400 - HOST_W, y: 70, width: HOST_W, height: 560 };
-  const prefix = process.env.SPIKE_LABEL || (PANEL === 'TplWaPanel' ? 'wa' : 'tabler');
+  const prefix = process.env.SPIKE_LABEL || ({ TplWaPanel: 'wa', TplTablerPanel: 'tabler', TplDaisyPanel: 'daisyui' })[PANEL];
   await A.screenshot({ path: path.join(outDir, prefix + '-panel-details.png'), clip });
 
   // Density, measured
-  const sel = PANEL === 'TplWaPanel' ?
-    { text: '.tpl-wa-field dd', label: '.tpl-wa-field dt', tab: 'wa-tab[panel="details"]', edit: '#tpl-wa-panel-edit', row: '.tpl-wa-field' } :
-    { text: '.tpl-tb-field .datagrid-content', label: '.tpl-tb-field .datagrid-title', tab: '.tpl-tb-tabs .nav-link', edit: '#tpl-tb-panel-edit', row: '.tpl-tb-field' };
+  const sel = { text: P.text, label: P.label, tab: P.tab, edit: P.edit, row: P.row };
   const density = await A.evaluate(s => {
     const m = q => { const e = document.querySelector('#tpl-panel-host ' + q); if (!e) return null; const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return { h: Math.round(r.height * 10) / 10, font: c.fontSize, lh: c.lineHeight }; };
     return { text: m(s.text), label: m(s.label), tab: m(s.tab), edit: m(s.edit), row: m(s.row) };
   }, sel);
   info('density (A\'s panel, Details)', density);
   report.density = density;
-  if (PANEL === 'TplTablerPanel') await reference(A, 'details');
+  if (PANEL !== 'TplWaPanel') await reference(A, 'details');
 
   // B edits the notes: B's editor opens; A sees B's marker on the field
   await B.click('#tpl-panel-host ' + sel.edit); await B.waitForTimeout(300); await flushed(B);
@@ -308,24 +320,24 @@ async function panel(b) {
     // A wa-textarea's text is in its shadow root
     const inner = box && box.shadowRoot ? box.shadowRoot.querySelector('textarea') : box;
     return { textarea: m(box), textareaText: inner ? getComputedStyle(inner).fontSize : null, save: m(document.querySelector('#tpl-panel-host ' + saveSel)) };
-  }, PANEL === 'TplWaPanel' ? '.tpl-wa-save' : '.tpl-tb-save');
+  }, P.save);
   info('density (B\'s editor: 3-row text box, Save button)', editDensity);
   report.densityEditor = editDensity;
   const marked = await A.waitForFunction(f => { const e = document.querySelector(f); return e && e.classList.contains('omp-presence-editing') && document.querySelector('#tpl-panel-host .omp-presence-labels'); }, field, { timeout: 15000 }).then(() => true, () => false);
   check('presence: A sees B\'s outline on the Notes field and the label', [marked, await A.$eval('#tpl-panel-host .omp-presence-labels', e => e.textContent.trim()).catch(() => null)], [true, nameB + ' is editing this now']);
   await A.screenshot({ path: path.join(outDir, prefix + '-panel-presence.png'), clip });
-  if (PANEL === 'TplTablerPanel') { await reference(A, 'presence'); await reference(B, 'editor'); }
+  if (PANEL !== 'TplWaPanel') { await reference(A, 'presence'); await reference(B, 'editor'); }
   // The outline is drawn (the element has a visible outline in B's colour)
   info('presence: outline on A\'s field', await A.$eval(field, e => { const c = getComputedStyle(e); return { outline: c.outlineStyle + ' ' + c.outlineWidth + ' ' + c.outlineColor }; }).catch(() => null));
 
   // B saves; A's field shows the new notes, the marker goes
-  await B.click('#tpl-panel-host ' + (PANEL === 'TplWaPanel' ? '.tpl-wa-save' : '.tpl-tb-save')); await B.waitForTimeout(1500); await flushed(A);
+  await B.click('#tpl-panel-host ' + P.save); await B.waitForTimeout(1500); await flushed(A);
   check('save through formSession: A sees the new notes, B\'s editor closed', [await A.$eval(field, e => e.textContent.trim()), await B.$('#tpl-panel-host form') === null], [NOTES + ' (B)', true]);
   const gone = await A.waitForFunction(f => !document.querySelector(f).classList.contains('omp-presence-editing'), field, { timeout: 15000 }).then(() => true, () => false);
   check('presence: the marker goes after the save', gone, true);
 
   // The other tabs
-  const tabSel = name => PANEL === 'TplWaPanel' ? `#tpl-panel-host wa-tab[panel="${name}"]` : `#tpl-panel-host .tpl-tb-tabs a[href$="-${name}"]`;
+  const tabSel = name => '#tpl-panel-host ' + P.tabName(name);
   await A.click(tabSel('chat')); await A.waitForTimeout(400);
   await A.screenshot({ path: path.join(outDir, prefix + '-panel-chat.png'), clip });
   await A.click(tabSel('pins')); await A.waitForTimeout(400);

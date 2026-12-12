@@ -21,6 +21,10 @@ import './ui/spike/tabler/tpl_tabler_panel.js';
 // UI SPIKE ONLY (branch ui-spike-alt), step 7: the same panel under the platform's Bootstrap, restyled by an override
 // scoped to .tpl-bs-skin (tokens, --bs-* variables, a few rules). See ui/spike/README.md, spike 4.
 import './ui/spike/bs-skin/tpl_bs_skin.css';
+// UI SPIKE ONLY (branch ui-spike-alt): the same panel in daisyUI (prefix tpl:). Its CSS is the layered setup of spike
+// 2c: it looks right only with the platform's Bootstrap in @layer bootstrap (ui/spike/platform-patches/01).
+import './ui/spike/daisy/tpl_daisy_panel.html';
+import './ui/spike/daisy/tpl_daisy_panel.js';
 
 export default defineProduct({
     // What the product draws on the platform's project page. Tab titles are
