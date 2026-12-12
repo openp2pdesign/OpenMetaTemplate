@@ -1,0 +1,12 @@
+/* UI SPIKE ONLY: ActivityGraph's src/index.css (theme and base), for the static reference panel.html */
+@import "tailwindcss" source(none);
+@source "./panel.html";
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@layer base {
+  html, body { height: 100%; font-family: var(--font-sans); background-color: #f8fafc; color: #0f172a; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+}

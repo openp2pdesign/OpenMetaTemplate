@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- UI SPIKE ONLY (branch ui-spike-alt): a static copy of ActivityGraph's right inspector panel
+     (google_ai_studio/activitygraph/src/components/TriangleEditor.tsx, the <aside> for a selected edge, with its form
+     open and one contradiction), its Tailwind classes unchanged, sample text. Only to screenshot its density next to
+     the Web Awesome and Tabler panels. Its fonts (DM Sans, Plus Jakarta Sans) are not installed here: the browser falls
+     back to the system sans-serif. CSS: npx tailwindcss -i input.css -o panel.gen.css (from this folder). -->
+<html lang="en"><head><meta charset="utf-8"><title>ActivityGraph panel (reference)</title><link rel="stylesheet" href="panel.gen.css"></head>
+<body>
+<div class="flex h-[560px]">
+  <aside class="w-[380px] shrink-0 bg-white border-l border-slate-200 flex flex-col overflow-hidden">
+    <div class="flex-1 flex flex-col overflow-y-auto p-5 space-y-5">
+      <div>
+        <div class="text-xs font-medium text-slate-500 mb-1">Dyadic Relationship (Level 2 Scope)</div>
+        <h2 class="text-base font-semibold text-slate-900 flex items-center gap-2"><span>Rules</span> <span class="text-slate-400">&rarr;</span> <span>Object</span></h2>
+        <p class="mt-1 text-xs text-slate-600 leading-relaxed">Secondary contradictions emerge when two components of the same Activity System clash (for instance, new rules conflicting with existing tools or object).</p>
+      </div>
+      <div class="pt-4 border-t border-slate-200">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-semibold text-slate-800">Secondary Contradictions (1)</h3>
+          <button type="button" class="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700">+ Log Tension</button>
+        </div>
+        <form class="mb-4 p-3 bg-slate-50 border border-slate-200 rounded-md space-y-2.5">
+          <input type="text" placeholder="Short tension title..." value="Lab safety vs. open inquiry" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded">
+          <textarea rows="2" placeholder="Describe how these two components conflict..." class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded">Safety rules limit what students may try on their own.</textarea>
+          <div class="flex items-center justify-between gap-2">
+            <select class="px-2 py-1 text-xs bg-white border border-slate-300 rounded"><option>Medium severity</option></select>
+            <div class="flex gap-1.5">
+              <button type="button" class="px-2.5 py-1 text-xs text-slate-600 hover:text-slate-900">Cancel</button>
+              <button type="submit" class="px-2.5 py-1 text-xs font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Save</button>
+            </div>
+          </div>
+        </form>
+        <ul class="space-y-2.5">
+          <li>
+            <button type="button" class="w-full text-left p-3 rounded-md border border-slate-200 hover:border-slate-300 bg-white transition-colors">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-1"><span>C1 · L2 Secondary</span><span class="capitalize">medium</span></div>
+              <div class="text-xs font-semibold text-slate-900">Posters vs. written tests</div>
+              <p class="mt-1 text-xs text-slate-600 line-clamp-2">The outcome asked by the school is a test; the group chose a poster.</p>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</div>
+</body></html>
