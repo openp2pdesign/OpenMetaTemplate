@@ -858,36 +858,266 @@ differences; this panel adds only `.tpl-dz-panel`-scoped rules and a `[data-them
 
 ---
 
-# Spike 6 (branch `ui-spike-build`): the Tailwind + daisyUI build in the platform. NOT RUN YET: findings from reading, and the plan
+# Spike 6 (branch `ui-spike-build`): the Tailwind + daisyUI build in the platform
 
-Stopped early (usage limit). Nothing was changed in the platform clone or run. This records what was read and the planned design.
+Question: can the Tailwind + daisyUI build live in the platform, so that a product needs no build tool of its own? And is that safe for students and for deployment?
 
-**Read (platform clone, d91c368):**
-- Students start the app with plain `meteor run` (`docs/students/README.md`), after `bin/use-product` and `meteor npm install`. There is no other start command; `npm start` is only `meteor run`.
-- `postinstall` runs `copy-vendor-css`, `install-product-deps` (`npm ci --omit=peer --omit=dev` in the slot) and `copy-product-public`. `bin/use-product` runs the last two.
-- The app has no `mainModule`, so `server/*.js` is loaded eagerly: a dev-only hook can live there. `.meteorignore` already ignores `scripts/`.
-- The Dockerfile's build stage runs `meteor npm ci`, which includes devDependencies, then `install-product-deps`, `copy-css`, `copy-product-public` and `meteor build`. The runtime stage copies only the bundle. Docker's CLI is installed here, but its daemon was not running.
-- The root `.gitignore` ignores the slot (`/app/imports/product/*`). Tailwind 4 skips gitignored files in automatic detection, so it must be checked that an explicit `@source` still scans the slot.
-- OMD's `product.json` has prefix `Omd` and platform 0.4, and its repo is clean on `master`.
+Answer: yes. Everything below was run on macOS, in the throwaway platform clone (OpenMetaPlatform d91c368). The exception is Windows and native Linux, which were only read about (section 7).
 
-**Planned design** (to run and measure):
-- **Dependencies:** `tailwindcss` 4.3.5, `@tailwindcss/cli` 4.3.5 and `daisyui` 5.8.3 as the platform's **devDependencies**, so they stay out of the runtime bundle. The product's own Tailwind devDependencies are dropped.
-- **Build script:** `app/scripts/build-ui-css.js` reads the slot's `product.json` prefix, because Tailwind allows one prefix per build. It writes `app/.ui-build/input.css` (a hidden folder, so Meteor ignores it) containing:
-  - the prefix, from `product.json`;
-  - the scoped preflight in `components`, generated from `tailwindcss/preflight.css`;
-  - a default theme on `.<prefix>-ui`;
-  - an `@source` for the slot (html and js, excluding `tests/` and `node_modules`) and one for `client/`;
-  - an optional product entry, `imports/product/ui/tailwind.css`, for extra themes and unlayered rules.
+## The platform changes: `platform-patches/04-ui-css-build-in-the-platform.patch` (applies after 01)
 
-  It writes `app/client/lib/ui/ui.gen.css` (gitignored) and `ui.status.css`: empty normally, a red `body::before` banner when the build fails. `--watch` mode exits when it is orphaned (`process.ppid` changes), so a server restart respawns it cleanly.
-- **Dev hook:** `app/server/ui_css_dev.js` runs only when `Meteor.isDevelopment`. It finds the app folder by walking up to `.meteor/release`, spawns the watcher, and logs clearly if it exits.
-- **Bootstrap layer:** platform patch 01, Bootstrap in `@layer bootstrap`.
-- **Product switch:** `bin/use-product` and `postinstall` run a one-shot `build-ui-css`.
-- **Docker:** `RUN meteor npm run build-ui-css` after `copy-css`. Then check that the bundle has no Tailwind packages.
-- **Check script:** `app/scripts/check-ui-css.js` for CI and local use:
-  - fails if a rebuild differs from the generated file;
-  - fails if a template uses a `<prefix>:` class missing from the CSS;
-  - warns on class names built from pieces;
-  - flags unprefixed Tailwind-only classes, using a no-prefix build compared with Bootstrap's class list.
+Both patches were checked by applying 01 and then 04 to a clean worktree at d91c368.
 
-  Proposed fallback for classes built from pieces: `@source inline(...)` in the product entry.
+| File | Change |
+|---|---|
+| `app/package.json` | Three devDependencies: `tailwindcss` ^4.3.5, `@tailwindcss/cli` ^4.3.5, `daisyui` ^5.8.3 (29 packages). New scripts: `build-ui-css` and `check-ui-css`. `postinstall` ends with `build-ui-css`. |
+| `app/package-lock.json` | Updated by `meteor npm install -D`. |
+| `app/scripts/build-ui-css.js` (new) | See below. |
+| `app/server/ui_css_dev.js` (new, 25 lines) | Only in development (`Meteor.isDevelopment`): starts `build-ui-css.js --watch`. If the watcher stops, it says so in the terminal. `OMP_NO_UI_WATCH=1` turns it off. |
+| `app/scripts/check-ui-css.js` (new) | The safety net (step 5). |
+| `bin/use-product` | Runs `build-ui-css` after `copy-product-public`. If the build fails, it stops with a clear message. |
+| `app/Dockerfile` | `RUN meteor npm run build-ui-css` after `copy-product-public`, in the build stage only. |
+| `app/.gitignore`, `app/.dockerignore` | Ignore `client/lib/ui/` and `.ui-build/`. The image builds them again; it never copies the developer's local ones. |
+
+Patch 01 is also needed: Bootstrap goes in `@layer bootstrap`, and the chat dock's `!important` goes in `@layer omp-important`.
+
+**`build-ui-css.js`** works like this:
+- It reads the slot's `product.json` and takes its `prefix`, lowercased (`Tpl` becomes `tpl:`). With an empty slot it uses `omp:`. Tailwind allows only one prefix per build, so the platform's own templates would use the product's prefix too.
+- It writes `app/.ui-build/input.css`. Meteor ignores that folder because its name starts with a dot. The input file contains:
+  - Tailwind's theme and utilities with the prefix;
+  - `@source` for the slot's `.html` and `.js` (except `node_modules`, `tests` and `public`) and for the platform's `client/`;
+  - daisyUI, with the root-level parts excluded;
+  - a default theme named after the prefix, on `.<prefix>-ui`, using the platform's colours (Bootstrap 5's) and fonts (IBM Plex);
+  - Tailwind's reset, scoped to `.<prefix>-ui`, in the `components` layer;
+  - the product's own `ui/tailwind.css`, when it exists, for extra themes, unlayered rules and `@source inline(...)`.
+- It writes `app/client/lib/ui/ui.gen.css`, which Meteor loads because it is under `client/`.
+- It also writes `app/client/lib/ui/ui.status.css`. This file is empty when the build is good. When the build fails, it puts a red banner on every page.
+- The banner logic: in watch mode, Tailwind prints "Done in …" even after a failed build, and after a failure it keeps reusing its last good compiled CSS. So once a build has failed, the banner stays until a one-shot build into a temporary file succeeds.
+- `--watch` exits when the server that started it dies. It checks every second whether its parent process still exists.
+
+The slot is gitignored in the platform repo, and Tailwind 4 skips gitignored files when it detects sources automatically. An explicit `@source` still scans it: all of the template's classes are in the CSS.
+
+**The product side, on this branch:**
+- The product's Tailwind devDependencies and generated CSS imports are removed.
+- The panel's theme and its one unlayered rule moved to `ui/tailwind.css`. A daisyUI theme needs `default: true` to apply on its `root:` selector; without it, only `[data-theme=…]` gets the theme.
+- `@tabler/core` was dropped, because it brings a second `@popperjs/core`, which `install-product-deps` refuses.
+- The spike-2 copies of the platform's login templates were renamed to `.html.txt`, because `use-product` rejects templates without the product's prefix.
+
+## 1–2. Development: `meteor run` starts the watcher. Run
+
+What happened, all run in the clone:
+- **Start:** `meteor run --port 3100` printed `build-ui-css: prefix tpl:, watching` and `rebuilt (148–197ms)`. Exactly one watcher process was running.
+- **Tests:** `spike_daisyui.js render` gave ALL PASS. `spike_wa.js panel` for TplDaisyPanel gave ALL PASS, with 29 of 31 mockup values matching, the same as in spike 5. The 2 that differ are the other user's presence colour.
+- **New class** (`build/live.js add`, 3 runs + 1): the probe added a new class to `tpl_spike.html` while a page was open.
+
+  | Measure | Time |
+  |---|---|
+  | Class in `ui.gen.css` | 27–164 ms |
+  | Page styled | 0.65–0.96 s |
+
+  The page time includes Meteor reloading the page: a changed `.html` makes Meteor reload the client anyway. Nobody had to do anything by hand.
+- **Removing a class:** when the class was removed again, it stayed in `ui.gen.css`. Tailwind's watch mode only adds classes. The file is only larger than needed, and a full build (a restart, `use-product`, or `meteor npm run build-ui-css`) cleans it.
+- **Server restart:** a changed server file made Meteor restart the server. The old watcher exited and exactly one new one started.
+- **Stop and start:** Ctrl-C (SIGINT) on `meteor run` left no watcher and no Tailwind process (0 of each after 2 s). Starting again worked.
+- **Failure, broken CSS:** `@apply tpl:no-such-utility` in `ui/tailwind.css` (`build/live.js fail`, screenshot `screens/spike6-watcher-failure-banner.png`):
+  - the red banner appeared 0.47–0.58 s after the mistake: "UI CSS not rebuilt: Error: Cannot apply unknown utility class `tpl:no-such-utility` (see the terminal of meteor run)";
+  - the terminal said: "the UI CSS was NOT rebuilt (the page keeps the previous CSS): fix the error above";
+  - after the fix, the banner went away within 1.1 s.
+
+  Two bugs were found and fixed before this result:
+  - Tailwind prints "Done" after a failed build, which cleared the banner at once;
+  - after a failure, a rebuild triggered by any other file passed on the old compiled CSS.
+- **Failure, watcher killed:** the banner showed "the Tailwind watcher stopped (killed, SIGTERM)". The terminal said "ui-css: ERROR: the UI CSS watcher stopped … new classes in templates will NOT be styled. Fix the error above, then restart `meteor run`". After a restart, the banner cleared.
+- **Failure, tools missing** (`@tailwindcss/cli` moved away): exit 1, and both the terminal and the banner said "the Tailwind CLI is not installed: run `meteor npm install` in app/".
+
+## 3. Switching products (`bin/use-product --force`). Run
+
+Products used:
+- the template (`ui-spike-build`);
+- OpenMetaDesign: a scratch clone, branch `spike-ui-build`, with one `omd:` element added. The user's OMD repo was not touched.
+- `zzmini`: a test product made for this spike, with prefix `Zz` and 4 daisyUI classes.
+
+Selector counts (`build/count.sh`) after each switch, with the app stopped:
+
+| Switch to | Build time | Switch time | CSS size | `tpl:` | `omd:` | `zz:` | Theme |
+|---|---|---|---|---|---|---|---|
+| Zz | 226 ms | 0.72 s | 18,260 B | 0 | 0 | 27 | `zz` |
+| Template | 202 ms | 1.23 s | 55,422 B | 189 | 0 | 0 | `tpl`, `tplpanel` |
+| OMD | 209 ms | 1.22 s | 9,813 B | 0 | 3 | 0 | `omd` |
+| Template again | 196 ms | 1.19 s | 55,422 B | 189 | 0 | 0 | `tpl`, `tplpanel` |
+
+- Nothing from the previous product leaked: no selectors and no themes.
+- The first build after installing took 925 ms, including daisyUI. Later builds took 0.2 s.
+- Builds are deterministic: two builds give byte-identical CSS.
+- **Switching with `meteor run` still running:** the CSS was right at once (OMD, 0 `tpl:` selectors). But the Meteor tool itself crashed with ENOENT on a file of the old product's `node_modules`, and the watcher exited with it. The cause is `use-product` removing the old product's `node_modules`, so it would crash without this change too. Students should stop the app before switching.
+
+## 4. Production and Docker. Run (Docker Desktop 29.10.1, linux/arm64)
+
+The build in Docker, with the patch:
+- `docker build` of `app/` with the template in the slot: 87 s.
+- The build stage ran `build-ui-css` twice:
+  - first in `meteor npm ci`'s postinstall, while the slot was still empty: prefix `omp`, 133 ms;
+  - then in the new step, for the template: prefix `tpl`, 172 ms, 55,422 bytes.
+- The runtime image contains no `tailwindcss`, `daisyui`, `@tailwindcss`, `lightningcss` or `@parcel/watcher`, checked with `find` in the image. Meteor leaves devDependencies out of the bundle.
+- The bundle's CSS has the panel theme, 288 `tpl:` selectors and `@layer bootstrap`. Meteor's minifier writes `[data-theme=tpl]` without the quotes.
+
+Compared with an unchanged platform image, built the same way:
+
+| Measure | Baseline | With the CSS build |
+|---|---|---|
+| Image | 911,804,683 B | 911,908,339 B (+103,656 B) |
+| `programs/server/npm` | the same | the same (no dev tools) |
+| Client CSS | 320,160 B (41,793 B gzip) | 363,476 B (49,996 B gzip) |
+| Build time | 70 s | 87 s |
+
+The build-time difference is mostly npm installing the 29 extra packages. The CSS step itself takes 0.2 s.
+
+**The alternative, committing the generated CSS, was not built.** It comes from reading and from the measurements above:
+
+| | Build in Docker (tested) | Committed CSS |
+|---|---|---|
+| Effort | One Dockerfile line, plus devDependencies in the build stage (already the case: `meteor npm ci`) | No Docker change. But where is it committed? The slot is gitignored in the platform, so the CSS would have to be committed in each product. The product would then have to regenerate it with the platform's tool, and commit it every time. |
+| Risk of out-of-date CSS | None: built from the product being deployed | Real: a student forgets to commit it, or the platform changes its theme, reset or Tailwind version and every product's committed CSS is stale. Only `check-ui-css` in CI catches it. |
+| Image size | +0.1 MB (the CSS only) | The same |
+| Needs network/npm in the build | Yes, already the case | No change |
+
+## 5. The safety net: `check-ui-css` (`meteor npm run check-ui-css`, exit 1 on error, about 0.5 s). Run
+
+It checks:
+1. `ui.gen.css` against a fresh build (`build-ui-css.js --out <tmp>`);
+2. every `<prefix>:` class in the slot's files against the CSS, which also catches typos;
+3. names built from pieces;
+4. unprefixed Tailwind or daisyUI names in templates;
+5. Bootstrap component classes inside `.<prefix>-ui`.
+
+Demonstrations on `zzmini` (each a failure, then the fix):
+
+| Mistake | Output | Exit |
+|---|---|---|
+| New `zz:rounded-[3px]`, CSS not rebuilt | "ui.gen.css is out of date (18260 bytes, a fresh build 18313)" and "zz_box.html:2: zz:rounded-[3px] is not in client/lib/ui/ui.gen.css (out of date…)" | 1 |
+| Fix: `meteor npm run build-ui-css` | 0 errors | 0 |
+| Typo `zz:bg-blu-500` | "is not a Tailwind or daisyUI class (a typo? Tailwind ignores it without a word)" | 1 |
+| Fix: `zz:bg-blue-500` | 0 errors | 0 |
+| Helper `kindClass(kind) { return 'zz:badge-' + kind; }` with `class="{{kindClass "accent"}} …"` | `zz:badge-accent` is **not** in the CSS (0 selectors). The badge is unstyled, with no error from Tailwind. The check: "zz_box.js:3: "zz:badge-..." is built from pieces: write every class name whole, or list all of them in ui/tailwind.css with @source inline(…)" | 1 |
+| Fix A: whole names, `const kinds = { accent: 'zz:badge-accent', ghost: 'zz:badge-ghost' }` | In the CSS; 0 errors | 0 |
+| Fix B: pieces kept, `@source inline("zz:badge-accent zz:badge-ghost");` in `ui/tailwind.css` | In the CSS; 0 errors (the check reads the safelist) | 0 |
+
+**Proposed rule:** "Write every class name whole, in the template or in a helper. A helper may choose between whole names, but must not glue pieces together. If you really must build names, list every one of them in `ui/tailwind.css` with `@source inline("…")`."
+
+A whole name inside a condition is fine: `class="tpl:tab {{#if on}}tpl:tab-active{{/if}}"`.
+
+On real products:
+
+| Product | Errors | Warnings | Where |
+|---|---|---|---|
+| OpenMetaDesign | 0 | 8 (Bootstrap classes) | Its `btn-xs` is not reported, because the platform's `main.css` defines it: the check reads the platform's CSS and the CSS the product imports. |
+| The template | 71 | 37 | All in spike reference files: the mockup's plain-Tailwind copy (`activitygraph-ref/panel.html`, 43), spike 2's deliberately unprefixed variant (`plain/`, 27), and one Tabler-only name. Its real files pass. |
+
+In CI, the check belongs in the platform's `bin/check-product`, which already runs with a product in the slot. Not done in this spike.
+
+## 6. Students and AI-written templates. Run (`build/student.js`, screenshot `screens/spike6-student-classes.png`)
+
+The ZzStudent template mixes unprefixed Tailwind, Bootstrap, and the right way. Computed styles in Chrome:
+
+| Element | What happens |
+|---|---|
+| `flex gap-4 p-4 text-slate-500 rounded-lg`, outside the island | `display: block`; `gap` and `padding` 24 px (Bootstrap's `gap-4` and `p-4`, not Tailwind's 16 px); colour and radius unchanged. Half works, with Bootstrap's values, which is misleading. |
+| The same inside `.zz-ui` | The same: Bootstrap's utilities are `!important`, so they still apply. |
+| `zz:flex zz:gap-4 zz:p-4 zz:text-slate-500 zz:rounded-lg` | `flex`, 16 px, slate-500, 8 px: right. |
+| Bootstrap `btn btn-primary`, outside | Bootstrap's blue button. |
+| Bootstrap `btn btn-primary`, inside `.zz-ui` | **Transparent, no padding, no border:** plain text. The scoped reset (`components` layer) beats Bootstrap (`bootstrap` layer). |
+| `zz:btn zz:btn-primary` | daisyUI's button. |
+
+The check reports all of these:
+- an unprefixed Tailwind name is an error ("does nothing. Write zz:flex");
+- a Bootstrap component inside `.zz-ui` is an error ("Bootstrap's look is reset there");
+- a Bootstrap utility inside the island is a warning ("applies with Bootstrap's value");
+- a Bootstrap class outside the island is a warning.
+
+**Proposed rule for the student docs:**
+> Inside an element with class `<prefix>-ui`, use only `<prefix>:` classes (`tpl:btn tpl:p-4`). Outside it, use Bootstrap as the platform does. Never mix the two on the same element, and never write a Tailwind class without the prefix: it does nothing, or worse, it picks up Bootstrap's class of the same name. Run `meteor npm run check-ui-css` before committing. Tell your AI assistant the same.
+
+## 7. Windows and Linux: what was only read
+
+Tested on:
+- macOS 27 arm64 (development and `meteor run`);
+- Linux arm64 (Debian trixie) in Docker, for the one-shot build only.
+
+Not tested:
+- the watcher on Linux or Windows;
+- Windows at all;
+- Linux x64;
+- WSL.
+
+What may differ:
+- **Prebuilt binaries:**
+  - `@tailwindcss/oxide` (the scanner), `lightningcss` and `@parcel/watcher` are native. The lockfile lists 35 optional platform packages for them: darwin, linux (glibc and musl, x64, arm64, arm), win32 (x64, arm64), freebsd and android. `npm ci` installs only the one for the machine.
+  - Risks: a lockfile made on one OS and then `npm ci` with `--omit=optional` or an old npm; Alpine images (musl, which is covered); Windows on ARM.
+  - `@parcel/watcher` has an install script (npm 11 warned: "not yet covered by allowScripts"). If its prebuilt binary is missing, it tries to build from source, which needs a compiler.
+- **File watching:**
+  - macOS uses FSEvents (measured above), Linux uses inotify, Windows uses ReadDirectoryChangesW, all through `@parcel/watcher`.
+  - On Linux, a large `node_modules` can exhaust `fs.inotify.max_user_watches`. The `@source` globs exclude `node_modules`, but Tailwind may still watch directories.
+  - On WSL with the repo under `/mnt/c`, file events do not arrive. The repo must be in the Linux file system.
+  - On network or Docker bind mounts, events may not arrive either.
+- **Processes:**
+  - On Windows, Meteor's server restart kills the server without its children. The watcher's check of its parent (`process.kill(ppid, 0)` every second) is written for that, but was not tried.
+  - `spawn(process.execPath, …)` and the paths with `path.join` should work on Windows.
+  - `bin/use-product` is a bash script, as it already was.
+- **Line endings:** `check-ui-css` compares the generated file byte for byte, but it is rebuilt on each machine, so line endings should not matter. Tailwind writes `\n`.
+
+## Day to day, in 5 lines
+
+1. Install as now: `bin/use-product ../my-product`, `meteor npm install`, `meteor run`. The CSS is built by each of these, with nothing extra to type.
+2. Write `tpl:` classes in a template and save. The page restyles in under a second, through Meteor's usual reload.
+3. A mistake in the CSS setup shows a red banner on every page and a message in the terminal. A missing class is caught by `meteor npm run check-ui-css` (and by CI).
+4. The product has no `package.json` entry, build script or generated file for its CSS. Extra themes and rules go in `ui/tailwind.css`.
+5. Deployment needs nothing: the Docker build stage makes the CSS for the product it deploys.
+
+## Remaining risks
+
+- **One prefix per build:**
+  - the platform's own templates can only use the product's prefix, so the platform cannot have daisyUI markup of its own;
+  - two products can never be on one page, which is the case today anyway.
+- **Bootstrap components inside `.<prefix>-ui` lose their look.** That is by design; the check catches it within one file, but not when a template is included inside an island defined in another file.
+- **The check's pieces rule is a heuristic:**
+  - a name that ends in `-` in a JavaScript string, a CSS comment or prose is flagged;
+  - a helper that returns `'tpl:btn' + suffix` (no trailing `-`) is missed.
+- **The watcher only adds classes.** A long `meteor run` keeps removed classes until a restart. That is harmless, but `check-ui-css` reports "out of date".
+- **Switching products with the app running crashes Meteor.** That happens without this change too; the docs should say to stop the app first.
+- **The theme in `build-ui-css.js` is hard-coded** (Bootstrap's colours). It should come from the platform's `tokens.css` or `tokens.json`.
+- **Patch 01 is required.** Without it, Bootstrap is unlayered and beats every daisyUI rule.
+- **Supply chain:** 29 more packages in the platform's development installs, 3 of them native with prebuilt binaries. None reaches production.
+
+## Estimate to make it real (in the platform repo)
+
+| Work | Estimate |
+|---|---|
+| Patch 01 and patch 04 as they are, reviewed, with tests | 1 day |
+| `check-ui-css` in `bin/check-product`, and a `tests/` script for the banner and the watcher | 0.5 day |
+| The theme from the platform's tokens instead of hard-coded values | 0.5 day |
+| Student docs: the rule above, "stop the app before `use-product`", `ui/tailwind.css`; a release note for product authors (remove the product's own Tailwind build) | 0.5 day |
+| Trying it on Windows (native and WSL) and Linux x64 | 0.5–1 day |
+| **Total** | **3–3.5 days** |
+
+## Recommendation
+
+Put the build in the platform, as in patch 04, with the CSS built in the Docker build stage rather than committed:
+- students get daisyUI with no tool of their own and no extra command;
+- the CSS always matches the product deployed;
+- the runtime image grows by only the CSS (0.1 MB);
+- the watcher's failures are loud.
+
+Before it reaches students:
+- make `check-ui-css` part of `bin/check-product`;
+- add the student rule;
+- try Windows and WSL.
+
+## Reproduce
+
+In a platform clone at d91c368:
+1. `git apply ui/spike/platform-patches/01-bootstrap-in-a-layer.patch ui/spike/platform-patches/04-ui-css-build-in-the-platform.patch`
+2. `cd app && meteor npm install`
+3. `bin/use-product --force --ref ui-spike-build <this repo>`
+4. `meteor run`
+
+The probes are in `ui/spike/build/` (`live.js`, `student.js`, `count.sh`). They run with `NODE_PATH` set to the platform's `tests/node_modules` and `tests/`, plus `BASE`, `SLOT` and `OUT`.
