@@ -9,7 +9,7 @@ import './ui/notes_edit.html';
 import './ui/notes_edit.js';
 // UI SPIKE ONLY (branch ui-spike-daisyui): Tailwind 4 + daisyUI 5. The CSS is built by the Tailwind CLI
 // (route b: npm run spike:css); the template is not linked from any page. See ui/spike/README.md.
-import './ui/spike/tpl_spike.gen.css';
+// (spike 6: its CSS is now built by the platform, scripts/build-ui-css.js, from the classes in tpl_spike.html)
 import './ui/spike/tpl_spike.html';
 import './ui/spike/tpl_spike.js';
 // UI SPIKE ONLY (branch ui-spike-alt): Web Awesome 3 (dependency @awesome.me/webawesome, no build step) and the

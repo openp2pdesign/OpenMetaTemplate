@@ -4,7 +4,7 @@
 import { Template } from 'meteor/templating';
 import { ReactiveVar } from 'meteor/reactive-var';
 import { Projects, formSession, presenceMarkers } from '/imports/platform/api.js';
-import './tpl_daisy_panel.gen.css';
+// Its CSS: built by the platform (spike 6), with the theme in ui/tailwind.css
 
 Template.TplDaisyPanel.onCreated(function() {
     this.editing = new ReactiveVar(false);

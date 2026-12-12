@@ -1,0 +1,48 @@
+/* OpenMetaTemplate's additions to the UI CSS that the platform builds (its scripts/build-ui-css.js imports this file
+   after its own setup: prefix tpl:, daisyUI, the default theme on .tpl-ui, the reset scoped to .tpl-ui). Not imported
+   by the product itself. UI SPIKE ONLY (branch ui-spike-build). */
+
+/* The right panel's theme: the mockup's values, on the panel (ui/spike/daisy/tpl_daisy_panel.html) */
+@plugin "daisyui/theme" {
+  name: "tplpanel";
+  root: ".tpl-dz-panel";
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f8fafc;
+  --color-base-300: #e2e8f0;
+  --color-base-content: #0f172a;
+  --color-primary: #2563eb;
+  --color-primary-content: #ffffff;
+  --color-secondary: #64748b;
+  --color-secondary-content: #ffffff;
+  --color-accent: #0f766e;
+  --color-accent-content: #ffffff;
+  --color-neutral: #0f172a;
+  --color-neutral-content: #ffffff;
+  --color-info: #0284c7;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #b45309;
+  --color-warning-content: #ffffff;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+  --radius-box: 0.5rem;
+  --radius-field: 6px;
+  --radius-selector: 4px;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Unlayered: the platform's presence label inside the panel (see ui/spike/daisy/tpl_daisy_panel.input.css) */
+.tpl-dz-panel .omp-presence-label {
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  border-radius: 4px;
+}
