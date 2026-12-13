@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use OpenMetaTemplate, please cite it as below. It is a product of OpenMetaPlatform (see references)."
+type: software
+title: "OpenMetaTemplate"
+abstract: "A minimal product for OpenMetaPlatform: projects with notes. The starting point for a new product, and the platform's default product."
+authors:
+  - family-names: "Menichinelli"
+    given-names: "Massimo"
+# TODO(release): placeholder, to be replaced by the version the author decides before the release.
+version: "TODO"
+license: MIT
+repository-code: "https://github.com/openp2pdesign/OpenMetaTemplate"
+keywords:
+  - meteor
+  - collaborative design
+  - template
+references:
+  - type: software
+    title: "OpenMetaPlatform"
+    abstract: "The platform OpenMetaTemplate runs on (OpenMetaTemplate is a product in its product slot)."
+    authors:
+      - family-names: "Menichinelli"
+        given-names: "Massimo"
+    license: AGPL-3.0
+    repository-code: "https://github.com/openp2pdesign/OpenMetaPlatform"

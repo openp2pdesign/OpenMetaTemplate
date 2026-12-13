@@ -3,7 +3,7 @@
 <!-- One page. Copy this file as BRIEF.md and fill it in before writing code.
      What each section asks, and an example: https://github.com/openp2pdesign/OpenMetaPlatform/blob/master/docs/students/BRIEF-TEMPLATE.md -->
 
-Author: <you> · Supervisor: <name> · Date: <YYYY-MM-DD> · Platform version: 0.3
+Author: <you> · Supervisor: <name> · Date: <YYYY-MM-DD> · Platform version: 0.4
 
 ## 1. Domain
 
