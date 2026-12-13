@@ -6,8 +6,7 @@ abstract: "A minimal product for OpenMetaPlatform: projects with notes. The star
 authors:
   - family-names: "Menichinelli"
     given-names: "Massimo"
-# TODO(release): placeholder, to be replaced by the version the author decides before the release.
-version: "TODO"
+version: "0.4.0"
 license: MIT
 repository-code: "https://github.com/openp2pdesign/OpenMetaTemplate"
 keywords:
