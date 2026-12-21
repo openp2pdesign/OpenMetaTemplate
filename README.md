@@ -77,6 +77,12 @@ product's colours and fonts go in `tokens.json`
 (W3C Design Tokens format), see the platform's
 `docs/platform/PRODUCT-CONTRACT.md`, section 5.
 
+## Citation
+
+See `CITATION.cff`, or the DOI (Zenodo, concept DOI
+[10.5281/zenodo.25486868](https://doi.org/10.5281/zenodo.25486868), which
+always points to the latest release).
+
 ## Licence
 
 OpenMetaTemplate is MIT-licensed (see `LICENSE`): copy it, change it and
