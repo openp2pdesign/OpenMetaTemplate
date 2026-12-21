@@ -22,5 +22,6 @@ references:
     authors:
       - family-names: "Menichinelli"
         given-names: "Massimo"
+    doi: "10.5281/zenodo.25486809"
     license: AGPL-3.0
     repository-code: "https://github.com/openp2pdesign/OpenMetaPlatform"
