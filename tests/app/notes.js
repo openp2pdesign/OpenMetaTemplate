@@ -74,9 +74,9 @@ const verdict = r => r.error === 'not-authorized' ? 'DENIED' : r.error !== undef
 
   // The UI: the Notes tab, its editor modal, for the invited user and the stranger
   const ui = async (label, p, text) => {
-    await p.goto(base + '/projects/' + pid); await p.waitForSelector('a[href="#view-notes"]', { timeout: 20000 }); await p.waitForTimeout(1500);
-    const tabs = await p.$$eval('ul.nav-tabs a', a => a.map(x => x.getAttribute('href')));
-    await p.click('a[href="#view-notes"]'); await p.waitForSelector('#view-notes .tpl-notes-edit', { state: 'visible' });
+    await p.goto(base + '/projects/' + pid); await p.waitForSelector('[data-view="view-notes"]', { timeout: 20000 }); await p.waitForTimeout(1500);
+    const tabs = await p.$$eval('.omp-shell-views a', a => a.map(x => x.getAttribute('data-view')));
+    await p.click('[data-view="view-notes"]'); await p.waitForSelector('#view-notes .tpl-notes-edit', { state: 'visible' });
     await p.click('#view-notes .tpl-notes-edit'); await p.waitForSelector('.tpl-notes-edit-modal.show .tpl-notes-input');
     const shownInModal = await p.inputValue('.tpl-notes-input');
     await p.fill('.tpl-notes-input', text); await p.click('.tpl-notes-save'); await p.waitForTimeout(2000);
@@ -84,14 +84,14 @@ const verdict = r => r.error === 'not-authorized' ? 'DENIED' : r.error !== undef
       tabText: await p.$eval('#view-notes', e => e.innerText.replace(/\s+/g, ' ').trim()), errors: p.errors };
   };
   const ri = await ui('invited', I, 'line 1\nline 2 by invited');
-  check('UI tabs', ri.tabs, ['#view-notes', '#view-discussions', '#view-jsoncode', '#view-versions']);
+  check('UI views', ri.tabs, ['view-overview', 'view-notes', 'view-discussions', 'view-jsoncode', 'view-versions']);
   check('UI invited: modal shows the notes', ri.shownInModal, 'notes by admin');
-  check('UI invited: saved, modal closed, tab updated', [ri.modalOpen, ri.error, ri.tabText], [false, '', 'Notes Edit the notes line 1 line 2 by invited']);
+  check('UI invited: saved, modal closed, tab updated', [ri.modalOpen, ri.error, ri.tabText], [false, '', 'Notes line 1 line 2 by invited']);
   check('UI invited: notes stored', (await project(pid)).notes, 'line 1\nline 2 by invited');
   // Since project-visibility a stranger can't see the project: no Notes tab, nothing to edit (before, the modal
   // opened and refused the save)
   await S.goto(base + '/projects/' + pid); await S.waitForTimeout(4000);
-  check('UI stranger: no project, no Notes tab', await S.$('a[href="#view-notes"]').then(e => !!e), false);
+  check('UI stranger: no project, no Notes tab', await S.$('[data-view="view-notes"]').then(e => !!e), false);
   check('UI stranger: the project is not on the client', await S.evaluate(id => !!require('/lib/collections/projects.js').Projects.findOne(id), pid), false);
   check('UI stranger: notes unchanged', (await project(pid)).notes, 'line 1\nline 2 by invited');
   check('UI page errors', ri.errors, []);
@@ -99,8 +99,8 @@ const verdict = r => r.error === 'not-authorized' ? 'DENIED' : r.error !== undef
   // (the editor is a copy), then saves: a conflict showing both texts; "Save mine instead" stores the owner's
   {
     const open = async p => {
-      await p.goto(base + '/projects/' + pid); await p.waitForSelector('a[href="#view-notes"]', { timeout: 20000 }); await p.waitForTimeout(1500);
-      await p.click('a[href="#view-notes"]'); await p.waitForSelector('#view-notes .tpl-notes-edit', { state: 'visible' });
+      await p.goto(base + '/projects/' + pid); await p.waitForSelector('[data-view="view-notes"]', { timeout: 20000 }); await p.waitForTimeout(1500);
+      await p.click('[data-view="view-notes"]'); await p.waitForSelector('#view-notes .tpl-notes-edit', { state: 'visible' });
       await p.click('#view-notes .tpl-notes-edit'); await p.waitForSelector('.tpl-notes-edit-modal.show .tpl-notes-input');
     };
     await open(O); await open(I);
@@ -127,14 +127,13 @@ const verdict = r => r.error === 'not-authorized' ? 'DENIED' : r.error !== undef
   check('brand: title (mark + title)', await I.title(), field('mark') + field('title'));
   check('brand: navbar logo is the product\'s, from its public/', (await I.$eval('nav img[src="/product/logo-small.svg"]', e => e.naturalWidth > 0).catch(() => false)), true);
   // The tab's tooltip is an i18n key's text (platform-api: tab titles are i18n keys)
-  await I.hover('a[href="#view-notes"]'); await I.waitForTimeout(800);
-  check('tab title translated (its tooltip)', await I.$eval('.tooltip', e => e.innerText).catch(() => null), 'The notes of this project');
+  check('view title translated (its tooltip)', await I.getAttribute('[data-view="view-notes"]', 'title'), 'The notes of this project');
   // The product's setting (settingsFields, public): set by the admin, shown in the Notes tab to everyone
   {
     const hint = 'Write down decisions ' + t;
     check('updateSettings tplNotesHint as admin', verdict(await callIn(admin, 'updateSettings', { tplNotesHint: hint })), 'ALLOWED');
     check('updateSettings tplNotesHint as owner', verdict(await callIn(O, 'updateSettings', { tplNotesHint: 'x' })), 'DENIED');
-    await I.goto(base + '/projects/' + pid); await I.waitForSelector('a[href="#view-notes"]'); await I.waitForTimeout(1500);
+    await I.goto(base + '/projects/' + pid); await I.waitForSelector('[data-view="view-notes"]'); await I.waitForTimeout(1500);
     check('setting shown in the Notes tab', await I.$eval('#view-notes .tpl-notes-hint', e => e.innerText).catch(() => null), hint);
     // An empty value removes the field: no hint
     check('updateSettings empty tplNotesHint', verdict(await callIn(admin, 'updateSettings', { tplNotesHint: ' ' })), 'ALLOWED');

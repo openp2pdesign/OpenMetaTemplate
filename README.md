@@ -1,7 +1,7 @@
 # OpenMetaTemplate
 
 A minimal product for OpenMetaPlatform (the platform behind OpenMetaDesign):
-projects with one extra field, `notes`, shown in a Notes tab and edited in a
+projects with one extra field, `notes`, shown in a Notes view and edited in a
 modal, and one setting, a hint shown above the notes, that admins set on the
 Admin page. Start a new product from here.
 

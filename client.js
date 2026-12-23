@@ -15,6 +15,7 @@ export default defineProduct({
         tabs: [{
             id: 'view-notes',
             title: 'tpl_notes_tab_title',
+            label: 'tpl_notes',
             icon: 'fa fa-sticky-note',
             template: 'TplNotesTab',
             order: 10

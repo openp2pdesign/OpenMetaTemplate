@@ -1,7 +1,7 @@
 <template name="TplNotesTab">
     <div class="tpl-notes">
         <h3>{{_ "tpl_notes"}}
-            <button type="button" class="btn btn-sm btn-primary tpl-notes-edit"><i class="fa fa-pencil-square-o" aria-hidden="true"></i> {{_ "tpl_notes_edit"}}</button>
+            <button type="button" class="omp-edit-button tpl-notes-edit" aria-label="{{_ 'tpl_notes_edit'}}" title="{{_ 'tpl_notes_edit'}}"><i class="fa fa-pencil" aria-hidden="true"></i></button>
         </h3>
         {{#if hint}}
             <p class="tpl-notes-hint">{{hint}}</p>
