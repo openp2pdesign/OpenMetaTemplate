@@ -1,15 +1,23 @@
+<!-- The list of notes. The platform's shell does the rest: a click on [data-edit-item] shows that note in the Details
+     tab, one on [data-add-item] a new one, with the form declared in client.js (projectPage.itemForms) -->
 <template name="TplNotesTab">
-    <div class="tpl-notes">
-        <h3>{{_ "tpl_notes"}}
-            <button type="button" class="omp-edit-button tpl-notes-edit" aria-label="{{_ 'tpl_notes_edit'}}" title="{{_ 'tpl_notes_edit'}}"><i class="fa fa-pencil" aria-hidden="true"></i></button>
-        </h3>
+    <div class="omp-ui tpl-notes omp:flex omp:flex-col omp:gap-3 omp:max-w-prose">
+        <div class="omp:flex omp:items-center omp:justify-between omp:gap-2">
+            <h2 class="omp:text-xl omp:font-bold">{{_ "tpl_notes"}}</h2>
+            <button type="button" class="omp:btn tpl-notes-add" data-add-item="notes"><i class="fa fa-plus" aria-hidden="true"></i> {{_ "tpl_notes_add"}}</button>
+        </div>
         {{#if hint}}
-            <p class="tpl-notes-hint">{{hint}}</p>
+        <p class="tpl-notes-hint">{{hint}}</p>
         {{/if}}
-        {{#if project.notes}}
-            <pre class="tpl-notes-text">{{project.notes}}</pre>
-        {{else}}
-            <p class="tpl-notes-empty">{{_ "tpl_notes_empty"}}</p>
-        {{/if}}
+        <ul class="omp:flex omp:flex-col omp:gap-2">
+            {{#each note in notes}}
+            <li class="tpl-note omp:border omp:border-base-300 omp:rounded-box omp:p-3">
+                <button type="button" class="tpl-note-title omp:font-semibold omp:text-left" data-edit-item="notes" data-item-id="{{note.id}}" aria-current={{current note}}>{{#if note.title}}{{note.title}}{{else}}{{_ "tpl_note_untitled"}}{{/if}}</button>
+                <p class="omp:line-clamp-3 omp:whitespace-pre-line">{{note.text}}</p>
+            </li>
+            {{else}}
+            <li class="tpl-notes-empty">{{_ "tpl_notes_empty"}}</li>
+            {{/each}}
+        </ul>
     </div>
 </template>
