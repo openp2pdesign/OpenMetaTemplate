@@ -167,7 +167,7 @@ const TITLE = field('title'), TEXT = field('text'), SAVE = '.omp-shell-form .omp
     const { A, B, pid } = await pair('se'); const admin = await T.login(b, T.adminUser);
     const source = fs.readFileSync(path.join(T.productDir, 'brand.js'), 'utf8');
     const brand = k => (source.match(new RegExp('\\n\\s*' + k + ":\\s*'([^']*)'")) || [])[1] || '';
-    check('brand: the page title is the mark and the title', await A.title() === brand('mark') + brand('title'), await A.title());
+    check('brand: the page title ends with the mark and the title', await A.title() === 'Notes · Community garden · ' + brand('mark') + brand('title'), await A.title());
     check('brand: the logo is the product\'s, from its public/', await A.$eval('img[src="/product/logo-small.svg"]', e => e.naturalWidth > 0).catch(() => false));
     check('the views; the notes\' tooltip is translated', JSON.stringify(await A.$$eval('.omp-shell-views a', e => e.map(x => x.getAttribute('data-view')))) === '["view-overview","view-notes","view-discussions","view-jsoncode","view-versions"]' && await A.getAttribute('[data-view=view-notes]', 'title') === 'The notes of this project');
     const settings = (p, hint) => p.evaluate(h => Meteor.callAsync('updateSettings', { tplNotesHint: h }).then(() => 'ok', e => e.error), hint), hint = 'Write down decisions ' + Date.now();
