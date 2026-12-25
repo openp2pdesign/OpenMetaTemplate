@@ -4,7 +4,8 @@
     <div class="omp-ui tpl-notes omp:flex omp:flex-col omp:gap-3 omp:max-w-prose">
         <div class="omp:flex omp:items-center omp:justify-between omp:gap-2">
             <h2 class="omp:text-xl omp:font-bold">{{_ "tpl_notes"}}</h2>
-            <button type="button" class="omp:btn tpl-notes-add" data-add-item="notes"><i class="fa fa-plus" aria-hidden="true"></i> {{_ "tpl_notes_add"}}</button>
+            <span class="omp:flex omp:items-center omp:gap-2">{{> UnsavedMark kind="notes"}}
+            <button type="button" class="omp:btn tpl-notes-add" data-add-item="notes"><i class="fa fa-plus" aria-hidden="true"></i> {{_ "tpl_notes_add"}}</button></span>
         </div>
         {{#if hint}}
         <p class="tpl-notes-hint">{{hint}}</p>
@@ -13,6 +14,7 @@
             {{#each note in notes}}
             <li class="tpl-note omp:border omp:border-base-300 omp:rounded-box omp:p-3">
                 <button type="button" class="tpl-note-title omp:font-semibold omp:text-left" data-edit-item="notes" data-item-id="{{note.id}}" aria-current={{current note}}>{{#if note.title}}{{note.title}}{{else}}{{_ "tpl_note_untitled"}}{{/if}}</button>
+                {{> UnsavedMark kind="notes" id=note.id}}
                 <p class="omp:line-clamp-3 omp:whitespace-pre-line">{{note.text}}</p>
             </li>
             {{else}}

@@ -146,7 +146,7 @@ const TITLE = field('title'), TEXT = field('text'), SAVE = '.omp-shell-form .omp
     await openNote(A, three); await A.fill(TEXT, 'Saved too late'); await A.evaluate(() => Meteor.disconnect()); await call(B, 'removeItem', pid, 'notes', three);
     await A.click(SAVE); await A.evaluate(() => Meteor.reconnect()); await A.waitForSelector('.omp-shell-save-new', { timeout: 8000 }).catch(() => {});
     check('B deletes it just before A saves: A is told, the text is still there', /Someone else/.test(await alert(A)) && await A.inputValue(TEXT) === 'Saved too late' && !(await notes(pid)).some(n => n.id === three));
-    await A.click('.omp-shell-cancel'); check('Cancel closes the form', !!(await until(async () => !(await T.isOpen(A)))).after);
+    await A.click('.omp-shell-cancel'); await A.click('.omp-shell-ask-discard'); check('Cancel, then Discard, closes the form', !!(await until(async () => !(await T.isOpen(A)))).after);
     await close(A, B);
   };
 
