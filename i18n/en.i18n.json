@@ -2,6 +2,7 @@
   "_locale": "en",
   "tpl_notes": "Notes",
   "tpl_notes_tab_title": "The notes of this project",
+  "tpl_notes_help": "Select a note to edit or discuss it, or add one with New note.",
   "tpl_notes_empty": "No notes yet.",
   "tpl_notes_add": "New note",
   "tpl_note": "Note",
