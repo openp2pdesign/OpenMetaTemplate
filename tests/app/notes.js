@@ -196,6 +196,8 @@ const TITLE = field('title'), TEXT = field('text'), SAVE = '.omp-shell-form .omp
     await p.click(SAVE); await p.evaluate(() => Meteor.reconnect()); await p.waitForSelector('.omp-form-save-mine', { timeout: 8000 }).catch(() => {}); await p.$eval('.omp-form-save-mine', e => e.scrollIntoView({ block: 'nearest' })).catch(() => {}); await wait(400); await shot(p, w + '-conflict');
     check(w + ': a conflict, with the choice', await p.isVisible('.omp-form-save-mine')); await p.click('.omp-form-save-mine');
     check(w + ': "Save mine instead" stores it', !!(await until(async () => (await notes(pid))[0].text === 'Anna on Monday and Thursday, Ben on Wednesday.')).after);
+    // Stored, but the page may not know yet: Cancel would ask
+    await until(async () => !(await p.$('.omp-shell-unsaved')));
     await p.click('.omp-shell-cancel'); await wait(300); if (w < 1280) check(w + ': Cancel closes the panel too', !(await p.isVisible('#omp-shell-panel')));
     await close(p, B);
   };
