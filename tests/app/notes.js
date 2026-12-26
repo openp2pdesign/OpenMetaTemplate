@@ -185,7 +185,7 @@ const TITLE = field('title'), TEXT = field('text'), SAVE = '.omp-shell-form .omp
     if (phone) {
       const token = await A.evaluate(() => localStorage.getItem('Meteor.loginToken')); await close(A);
       p = await (await b.newContext({ viewport: { width: w, height }, isMobile: true, hasTouch: true })).newPage(); p.on('pageerror', e => pageErrors.push(String(e).slice(0, 200)));
-      await p.goto(T.base + '/'); await wait(1000); await p.evaluate(k => new Promise((r, j) => Meteor.loginWithToken(k, e => e ? j(e) : r())), token); await T.openPage(p, pid);
+      await p.goto(T.base + '/'); await T.loginWithToken(p, token); await T.openPage(p, pid);
     } else await p.setViewportSize({ width: w, height });
     await openNotes(p); await p.waitForSelector(row(ids[2])); await wait(300); await shot(p, w + '-list');
     check(w + ': the list, no sideways scroll', (await listed(p)).length === 3 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
