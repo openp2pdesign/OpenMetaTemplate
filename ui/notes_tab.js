@@ -1,20 +1,19 @@
 import { Template } from 'meteor/templating';
-import { Settings, Modal, currentProject, currentProjectId } from '/imports/platform/api.js';
+import { Settings, currentProject, selectedItemId } from '/imports/platform/api.js';
 
 Template.TplNotesTab.helpers({
-    project: function() {
-        return currentProject();
+    // Reactive: the others' notes and changes show at once
+    notes: function() {
+        const project = currentProject();
+        return project && project.tplNotes;
+    },
+    // The note shown in the Details tab (null: no attribute)
+    current: function(note) {
+        return note.id === selectedItemId() ? 'true' : null;
     },
     // The product's setting (Admin page), a public one
     hint: function() {
         const settings = Settings.findOne();
         return settings && settings.tplNotesHint;
-    }
-});
-
-Template.TplNotesTab.events({
-    'click .tpl-notes-edit': function(event) {
-        event.preventDefault();
-        Modal.show('TplNotesEdit', { projectId: currentProjectId() });
     }
 });

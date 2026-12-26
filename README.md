@@ -1,8 +1,8 @@
 # OpenMetaTemplate
 
 A minimal product for OpenMetaPlatform (the platform behind OpenMetaDesign):
-projects with one extra field, `notes`, shown in a Notes tab and edited in a
-modal, and one setting, a hint shown above the notes, that admins set on the
+projects with a list of notes, shown in a Notes view and edited in the Details
+tab of the platform's panel, and one setting, a hint shown above the notes, that admins set on the
 Admin page. Start a new product from here.
 
 Doctoral students: the platform's [student docs](https://github.com/openp2pdesign/OpenMetaPlatform/tree/master/docs/students)
@@ -26,7 +26,7 @@ name, title and prefix.
 - The prefix: `Tpl` is this template's own prefix. Choose yours (e.g. `Myt`),
   set it as `prefix` in `product.json`, and replace `Tpl` / `tpl` everywhere:
   template names (`Tpl...`), CSS classes (`tpl-`), i18n keys (`tpl_`), the
-  method (`tplEditNotes`) and the setting (`tplNotesHint`). `bin/use-product`
+  project's field (`tplNotes`) and the setting (`tplNotesHint`). `bin/use-product`
   refuses a product whose templates don't start with its prefix.
 
 ## Use
@@ -45,19 +45,17 @@ contract it follows is in the platform's `docs/platform/PRODUCT-CONTRACT.md`.
 
 - `product.json`: name, title, version, the platform API version it is
   written for (`platform`, major.minor: the platform refuses to start with
-  another one), the prefix of its template names (`prefix`) and its licence
-  (`license`).
+  another one), the prefix of its template names (`prefix`), the layout of the
+  project page (`layout`) and its licence (`license`).
 - `both.js`, `server.js`, `client.js`: each ends with
   `export default defineProduct({ ... })`, the product's declaration, checked
   by the platform at startup.
-  - `both.js`: client and server: the brand, the project's `notes` field
-    (`projectFields`), the setting `tplNotesHint` (`settingsFields`), the texts.
-  - `server.js`: the method `tplEditNotes(projectId, { from, to })`
-    (`updateProjectFields`, platform 0.4: editors only; saved only if the
-    notes are still `from`, else a conflict; one version per edit, quick
-    saves merged).
-  - `client.js`: the templates, and `projectPage` (the Notes tab; its title is
-    an i18n key).
+  - `both.js`: client and server: the brand, the project's `tplNotes` field
+    (`projectFields`; its schema is in `schemas.js`), the notes as items
+    (`items`), the setting `tplNotesHint` (`settingsFields`), the texts.
+  - `server.js`: the name of a note's chat. The notes need no method.
+  - `client.js`: the templates, and `projectPage`: the Notes tab, and the form
+    of a note (`itemForms`). Titles and labels are i18n keys.
 - `brand.js`: title, description, example mark, logos and favicon.
 - `public/`: files served at `/product/...` (the logos).
 - `i18n/`: the product's texts (keys start with `tpl_`).
@@ -65,6 +63,55 @@ contract it follows is in the platform's `docs/platform/PRODUCT-CONTRACT.md`.
 - `BRIEF-TEMPLATE.md`, `CHECKLIST.md`, `.github/pull_request_template.md`:
   for the product you make from this one; `CLAUDE.md`: the rules, for AI
   assistants (and for you).
+
+## The project page: the platform's shell
+
+`"layout": "shell"` in `product.json` gives the project page the platform's
+shell: the views in a sidebar, the open view in the middle, and a panel with
+Details, Chat and Pins (on a tablet a rail and a drawer, on a phone a bottom
+bar and a sheet). You write the views and say what is edited; the platform
+does the rest.
+
+- **A view** is a tab in `client.js` (`projectPage.tabs`): `template`, `icon`,
+  `order`, and three i18n keys: `title` (the tooltip), `label` (the short name
+  in the sidebar, about ten letters) and `help` (what the Details tab says
+  while nothing is selected). A project opens on the first one. The tab
+  `view-notes` has the address `?view=notes`. The Overview, Discussions, JSON
+  and Versions are the platform's.
+- **Its look** comes from the shell: text, greys, lines, button sizes. Write a
+  view with `omp:` classes on a root with the class `omp-ui` (as
+  `ui/notes_tab.html`), or with Bootstrap's, and it follows. A drawing may
+  read the shell's variables (`var(--omp-shell-ink-2)`).
+- **Don't change** the shell from here: no CSS rule for `.omp-shell...`,
+  `.omp-ui`, `.omp-edit-button` or `.omp-discuss-button`, no `--omp-...`
+  variable set, no other use of the edit and discuss colours (the same in
+  every product). Your colours and fonts go in `tokens.json`.
+
+The whole list, and the variables: the platform's contract, section 4 ("The
+shell"). Without `"layout"` you get the classic page with tabs, and no
+`itemForms`.
+
+## How the notes work
+
+There is no form, no modal and no method to write. The product says what a note
+is (`items` in `both.js`) and which of its fields are edited (`itemForms` in
+`client.js`); its list (`ui/notes_tab.html`) has two kinds of button:
+
+- `data-edit-item="notes" data-item-id="..."`: selects a note, which shows in
+  the Details tab;
+- `data-add-item="notes"`: a new note, there too.
+
+The platform draws the form and does the rest: the others' changes show at
+once; two people who change the same text get a choice; "X is editing this
+now"; unsaved text stays between the tabs, and selecting something else asks
+(Save, Discard or Stay); Delete asks for confirmation; each note has its own
+chat; if someone deletes the note you are editing, your text stays and can be
+saved as a new note. This needs `"layout": "shell"` in `product.json`. The
+steps for your own items are in the platform's porting guide ("Editing your
+items").
+
+Version 0.4.0 of this template had one text per project (the field `notes`).
+It is not converted: it stays in the database, and is not shown.
 
 Not a Meteor package: a package can't import the app's code. A product with
 npm dependencies of its own has its own `package.json` and
