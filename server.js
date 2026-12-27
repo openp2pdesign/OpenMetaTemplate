@@ -12,5 +12,10 @@ export default defineProduct({
         const project = await Projects.findOneAsync({ _id: projectId, 'tplNotes.id': noteId });
         const note = project && project.tplNotes.find(n => n.id === noteId);
         return note && { description: note.title || 'Note', icon: 'fa fa-sticky-note' };
+    },
+    // What one of the notes is called in the list of a project's actions
+    // (the platform's docs/platform/ACTIONS.md)
+    actions: {
+        kinds: { notes: 'note' }
     }
 });
