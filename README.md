@@ -53,7 +53,8 @@ contract it follows is in the platform's `docs/platform/PRODUCT-CONTRACT.md`.
   - `both.js`: client and server: the brand, the project's `tplNotes` field
     (`projectFields`; its schema is in `schemas.js`), the notes as items
     (`items`), the setting `tplNotesHint` (`settingsFields`), the texts.
-  - `server.js`: the name of a note's chat. The notes need no method.
+  - `server.js`: the name of a note's chat, and what a note is called in the
+    list of a project's actions (`actions`). The notes need no method.
   - `client.js`: the templates, and `projectPage`: the Notes tab, and the form
     of a note (`itemForms`). Titles and labels are i18n keys.
 - `brand.js`: title, description, example mark, logos and favicon.
